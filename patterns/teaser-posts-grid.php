@@ -3,7 +3,7 @@
  * Title: Posts grid
  * Slug: leitvia/teaser-posts-grid
  * Categories: posts
- * Description: Heading above the six latest posts in three columns, each with image, category, title, short excerpt and date. Use on a home or landing page to point readers to recent writing.
+ * Description: Heading above the six latest posts in three columns, each with image, category, title, short excerpt, date and a read-more link at the foot. Use on a home or landing page to point readers to recent writing.
  * Keywords: posts, latest, articles, grid, blog, query
  * Block Types: core/query
  * Viewport Width: 1400
@@ -27,9 +27,15 @@
 				<!-- wp:post-title {"level":3,"isLink":true,"style":{"elements":{"link":{"color":{"text":"var:preset|color|ink"}}}},"fontSize":"heading-s"} /-->
 				<!-- wp:post-excerpt {"excerptLength":20,"textColor":"ink-muted"} /-->
 				<!-- wp:post-date {"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}}} /-->
+				<!-- wp:read-more /-->
 			</div>
 			<!-- /wp:group -->
 		<!-- /wp:post-template -->
+		<!-- wp:query-no-results -->
+			<!-- wp:paragraph {"textColor":"ink-muted"} -->
+			<p class="has-ink-muted-color has-text-color"><?php esc_html_e( 'There are no posts here at the moment.', 'leitvia' ); ?></p>
+			<!-- /wp:paragraph -->
+		<!-- /wp:query-no-results -->
 	</div>
 	<!-- /wp:query -->
 </div>

@@ -3,7 +3,7 @@
  * Title: Posts list
  * Slug: leitvia/teaser-posts-list
  * Categories: posts
- * Description: Heading above the five latest posts as a ruled list with the date on the left and title and excerpt on the right. Use where text matters more than images, such as a journal or news section.
+ * Description: Heading above the five latest posts as a ruled list with the date on the left and title, excerpt and a read-more link on the right. Use where text matters more than images, such as a journal or news section.
  * Keywords: posts, list, latest, journal, news, query
  * Block Types: core/query
  * Viewport Width: 1400
@@ -31,11 +31,17 @@
 				<div class="wp-block-column" style="flex-basis:75%">
 					<!-- wp:post-title {"level":3,"isLink":true,"style":{"elements":{"link":{"color":{"text":"var:preset|color|ink"}}}},"fontSize":"heading-s"} /-->
 					<!-- wp:post-excerpt {"excerptLength":30,"textColor":"ink-muted"} /-->
+					<!-- wp:read-more /-->
 				</div>
 				<!-- /wp:column -->
 			</div>
 			<!-- /wp:columns -->
 		<!-- /wp:post-template -->
+		<!-- wp:query-no-results -->
+			<!-- wp:paragraph {"textColor":"ink-muted"} -->
+			<p class="has-ink-muted-color has-text-color"><?php esc_html_e( 'There are no posts here at the moment.', 'leitvia' ); ?></p>
+			<!-- /wp:paragraph -->
+		<!-- /wp:query-no-results -->
 	</div>
 	<!-- /wp:query -->
 </div>

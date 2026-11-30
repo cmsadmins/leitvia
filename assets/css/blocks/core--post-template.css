@@ -25,19 +25,16 @@
 }
 
 /*
- * Post card (patterns/hidden-page-post-card.php): one link per card. The title link reaches over the whole card through
- * a pseudo-element, so image, excerpt and date click through without a second link that would name the post twice.
- * Category links lie above it and keep their own target. Keyboard focus keeps the theme ring on the title link.
+ * Post card (patterns/hidden-page-post-card.php): one link per card, the title, with the title as its text (Google
+ * News reads headlines from such links). It reaches over the whole card through a pseudo-element, so image, excerpt,
+ * date and the Continue reading hint at the foot (leitvia-card-cta, no second link) click through. Category links lie
+ * above it and keep their own target. Keyboard focus keeps the theme ring on the title link.
  */
 .leitvia-post-card {
 	position: relative;
 }
 .leitvia-post-card .wp-block-post-title {
 	font-size: var(--wp--preset--font-size--heading-s);
-}
-/* Titles in a grid take the heading colour; a wall of link-coloured headlines leaves nothing to lead the eye. */
-.leitvia-post-card .wp-block-post-title a {
-	color: inherit;
 }
 .leitvia-post-card .wp-block-post-title a::after {
 	content: "";
@@ -47,6 +44,10 @@
 .leitvia-post-card .wp-block-post-terms {
 	position: relative;
 	z-index: 1;
+}
+/* Titles in a grid take the heading colour; a wall of link-coloured headlines leaves nothing to lead the eye. */
+.leitvia-post-card .wp-block-post-title a {
+	color: inherit;
 }
 
 /*
@@ -67,8 +68,11 @@ body.blog:not(.paged) .leitvia-post-grid > li:first-child {
 		& .leitvia-post-card > * {
 			margin-block: 0;
 		}
-		& .leitvia-post-card:has(> .wp-block-post-featured-image) > :not(.wp-block-post-featured-image) {
+		/* The siblings of the image, by their own :has(), not below a :has() of the card (that would restyle the page). */
+		& .leitvia-post-card > :not(.wp-block-post-featured-image):is(.wp-block-post-featured-image ~ *, :has(~ .wp-block-post-featured-image)) {
 			container-type: inline-size;
+			/* The text with its read-more link stays centred beside the image, not stretched to its foot (core--group.css). */
+			align-self: center;
 		}
 		& .wp-block-post-title {
 			font-size: var(--wp--preset--font-size--heading-l);

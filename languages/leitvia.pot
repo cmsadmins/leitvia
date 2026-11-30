@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Leitvia 1.2.66\n"
+"Project-Id-Version: Leitvia 1.2.67\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/leitvia\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -39,6 +39,10 @@ msgstr ""
 
 #: functions.php
 msgid "Eyebrow"
+msgstr ""
+
+#: functions.php
+msgid "Label"
 msgstr ""
 
 #: functions.php
@@ -126,11 +130,23 @@ msgid "Full height"
 msgstr ""
 
 #: functions.php
+msgid "Logo row"
+msgstr ""
+
+#: functions.php
 msgid "Capitals"
 msgstr ""
 
 #: functions.php
+msgid "Normal case in the open menu"
+msgstr ""
+
+#: functions.php
 msgid "Illustration"
+msgstr ""
+
+#: functions.php
+msgid "Screen"
 msgstr ""
 
 #: functions.php
@@ -205,7 +221,7 @@ msgstr ""
 msgid "Archive of the query"
 msgstr ""
 
-#: functions.php patterns/header-masthead.php patterns/header-search.php patterns/header-shop.php patterns/header-two-rows.php patterns/hero-search.php patterns/hidden-page-404.php
+#: functions.php patterns/header-masthead.php patterns/header-search-cta.php patterns/header-search.php patterns/header-shop.php patterns/header-two-rows.php patterns/hero-search.php patterns/hidden-page-404.php
 msgid "Search"
 msgstr ""
 
@@ -982,6 +998,104 @@ msgctxt "Pattern description"
 msgid "Heading and lead text above six tiles, each with a short title and description. Use to list services, features or principles at a glance."
 msgstr ""
 
+#: patterns/content-feature-tabs.php
+msgid "Everything your site needs, screen by screen."
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "Four steps from the first colour to the live site. Pick one to see the screen behind it."
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "Design"
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "Content"
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "Review"
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "Publish"
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "Colours, fonts and spacing in one place"
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "Change a value once and every page follows. Contrast is checked before anything is saved."
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "See how design works"
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "Screenshot of the design settings with colour fields and a preview"
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "Pages from sections you already trust"
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "Pick a section, fill in your words, publish. Every section works on phones and with a keyboard."
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "See how content works"
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "Screenshot of the editor with a list of sections to insert"
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "Changes wait for a second look"
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "Drafts collect in one inbox. Compare them with the live page, then approve or send them back."
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "See how review works"
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "Screenshot of an inbox with changes waiting for approval"
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "One release for every site"
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "Release a change once and the sites that follow it update themselves, with a way back."
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "See how publishing works"
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgid "Screenshot of a list of sites with their version and status"
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgctxt "Pattern title"
+msgid "Features as tabs with screenshots"
+msgstr ""
+
+#: patterns/content-feature-tabs.php
+msgctxt "Pattern description"
+msgid "Heading and a short lead above four tabs; each tab holds a heading, two sentences and a link next to a screenshot in the frame of a browser window. Use to show what a product does screen by screen. Without JavaScript the panels show one below the other."
+msgstr ""
+
 #: patterns/content-gallery.php
 msgid "Work from the last two years"
 msgstr ""
@@ -1036,6 +1150,20 @@ msgstr ""
 #: patterns/content-media-pair.php
 msgctxt "Pattern description"
 msgid "Heading and short introduction above two images of different size, the smaller one set lower, each with a caption. Use to show two sides of a project, a before and after or a detail next to the whole."
+msgstr ""
+
+#: patterns/content-notice.php
+msgid "The museum is closed from 24 to 26 December. Tickets bought for these days stay valid until the end of January."
+msgstr ""
+
+#: patterns/content-notice.php
+msgctxt "Pattern title"
+msgid "Notice"
+msgstr ""
+
+#: patterns/content-notice.php
+msgctxt "Pattern description"
+msgid "One short paragraph in a framed notice box in the content width, with the group style Note; Warning, Success or Tip set the tone. Use for a hint readers must not miss, such as changed opening hours, a closed entrance or a deadline; a link can go on a passage of the text."
 msgstr ""
 
 #: patterns/content-ornament.php
@@ -2046,7 +2174,7 @@ msgctxt "Pattern description"
 msgid "Accent footer that opens with a newsletter row of heading, short promise and subscribe button, then closes with the site title, copyright and a short navigation. Use on blogs and publications that live from subscribers."
 msgstr ""
 
-#: patterns/header-centered.php patterns/header-cta.php patterns/header-default.php patterns/header-grid.php patterns/header-masthead.php patterns/header-minimal.php patterns/header-search.php patterns/header-shop.php patterns/header-split.php patterns/header-two-rows.php patterns/header-utility.php
+#: patterns/header-centered.php patterns/header-cta.php patterns/header-default.php patterns/header-grid.php patterns/header-masthead.php patterns/header-minimal.php patterns/header-search-cta.php patterns/header-search.php patterns/header-shop.php patterns/header-split.php patterns/header-two-rows.php patterns/header-utility.php
 msgid "Main navigation"
 msgstr ""
 
@@ -2060,7 +2188,7 @@ msgctxt "Pattern description"
 msgid "Large centered site title like a magazine masthead, a fine dividing line and the main navigation centered below. Use for publications, journals and personal sites."
 msgstr ""
 
-#: patterns/header-cta.php
+#: patterns/header-cta.php patterns/header-search-cta.php
 msgid "Get in touch"
 msgstr ""
 
@@ -2130,8 +2258,18 @@ msgctxt "Pattern description"
 msgid "Site title on the left and a menu button on the right that always opens the navigation as a full-screen overlay. Use on landing pages where the content should own the first screen."
 msgstr ""
 
-#: patterns/header-search.php patterns/header-two-rows.php
+#: patterns/header-search-cta.php patterns/header-search.php patterns/header-two-rows.php
 msgid "Site search"
+msgstr ""
+
+#: patterns/header-search-cta.php
+msgctxt "Pattern title"
+msgid "Header with search and button"
+msgstr ""
+
+#: patterns/header-search-cta.php
+msgctxt "Pattern description"
+msgid "Site logo and title on the left, the main navigation, a search button with a magnifier and one button for the main action on the right, with a fine line below. The search button opens the search field below it. Below 1024 px the menu items collapse behind the menu button; the search stays in the header, and the button for the main action moves into the menu below 600 px. Use when visitors search as well as browse and one action matters on every page."
 msgstr ""
 
 #: patterns/header-search.php
@@ -2179,7 +2317,7 @@ msgstr ""
 
 #: patterns/header-two-rows.php
 msgctxt "Pattern description"
-msgid "Site logo and title on the left and a search field on the right on the page ground, below them the main navigation as a dark bar across the full width; only the bar stays at the top of the screen while the page scrolls. Use on portals and magazines with many sections, where the menu needs a row of its own."
+msgid "Site logo and title on the left and a narrow search field on the right on the page ground, below them the main navigation as a dark bar across the full width; only the bar stays at the top of the screen while the page scrolls. Below 1024 px logo, title, a search button that opens the field and the menu button share one line. Use on portals and magazines with many sections, where the menu needs a row of its own."
 msgstr ""
 
 #: patterns/header-utility.php
@@ -2393,11 +2531,19 @@ msgid "Names, logos and type that work from the sign on the door to the smallest
 msgstr ""
 
 #: patterns/hero-teaser-trio.php
+msgid "Learn more about brand and identity"
+msgstr ""
+
+#: patterns/hero-teaser-trio.php
 msgid "Websites"
 msgstr ""
 
 #: patterns/hero-teaser-trio.php
 msgid "Sites that load fast, read well and stay easy to change for years."
+msgstr ""
+
+#: patterns/hero-teaser-trio.php
+msgid "Learn more about our websites"
 msgstr ""
 
 #: patterns/hero-teaser-trio.php
@@ -2409,13 +2555,17 @@ msgid "Updates, backups and small changes, handled by the people who built the s
 msgstr ""
 
 #: patterns/hero-teaser-trio.php
+msgid "Learn more about care and hosting"
+msgstr ""
+
+#: patterns/hero-teaser-trio.php
 msgctxt "Pattern title"
 msgid "Hero with three teasers"
 msgstr ""
 
 #: patterns/hero-teaser-trio.php
 msgctxt "Pattern description"
-msgid "Page intro as three large picture teasers: heading and lead text in one row above three tall images, each with a number, a linked title and one sentence below. Use on home pages that lead straight into three services, stories or offers instead of one big message."
+msgid "Page intro as three large picture teasers: heading and lead text in one row above three tall images, each with a number, a title, one sentence and a link below. Use on home pages that lead straight into three services, stories or offers instead of one big message."
 msgstr ""
 
 #: patterns/hero-text.php
@@ -2675,6 +2825,10 @@ msgctxt "Pattern description"
 msgid "Byline for single posts with linked author, labelled publish and update dates and reading time, on one line where it fits, the parts divided by middle dots."
 msgstr ""
 
+#: patterns/hidden-page-post-card.php patterns/hidden-page-read-more.php patterns/hidden-page-related-posts.php
+msgid "Continue reading"
+msgstr ""
+
 #: patterns/hidden-page-post-card.php
 msgctxt "Pattern title"
 msgid "Post card"
@@ -2682,7 +2836,7 @@ msgstr ""
 
 #: patterns/hidden-page-post-card.php
 msgctxt "Pattern description"
-msgid "One post in a post grid: 16:9 featured image, category, title, excerpt and date. The title is the one link and covers the whole card; the category links stay their own targets."
+msgid "One post in a post grid: 16:9 featured image, category, title, excerpt, date and a Continue reading hint at the foot. The title is the one link and covers the whole card; the category links stay their own targets."
 msgstr ""
 
 #: patterns/hidden-page-post-end.php
@@ -2736,10 +2890,6 @@ msgid "Below the product summary: the WooCommerce product tabs (description, add
 msgstr ""
 
 #: patterns/hidden-page-read-more.php
-msgid "Continue reading"
-msgstr ""
-
-#: patterns/hidden-page-read-more.php
 msgctxt "Pattern title"
 msgid "Continue reading link"
 msgstr ""
@@ -2756,7 +2906,7 @@ msgstr ""
 
 #: patterns/hidden-page-related-posts.php
 msgctxt "Pattern description"
-msgid "Up to three other posts from the categories of the current post (or its primary category or its tags, by the setting of the site) below a single post, as cards with featured image, category, linked title, excerpt and date, in three columns from tablet width and one on phones. Renders nothing when there are none."
+msgid "Up to three other posts from the categories of the current post (or its primary category or its tags, by the setting of the site) below a single post, as cards with featured image, category, title, excerpt, date and a Continue reading hint, the title a link that covers the card, in three columns from tablet width and one on phones. Renders nothing when there are none."
 msgstr ""
 
 #: patterns/hidden-page-shop-filters.php
@@ -2799,12 +2949,22 @@ msgctxt "Pattern description"
 msgid "Sidebar content with a short about text, the category list and the latest posts."
 msgstr ""
 
-#: patterns/navigation-overlay-fill.php patterns/navigation-overlay-panel.php
+#: patterns/navigation-overlay-dark.php patterns/navigation-overlay-fill.php patterns/navigation-overlay-panel.php
 msgid "Menu"
 msgstr ""
 
-#: patterns/navigation-overlay-fill.php patterns/navigation-overlay-panel.php
+#: patterns/navigation-overlay-dark.php patterns/navigation-overlay-fill.php patterns/navigation-overlay-panel.php
 msgid "Write to us"
+msgstr ""
+
+#: patterns/navigation-overlay-dark.php
+msgctxt "Pattern title"
+msgid "Dark menu"
+msgstr ""
+
+#: patterns/navigation-overlay-dark.php
+msgctxt "Pattern description"
+msgid "The open menu over the whole screen on ink with surface text: a close button at the top right, the menu items large in capitals in the ui font, left-aligned, and at the bottom a small site logo with one contact link. Use for the template part navigation-overlay of headers with a menu button, such as Header in two rows or Header minimal, on dark brands or when the header is dark."
 msgstr ""
 
 #: patterns/navigation-overlay-fill.php
@@ -3474,7 +3634,7 @@ msgstr ""
 
 #: patterns/teaser-editorial-grid.php
 msgctxt "Pattern description"
-msgid "Magazine front with the latest post large on two thirds of the width, with image, category, title and excerpt, and the next four posts as a text column beside it. Use on a home or journal page when one story should lead."
+msgid "Magazine front with the latest post large on two thirds of the width, with image, category, title and excerpt, and the next four posts as a text column beside it, each post with a read-more link. Use on a home or journal page when one story should lead."
 msgstr ""
 
 #: patterns/teaser-featured-post.php
@@ -3514,7 +3674,7 @@ msgstr ""
 
 #: patterns/teaser-front-page.php
 msgctxt "Pattern description"
-msgid "Newspaper front page in three columns under a page heading: the sticky lead story wide with image, desk, headline, excerpt, author and date, beside it four headlines in brief and three more stories with small images. Use as the top of the home page of a news site that marks its lead story as sticky."
+msgid "Newspaper front page in three columns under a page heading: the sticky lead story wide with image, desk, headline, excerpt, author and date, beside it four headlines in brief and three more stories with small images, each story with a read-more link. Use as the top of the home page of a news site that marks its lead story as sticky."
 msgstr ""
 
 #: patterns/teaser-icon-tiles.php
@@ -3527,6 +3687,10 @@ msgstr ""
 
 #: patterns/teaser-icon-tiles.php
 msgid "Getting here"
+msgstr ""
+
+#: patterns/teaser-icon-tiles.php
+msgid "Learn more"
 msgstr ""
 
 #: patterns/teaser-icon-tiles.php
@@ -3548,7 +3712,7 @@ msgstr ""
 
 #: patterns/teaser-icon-tiles.php
 msgctxt "Pattern description"
-msgid "Heading and a short intro above four tiles, each with an icon and a title that links to its page; the whole tile is one link. Two across on phones, up to four across on wide screens. Use for a short menu of topics or services, such as the ways to plan a visit."
+msgid "Heading and a short intro above four tiles, each with an icon, a title that links to its page and a Learn more hint at its foot; the whole tile is one link. Two across on phones, up to four across on wide screens. Use for a short menu of topics or services, such as the ways to plan a visit."
 msgstr ""
 
 #: patterns/teaser-pictogram-list.php
@@ -3568,11 +3732,19 @@ msgid "A plan with every measure and a fixed price before any work starts."
 msgstr ""
 
 #: patterns/teaser-pictogram-list.php
+msgid "Learn more about planning"
+msgstr ""
+
+#: patterns/teaser-pictogram-list.php
 msgid "Building"
 msgstr ""
 
 #: patterns/teaser-pictogram-list.php
 msgid "Made in our own workshop and fitted by the people who built it."
+msgstr ""
+
+#: patterns/teaser-pictogram-list.php
+msgid "Learn more about building"
 msgstr ""
 
 #: patterns/teaser-pictogram-list.php
@@ -3584,7 +3756,15 @@ msgid "Worn or damaged parts restored, so the piece stays in use."
 msgstr ""
 
 #: patterns/teaser-pictogram-list.php
+msgid "Learn more about repairs"
+msgstr ""
+
+#: patterns/teaser-pictogram-list.php
 msgid "A yearly check that finds small faults before they grow."
+msgstr ""
+
+#: patterns/teaser-pictogram-list.php
+msgid "Learn more about care"
 msgstr ""
 
 #: patterns/teaser-pictogram-list.php
@@ -3594,11 +3774,15 @@ msgstr ""
 
 #: patterns/teaser-pictogram-list.php
 msgctxt "Pattern description"
-msgid "Heading and a short intro above four cards, each with a small pictogram or drawing on the left, shown whole, and a linked title with one sentence on the right. Two across on wide screens, a compact list on phones. Use for services or topics that have a pictogram and a page each."
+msgid "Heading and a short intro above four cards, each with a small pictogram or drawing on the left, shown whole, and a title, one sentence and a link on the right. Two across on wide screens, a compact list on phones. Use for services or topics that have a pictogram and a page each."
 msgstr ""
 
 #: patterns/teaser-posts-badge.php
 msgid "Notes from the team"
+msgstr ""
+
+#: patterns/teaser-posts-badge.php patterns/teaser-posts-grid.php patterns/teaser-posts-list.php patterns/teaser-posts-row.php patterns/teaser-posts-trio.php
+msgid "There are no posts here at the moment."
 msgstr ""
 
 #: patterns/teaser-posts-badge.php
@@ -3608,7 +3792,7 @@ msgstr ""
 
 #: patterns/teaser-posts-badge.php
 msgctxt "Pattern description"
-msgid "The three latest posts in a grid, each with its category as a badge on the featured image, a linked title, the date and the reading time. Use on product or landing pages to point to recent articles."
+msgid "The three latest posts in a grid, each with its category as a badge on the featured image, a linked title, the date, the reading time and a read-more link. Use on product or landing pages to point to recent articles."
 msgstr ""
 
 #: patterns/teaser-posts-grid.php
@@ -3622,7 +3806,7 @@ msgstr ""
 
 #: patterns/teaser-posts-grid.php
 msgctxt "Pattern description"
-msgid "Heading above the six latest posts in three columns, each with image, category, title, short excerpt and date. Use on a home or landing page to point readers to recent writing."
+msgid "Heading above the six latest posts in three columns, each with image, category, title, short excerpt, date and a read-more link at the foot. Use on a home or landing page to point readers to recent writing."
 msgstr ""
 
 #: patterns/teaser-posts-list.php
@@ -3632,7 +3816,7 @@ msgstr ""
 
 #: patterns/teaser-posts-list.php
 msgctxt "Pattern description"
-msgid "Heading above the five latest posts as a ruled list with the date on the left and title and excerpt on the right. Use where text matters more than images, such as a journal or news section."
+msgid "Heading above the five latest posts as a ruled list with the date on the left and title, excerpt and a read-more link on the right. Use where text matters more than images, such as a journal or news section."
 msgstr ""
 
 #: patterns/teaser-posts-row.php
@@ -3650,7 +3834,7 @@ msgstr ""
 
 #: patterns/teaser-posts-row.php
 msgctxt "Pattern description"
-msgid "Compact row of the four latest posts of one category or tag: heading and a link to the archive in one line above four small cards with image, linked title and date. Choose the category or tag in the filters of the query; without one it shows the latest posts and the link leads to the posts page. Use several in a row on a home page with many sections, places or topics."
+msgid "Compact row of the four latest posts of one category or tag: heading and a link to the archive in one line above four small cards with image, linked title, date and a read-more link. Choose the category or tag in the filters of the query; without one it shows the latest posts and the link leads to the posts page. Use several in a row on a home page with many sections, places or topics."
 msgstr ""
 
 #: patterns/teaser-posts-trio.php
@@ -3672,7 +3856,7 @@ msgstr ""
 
 #: patterns/teaser-posts-trio.php
 msgctxt "Pattern description"
-msgid "Heading and lead text in one row above the three latest posts as tall picture teasers, each with its date, a linked title and a short excerpt, then a button to the archive of the category or tag the query shows. Choose the category or tag in the filters of the query; without one it shows the latest posts and the button leads to the posts page. Use on topic, place or section pages that lead into their newest posts in the look of Hero with three teasers."
+msgid "Heading and lead text in one row above the three latest posts as tall picture teasers, each with its date, a linked title, a short excerpt and a read-more link, then a button to the archive of the category or tag the query shows. Choose the category or tag in the filters of the query; without one it shows the latest posts and the button leads to the posts page. Use on topic, place or section pages that lead into their newest posts in the look of Hero with three teasers."
 msgstr ""
 
 #: patterns/teaser-related-news.php
@@ -3686,7 +3870,7 @@ msgstr ""
 
 #: patterns/teaser-related-news.php
 msgctxt "Pattern description"
-msgid "Heading above the three latest posts on the topic of the current page, as cards with image, category, title, short excerpt and date. The topic comes from the categories and tags the page names, else from the categories of a post; without matching posts it shows the posts a plugin picks for the page, such as posts about it, else the latest posts, and without any other post it renders nothing. Use on service and topic pages to point to news on that topic."
+msgid "Heading above the three latest posts on the topic of the current page, as cards with image, category, title, short excerpt, date and a read-more link at the foot. The topic comes from the categories and tags the page names, else from the categories of a post; without matching posts it shows the posts a plugin picks for the page, such as posts about it, else the latest posts, and without any other post it renders nothing. Use on service and topic pages to point to news on that topic."
 msgstr ""
 
 #: patterns/teaser-services.php
@@ -3776,7 +3960,7 @@ msgid "https://leitvia.com"
 msgstr ""
 
 #: style.css
-msgid "Leitvia is an accessible block theme for full site editing, built on semantic design tokens. 91 patterns, 21 templates and 6 style variations cover blogs, magazines, company sites and WooCommerce shops. Built to meet WCAG 2.2 AA, and it loads nothing from other servers: fonts and images ship with the theme. Patterns use roles instead of fixed values, so editors and AI agents can change the whole design without breaking layout or contrast."
+msgid "Leitvia is an accessible block theme for full site editing, built on semantic design tokens. 92 patterns, 21 templates and 6 style variations cover blogs, magazines, company sites and WooCommerce shops. Built to meet WCAG 2.2 AA, and it loads nothing from other servers: fonts and images ship with the theme. Patterns use roles instead of fixed values, so editors and AI agents can change the whole design without breaking layout or contrast."
 msgstr ""
 
 #: style.css

@@ -435,6 +435,11 @@
 					"fontSize": "var:preset|font-size|meta"
 				}
 			},
+			"core/read-more": {
+				"typography": {
+					"fontWeight": "600"
+				}
+			},
 			"core/code": {
 				"typography": {
 					"fontFamily": "var:preset|font-family|mono",

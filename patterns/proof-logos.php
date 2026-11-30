@@ -8,7 +8,9 @@
  * Viewport Width: 1400
  *
  * The logos are Icon blocks from the leitvia collection (functions.php) and take the
- * text color, ink-muted here, so they follow every palette.
+ * text color, ink-muted here, so they follow every palette. The row has the block style
+ * Logo row: an Image block in place of an icon (the logo file of a client, its name as
+ * alt, a link to the proof) takes the shared height of the row.
  *
  * @package Leitvia
  */
@@ -21,8 +23,8 @@
 		<!-- wp:heading {"className":"is-style-eyebrow","textColor":"ink-muted"} -->
 		<h2 class="wp-block-heading is-style-eyebrow has-ink-muted-color has-text-color"><?php esc_html_e( 'Trusted by teams at', 'leitvia' ); ?></h2>
 		<!-- /wp:heading -->
-		<!-- wp:group {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|m","left":"var:preset|spacing|l"}}},"textColor":"ink-muted","layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"center"}} -->
-		<div class="wp-block-group has-ink-muted-color has-text-color">
+		<!-- wp:group {"className":"is-style-logos","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|m","left":"var:preset|spacing|l"}}},"textColor":"ink-muted","layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"center"}} -->
+		<div class="wp-block-group is-style-logos has-ink-muted-color has-text-color">
 			<!-- wp:icon {"icon":"leitvia/logo-1","style":{"dimensions":{"width":"7.40625rem"}},"ariaLabel":"<?php echo esc_attr__( 'Tervane', 'leitvia' ); ?>"} /-->
 			<!-- wp:icon {"icon":"leitvia/logo-2","style":{"dimensions":{"width":"10.6875rem"}},"ariaLabel":"<?php echo esc_attr__( 'Kolmar Works', 'leitvia' ); ?>"} /-->
 			<!-- wp:icon {"icon":"leitvia/logo-3","style":{"dimensions":{"width":"10.96875rem"}},"ariaLabel":"<?php echo esc_attr__( 'Brinnel and Co', 'leitvia' ); ?>"} /-->

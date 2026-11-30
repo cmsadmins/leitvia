@@ -13,8 +13,8 @@
 ?>
 <!-- wp:group {"metadata":{"name":"Hero"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"}}},"backgroundColor":"surface","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-surface-background-color has-background" style="padding-top:var(--wp--preset--spacing--xl);padding-bottom:var(--wp--preset--spacing--xl)">
-	<!-- wp:paragraph {"align":"wide","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.08em"}},"textColor":"ink-muted","fontSize":"meta"} -->
-	<p class="alignwide has-ink-muted-color has-text-color has-meta-font-size" style="letter-spacing:0.08em;text-transform:uppercase"><?php esc_html_e( 'Essay · October 14, 2026', 'leitvia' ); ?></p>
+	<!-- wp:paragraph {"align":"wide","className":"is-style-label","textColor":"ink-muted","fontSize":"meta"} -->
+	<p class="alignwide is-style-label has-ink-muted-color has-text-color has-meta-font-size"><?php esc_html_e( 'Essay · October 14, 2026', 'leitvia' ); ?></p>
 	<!-- /wp:paragraph -->
 	<!-- wp:heading {"level":1,"align":"wide","fontSize":"display"} -->
 	<h1 class="wp-block-heading alignwide has-display-font-size"><?php esc_html_e( 'What a river town remembers after the factories go quiet', 'leitvia' ); ?></h1>

@@ -3,7 +3,7 @@
  * Title: Editorial grid
  * Slug: leitvia/teaser-editorial-grid
  * Categories: posts
- * Description: Magazine front with the latest post large on two thirds of the width, with image, category, title and excerpt, and the next four posts as a text column beside it. Use on a home or journal page when one story should lead.
+ * Description: Magazine front with the latest post large on two thirds of the width, with image, category, title and excerpt, and the next four posts as a text column beside it, each post with a read-more link. Use on a home or journal page when one story should lead.
  * Keywords: posts, editorial, magazine, front page, lead story, query
  * Block Types: core/query
  * Viewport Width: 1400
@@ -31,6 +31,7 @@
 						<!-- wp:post-title {"level":3,"isLink":true,"style":{"elements":{"link":{"color":{"text":"var:preset|color|ink"}}}},"fontSize":"heading-m"} /-->
 						<!-- wp:post-excerpt {"excerptLength":40,"textColor":"ink-muted","fontSize":"lead"} /-->
 						<!-- wp:post-date {"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}}} /-->
+						<!-- wp:read-more /-->
 					</div>
 					<!-- /wp:group -->
 				<!-- /wp:post-template -->
@@ -48,6 +49,7 @@
 						<!-- wp:post-terms {"term":"category","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.1em","fontWeight":"500","fontSize":"0.75rem"}},"textColor":"accent"} /-->
 						<!-- wp:post-title {"level":3,"isLink":true,"style":{"elements":{"link":{"color":{"text":"var:preset|color|ink"}}}},"fontSize":"heading-s"} /-->
 						<!-- wp:post-date {"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}}} /-->
+						<!-- wp:read-more /-->
 					</div>
 					<!-- /wp:group -->
 				<!-- /wp:post-template -->

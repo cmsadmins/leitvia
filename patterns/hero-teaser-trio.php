@@ -3,7 +3,7 @@
  * Title: Hero with three teasers
  * Slug: leitvia/hero-teaser-trio
  * Categories: banner, featured
- * Description: Page intro as three large picture teasers: heading and lead text in one row above three tall images, each with a number, a linked title and one sentence below. Use on home pages that lead straight into three services, stories or offers instead of one big message.
+ * Description: Page intro as three large picture teasers: heading and lead text in one row above three tall images, each with a number, a title, one sentence and a link below. Use on home pages that lead straight into three services, stories or offers instead of one big message.
  * Keywords: hero, teasers, three, services, stories, intro, entry points
  * Viewport Width: 1400
  *
@@ -42,10 +42,13 @@
 			<p class="is-style-eyebrow has-accent-color has-text-color" style="margin-top:var(--wp--preset--spacing--s)">01</p>
 			<!-- /wp:paragraph -->
 			<!-- wp:heading {"fontSize":"heading-m"} -->
-			<h2 class="wp-block-heading has-heading-m-font-size"><a><?php esc_html_e( 'Brand and identity', 'leitvia' ); ?></a></h2>
+			<h2 class="wp-block-heading has-heading-m-font-size"><?php esc_html_e( 'Brand and identity', 'leitvia' ); ?></h2>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph {"textColor":"ink-muted"} -->
 			<p class="has-ink-muted-color has-text-color"><?php esc_html_e( 'Names, logos and type that work from the sign on the door to the smallest icon.', 'leitvia' ); ?></p>
+			<!-- /wp:paragraph -->
+			<!-- wp:paragraph {"className":"leitvia-card-cta","style":{"typography":{"fontWeight":"600"}}} -->
+			<p class="leitvia-card-cta" style="font-weight:600"><a><?php esc_html_e( 'Learn more about brand and identity', 'leitvia' ); ?></a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -58,10 +61,13 @@
 			<p class="is-style-eyebrow has-accent-color has-text-color" style="margin-top:var(--wp--preset--spacing--s)">02</p>
 			<!-- /wp:paragraph -->
 			<!-- wp:heading {"fontSize":"heading-m"} -->
-			<h2 class="wp-block-heading has-heading-m-font-size"><a><?php esc_html_e( 'Websites', 'leitvia' ); ?></a></h2>
+			<h2 class="wp-block-heading has-heading-m-font-size"><?php esc_html_e( 'Websites', 'leitvia' ); ?></h2>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph {"textColor":"ink-muted"} -->
 			<p class="has-ink-muted-color has-text-color"><?php esc_html_e( 'Sites that load fast, read well and stay easy to change for years.', 'leitvia' ); ?></p>
+			<!-- /wp:paragraph -->
+			<!-- wp:paragraph {"className":"leitvia-card-cta","style":{"typography":{"fontWeight":"600"}}} -->
+			<p class="leitvia-card-cta" style="font-weight:600"><a><?php esc_html_e( 'Learn more about our websites', 'leitvia' ); ?></a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -74,10 +80,13 @@
 			<p class="is-style-eyebrow has-accent-color has-text-color" style="margin-top:var(--wp--preset--spacing--s)">03</p>
 			<!-- /wp:paragraph -->
 			<!-- wp:heading {"fontSize":"heading-m"} -->
-			<h2 class="wp-block-heading has-heading-m-font-size"><a><?php esc_html_e( 'Care and hosting', 'leitvia' ); ?></a></h2>
+			<h2 class="wp-block-heading has-heading-m-font-size"><?php esc_html_e( 'Care and hosting', 'leitvia' ); ?></h2>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph {"textColor":"ink-muted"} -->
 			<p class="has-ink-muted-color has-text-color"><?php esc_html_e( 'Updates, backups and small changes, handled by the people who built the site.', 'leitvia' ); ?></p>
+			<!-- /wp:paragraph -->
+			<!-- wp:paragraph {"className":"leitvia-card-cta","style":{"typography":{"fontWeight":"600"}}} -->
+			<p class="leitvia-card-cta" style="font-weight:600"><a><?php esc_html_e( 'Learn more about care and hosting', 'leitvia' ); ?></a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

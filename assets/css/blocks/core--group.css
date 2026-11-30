@@ -10,13 +10,20 @@ body {
  * Headings of every block hyphenate by the language of the page (lang on html): words from 12 letters, at least 5 on
  * each side, so large type never splits off a short syllable ("bar-rierefreie") and a long compound still fits a phone.
  * No soft hyphens by hand: they end up in titles, feeds and search results. Without specificity, so tiles and cards
- * keep their closer limits and pages in easy language keep words whole.
+ * keep their closer limits and pages in easy language keep words whole. h1 and h2 are the largest: only compounds from
+ * 16 letters, 7 on each side, so a title such as "Ausstellungen" stays whole on a phone and only a word that cannot fit
+ * the line breaks.
  */
 :where(h1, h2, h3, h4, h5, h6) {
 	hyphens: auto;
 	hyphenate-limit-chars: 12 5 5;
 	-webkit-hyphenate-limit-before: 5;
 	-webkit-hyphenate-limit-after: 5;
+}
+:where(h1, h2) {
+	hyphenate-limit-chars: 16 7 7;
+	-webkit-hyphenate-limit-before: 7;
+	-webkit-hyphenate-limit-after: 7;
 }
 :where(:is(dt, dd, figcaption, summary, legend, label, .wp-block-post-navigation-link):not(:is(th, td) *)) {
 	overflow-wrap: anywhere;
@@ -174,6 +181,24 @@ header .has-ink-background-color.has-background .wp-block-site-title a:not(:hove
 	color: inherit;
 }
 
+/*
+ * Block style Logo row: the images in the group share one height instead of a width each, 2em of the font size of the
+ * group, down to 1.5em on phones. The font size of the group is the step (meta for small logos, lead or heading-s for
+ * large ones). Leitvia Studio sets --leitvia-logo-scale from the aspect ratio of each logo, so a wide word mark gets
+ * lower and a square sign higher and all come close to one area; no logo grows wider than 12em. On an inverse or ink
+ * band and on dark pages a logo is drawn in white from its alpha channel, like the site logo On dark band, so it needs
+ * a transparent background.
+ */
+.is-style-logos .wp-block-image img {
+	width: auto;
+	height: calc(clamp(1.5em, 1em + 2.5vw, 2em) * var(--leitvia-logo-scale, 1));
+	max-inline-size: min(100%, 12em);
+	object-fit: contain;
+}
+:is(.is-style-inverse, .has-ink-background-color, .leitvia-dark-page) .is-style-logos img {
+	filter: brightness(0) invert(1);
+}
+
 /* Header split: navigation, logo and button in three columns, the logo in the middle. */
 .wp-block-group.is-style-header-split {
 	display: grid;
@@ -224,13 +249,20 @@ header .has-ink-background-color.has-background .wp-block-site-title a:not(:hove
  * links leave the bar but not the page: functions.php (header_action_in_overlay) copies the whole bar to the end of the
  * menu. Without a menu button nothing is hidden and the bar wraps as before.
  */
+/* The menu button through a style query, not a :has() above the bar: a :has() above a selector without class restyles
+ * the whole page on every change in it. :root keeps the weight the rule had with :has(). */
 @media (max-width: 599.98px) {
-	header:has(.wp-block-navigation__responsive-container-open) .leitvia-service-bar > .wp-block-group {
-		justify-content: center;
+	header:has(.wp-block-navigation__responsive-container-open) {
+		--lv-menu-button: 1;
+	}
+	@container style(--lv-menu-button: 1) {
+		:root header .leitvia-service-bar > .wp-block-group {
+			justify-content: center;
 
-		& > :not(:last-child),
-		& > .wp-block-group:last-child > :not(:first-child) {
-			display: none;
+			& > :not(:last-child),
+			& > .wp-block-group:last-child > :not(:first-child) {
+				display: none;
+			}
 		}
 	}
 }
@@ -268,7 +300,8 @@ header .has-ink-background-color.has-background .wp-block-site-title a:not(:hove
  * top of such a group, so its own top value stays; a group inside the header sticks with the header and does not.
  *
  * Phones: a service bar on top of the header (leitvia-service-bar, first child of the outermost group, one line below
- * 600 px) scrolls away and only the row with logo and menu button sticks. The header sticks with a negative top of the
+ * 600 px) scrolls away and only the row with logo and menu button sticks. So does the announcement bar of Leitvia
+ * Studio as first block of the header or of its outermost group. The header sticks with a negative top of the
  * height of the bar, --leitvia-sticky-hidden: measured by Leitvia Studio as --leitvia-service-bar-height, else the two
  * paddings of the bar plus one line of the meta size at the line height 1.6 of the theme. The offset and the scroll padding shrink by
  * as much, so jump targets stop below the row. Focus on a link of the bar brings the bar back (top 0) until focus
@@ -289,7 +322,7 @@ html {
 	--wp-admin--admin-bar--position-offset: var(--leitvia-sticky-offset, 0px);
 }
 @media screen and (height >= 31.25rem) and (width > 20rem) and (width < 37.5rem) {
-	html:not(:has(.leitvia-service-bar :focus)):has(.wp-site-blocks > header > * > .leitvia-service-bar:first-child ~ * .wp-block-navigation__responsive-container-open) {
+	html:not(:has(:is(.leitvia-service-bar, .wp-block-leitvia-announcement-bar) :focus)):has(:is(.wp-site-blocks > header, .wp-site-blocks > header > *) > :is(.leitvia-service-bar, .wp-block-leitvia-announcement-bar):first-child ~ * .wp-block-navigation__responsive-container-open) {
 		--leitvia-sticky-hidden: var(--leitvia-service-bar-height, calc(2 * var(--wp--preset--spacing--xs) + 1.6 * var(--wp--preset--font-size--meta)));
 	}
 	html:not([style*="font-size"], [data-leitvia-header-tall]) .wp-site-blocks > header:not(:has(> :is(.is-style-scrolling-header, .is-style-sticky-header-desktop))) {
@@ -315,12 +348,61 @@ html {
 }
 
 /*
- * Two rows (header-two-rows): the first row (leitvia-header-top, first child of the outermost group) scrolls away at
- * every width and only the bar below it sticks, as the service bar on phones. Studio measures the row as
+ * Two rows (header-two-rows): from 1024 px the first row (leitvia-header-top, first child of the outermost group)
+ * scrolls away and only the bar below it sticks, as the service bar on phones. Studio measures the row as
  * --leitvia-header-top-height; without it the whole header sticks. Focus in the row (the search) brings it back.
+ * Logo and site title share the room the search leaves; a long title wraps beside the logo.
  */
-html:not(:has(.leitvia-header-top :focus)):has(.wp-site-blocks > header > * > .leitvia-header-top:first-child) {
-	--leitvia-sticky-hidden: var(--leitvia-header-top-height, 0px);
+@media (width >= 64rem) {
+	html:not(:has(.leitvia-header-top :focus)):has(.wp-site-blocks > header > * > .leitvia-header-top:first-child) {
+		--leitvia-sticky-hidden: var(--leitvia-header-top-height, 0px);
+	}
+}
+.leitvia-header-top > .is-layout-flex > .wp-block-group:first-child {
+	flex: 1 1 0;
+}
+/*
+ * Below 1024 px both rows share one line, which sticks as a whole: logo, site title (below 600 px one step smaller,
+ * two lines at most for a long name), the search button and the menu button of the bar, without its dark ground; five
+ * and more menu items would break the bar into two rows there. Core shows its menu button below 600 px only, so from
+ * 600 px the bar shows it too. No agent sets classes for it, the structure of the pattern is enough. The search opens
+ * below the line (core--search.css).
+ */
+@media (width < 64rem) {
+	.wp-block-group:has(> .leitvia-header-top:first-child + .has-background) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		position: relative;
+		/* Core preset classes always win: the bar takes a clear ink, its menu the real one again. */
+		--leitvia-ink: var(--wp--preset--color--ink);
+
+		& > .leitvia-header-top {
+			position: static;
+			padding-right: 0;
+		}
+		& > .leitvia-header-top + .has-background {
+			--wp--preset--color--ink: transparent;
+			padding-left: var(--wp--preset--spacing--xs);
+			color: inherit;
+		}
+		& .wp-block-navigation__responsive-container-open:not(.always-shown) {
+			display: flex;
+		}
+		& .wp-block-navigation__responsive-container:not(.hidden-by-default, .is-menu-open) {
+			display: none;
+		}
+	}
+	/* The menu of the bar without the :has() of the group: the path says the same, and a :has() above * would restyle the
+	 * whole page on every change in it. Outweighs the extra surfaces of the dark page, as the rule with :has() did. */
+	.wp-block-group > .leitvia-header-top:first-child + .has-background > * {
+		--wp--preset--color--ink: var(--leitvia-ink);
+	}
+}
+@media (width < 37.5rem) {
+	.wp-block-group:has(> .leitvia-header-top:first-child + .has-background) .wp-block-site-title {
+		--wp--preset--font-size--heading-s: var(--wp--preset--font-size--lead);
+	}
 }
 
 /*
@@ -393,6 +475,27 @@ html:not(:has(.leitvia-header-top :focus)):has(.wp-site-blocks > header > * > .l
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;
 	}
+}
+
+/*
+ * Call to action at the foot of a teaser card (theme standard): core/read-more in a query loop, a paragraph with the
+ * class leitvia-card-cta in a static card. In a grid the card and the group around the call stack as columns that
+ * fill the cell, so the calls of a row line up at the foot; a grid inside the grid stays a grid. Cards side by side
+ * (flex rows) keep their row; their text column fills the height. At least the space xs stays above the call.
+ */
+.is-layout-grid > .wp-block-post:has(.wp-block-read-more),
+:is(.is-layout-grid, .is-layout-grid > .wp-block-post) > .wp-block-group:not(.is-layout-grid, .is-layout-flex:not(.is-vertical)):has(.wp-block-read-more, .leitvia-card-cta),
+:is(.is-layout-grid, .is-layout-grid > .wp-block-post) > .wp-block-group > .wp-block-group:has(> :is(.wp-block-read-more, .leitvia-card-cta):last-child) {
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+	align-self: stretch;
+}
+:is(.is-layout-grid, .wp-block-post) > .wp-block-group :is(.wp-block-read-more, .leitvia-card-cta):last-child {
+	margin-block-start: auto;
+}
+:is(.is-layout-grid, .wp-block-post) .is-layout-flow > :has(+ :is(.wp-block-read-more, .leitvia-card-cta):last-child) {
+	margin-block-end: var(--wp--preset--spacing--xs);
 }
 
 /*
@@ -474,6 +577,7 @@ html:not(:has(.leitvia-header-top :focus)):has(.wp-site-blocks > header > * > .l
 				--leitvia-stage-surface: var(--wp--preset--color--surface);
 				--leitvia-stage-surface-alt: var(--wp--preset--color--surface-alt);
 				--leitvia-stage-stroke: var(--wp--preset--color--stroke);
+				--lv-stage: 1;
 			}
 			.wp-site-blocks > header > .is-style-overlay-header {
 				border-bottom-color: var(--leitvia-header-line);
@@ -486,15 +590,18 @@ html:not(:has(.leitvia-header-top :focus)):has(.wp-site-blocks > header > * > .l
 				--wp--preset--color--surface: var(--leitvia-header-ground);
 				--wp--preset--color--surface-alt: var(--leitvia-header-ground);
 				--wp--preset--color--stroke: var(--leitvia-header-line);
-
-				& > * {
-					--wp--preset--color--surface: var(--leitvia-stage-surface);
-					--wp--preset--color--surface-alt: var(--leitvia-stage-surface-alt);
-					--wp--preset--color--stroke: var(--leitvia-stage-stroke);
-				}
 			}
 			&:has(.is-style-overlay-header) main > .wp-block-post-content > .wp-block-cover:first-child > .wp-block-cover__inner-container {
 				margin-block-start: calc(var(--leitvia-sticky-header-height) + var(--leitvia-trail-height, 0px));
+			}
+		}
+		/* The children get the page colors back through a style query, not below the :has() of html: a :has() above *
+		 * would restyle the whole page on every change in it. :root body outweighs the rules of the dark page. */
+		@container style(--lv-stage: 1) {
+			:root body .wp-site-blocks > header > .is-style-overlay-header > * {
+				--wp--preset--color--surface: var(--leitvia-stage-surface);
+				--wp--preset--color--surface-alt: var(--leitvia-stage-surface-alt);
+				--wp--preset--color--stroke: var(--leitvia-stage-stroke);
 			}
 		}
 	}
@@ -508,10 +615,11 @@ html:not(:has(.leitvia-header-top :focus)):has(.wp-site-blocks > header > * > .l
 }
 
 /*
- * Post with sidebar (single): a flex group with the sidebar first, so its table of contents renders before the text.
+ * Post with sidebar (single, page-article): a flex group with the sidebar first, so its table of contents renders before the text.
  * Below 64rem both take the full width, sidebar on top; from 64rem the sidebar moves right at 20rem and sticks below
  * the header. leitvia-wide-only and leitvia-narrow-only show a block on one side of 64rem only (groups without a flex
- * layout), such as the byline under the title or in the sidebar. A sidebar with nothing but such blocks (no table of
+ * layout), such as the byline under the title or in the sidebar, also on a navigation, whose flex layout of core would
+ * win without :root. A sidebar with nothing but such blocks (no table of
  * contents) leaves the small screens too, so no empty gap stays above the text. Both columns may shrink below their
  * content (min-width 0), so a wide table scrolls in its figure instead of pushing the text past the screen.
  */
@@ -520,7 +628,7 @@ html:not(:has(.leitvia-header-top :focus)):has(.wp-site-blocks > header > * > .l
 	min-width: 0;
 }
 @media (width < 64rem) {
-	.leitvia-wide-only,
+	:root .leitvia-wide-only,
 	.leitvia-post-columns > .leitvia-post-aside:not(:has(> :not(.leitvia-wide-only))) {
 		display: none;
 	}
@@ -537,7 +645,7 @@ html:not(:has(.leitvia-header-top :focus)):has(.wp-site-blocks > header > * > .l
 		position: sticky;
 		top: calc(var(--leitvia-sticky-offset, 0px) + var(--wp--preset--spacing--m));
 	}
-	.leitvia-narrow-only {
+	:root .leitvia-narrow-only {
 		display: none;
 	}
 }
@@ -549,4 +657,12 @@ html:not(:has(.leitvia-header-top :focus)):has(.wp-site-blocks > header > * > .l
  */
 .wp-block-group.is-layout-constrained > .alignwide {
 	max-width: var(--wp--style--global--wide-size);
+}
+
+/*
+ * Key facts (content-answer-facts, class leitvia-facts): four across, but five or six facts go three across, so they
+ * break 3 + 2 or 2 x 3 instead of 4 + 1. Narrow screens keep fewer columns by the minimum width of 12rem.
+ */
+.wp-block-group.leitvia-facts.is-layout-grid:has(> :nth-child(5):nth-last-child(-n + 2)) {
+	grid-template-columns: repeat(auto-fill, minmax(max(12rem, (100% - 2 * var(--wp--preset--spacing--l)) / 3), 1fr));
 }

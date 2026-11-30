@@ -3,7 +3,7 @@
  * Title: Related posts
  * Slug: leitvia/hidden-page-related-posts
  * Categories: posts
- * Description: Up to three other posts from the categories of the current post (or its primary category or its tags, by the setting of the site) below a single post, as cards with featured image, category, linked title, excerpt and date, in three columns from tablet width and one on phones. Renders nothing when there are none.
+ * Description: Up to three other posts from the categories of the current post (or its primary category or its tags, by the setting of the site) below a single post, as cards with featured image, category, title, excerpt, date and a Continue reading hint, the title a link that covers the card, in three columns from tablet width and one on phones. Renders nothing when there are none.
  * Keywords: related posts, more articles, same category, query
  * Block Types: core/query
  * Inserter: no
@@ -30,6 +30,9 @@ require_once get_template_directory() . '/inc/post-details.php';
 				<!-- wp:post-title {"level":3,"isLink":true} /-->
 				<!-- wp:post-excerpt {"excerptLength":25} /-->
 				<!-- wp:post-date {"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}},"textColor":"ink-muted","fontSize":"meta"} /-->
+				<!-- wp:paragraph {"className":"leitvia-card-cta","style":{"typography":{"fontWeight":"600","textDecoration":"underline"}},"textColor":"accent"} -->
+				<p class="leitvia-card-cta has-accent-color has-text-color" style="font-weight:600;text-decoration:underline"><?php esc_html_e( 'Continue reading', 'leitvia' ); ?></p>
+				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->
 		</div>

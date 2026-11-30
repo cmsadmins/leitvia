@@ -3,16 +3,16 @@ Contributors: contexlabs
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.2.66
+Stable tag: 1.2.67
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, news, e-commerce, one-column, block-patterns, block-styles, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-site-editing, full-width-template, sticky-post, style-variations, template-editing, translation-ready, threaded-comments, wide-blocks
 
-Accessible block theme for full site editing: 91 patterns, WooCommerce templates, WCAG 2.2 AA, no external requests.
+Accessible block theme for full site editing: 92 patterns, WooCommerce templates, WCAG 2.2 AA, no external requests.
 
 == Description ==
 
-Leitvia is an accessible block theme for full site editing, built on semantic design tokens. 91 patterns, 21 templates and 6 style variations cover blogs, magazines, company sites and WooCommerce shops. Built to meet WCAG 2.2 AA, and it loads nothing from other servers: fonts and images ship with the theme. Patterns use roles instead of fixed values, so editors and AI agents can change the whole design without breaking layout or contrast.
+Leitvia is an accessible block theme for full site editing, built on semantic design tokens. 92 patterns, 21 templates and 6 style variations cover blogs, magazines, company sites and WooCommerce shops. Built to meet WCAG 2.2 AA, and it loads nothing from other servers: fonts and images ship with the theme. Patterns use roles instead of fixed values, so editors and AI agents can change the whole design without breaking layout or contrast.
 
 What you get with the theme alone, without any plugin:
 
@@ -151,6 +151,31 @@ Yes. The theme ships its design contract for agents, and Leitvia Studio gives ag
 
 == Changelog ==
 
+= 1.2.67 =
+* New: Image style Screen frames a screenshot like a browser window, with a bar of three dots above it, a hairline, the media radius and a raised shadow. For screens of a website, an admin area or an app, never for photos.
+* New: Pattern content-feature-tabs shows a product screen by screen: four tabs of the core Tabs block, each with a heading, two sentences and a link next to a screenshot in the style Screen. Without JavaScript the panels stand one below the other.
+* New: Pattern header-search-cta, a header with a search button that opens the field below the row, and a button for the main action.
+* New: Pattern navigation-overlay-dark, the phone menu across the whole screen on ink with text in surface. The navigation style Normal case keeps the items of the open menu in normal case; capitals stay the default, so existing sites look the same.
+* New: Pattern content-notice, a paragraph in a group with the style Note, Warning, Success or Tip.
+* New: Every teaser ends with a call to action. Post cards in query loops end with core/read-more, static cards with a link in the text (class leitvia-card-cta), and the calls of one row line up at the bottom. Post cards and related posts keep the title as the one link over the whole card, the call at the foot is a hint. A card call of up to three words gets the heading of its card as hidden text for screen readers.
+* New: The featured image stands at the top, after the first block of the content in text width, or not at all: featured_image and page_featured_image in leitvia_post_details, the filter leitvia_featured_image_place for single posts. A page or post leaves the featured image out when its content starts with the same image.
+* New: Paragraph style Label, the voice of an eyebrow without capitals and letter spacing. hero-text, hero-centered, hero-editorial and the fact labels of content-answer-facts use it; the style Eyebrow keeps its capitals.
+* New: The teaser-posts patterns show a sentence when the list is empty (core/query-no-results), and a section with such a sentence stays on the page instead of being hidden. A button bound to leitvia/query-archive takes its own address when the query has no term; filter leitvia_query_archive_url for other targets.
+* New: Block style Logos (is-style-logos) gives the logo images of a group one height from the font size of the group instead of a width per image, smaller on phones and white on dark bands; the logo group of proof-logos uses it.
+* New: The template page-article has a sidebar like single, with the table of contents beside the text on large screens.
+* Change: header-two-rows keeps logo, site title, search button and menu button on one sticky line below 1024 px. The search field opens below the line, and five menu items no longer break the bar.
+* Change: A mega menu with five columns or more shows three and two columns between 782 and 1200 px, with the card in the free cell of the second row, so it fits 1024 x 768 without scrolling.
+* Change: The announcement bar (leitvia/announcement-bar) as the first block of the header scrolls away on a phone like the service bar. Only the row with logo and menu button sticks, and focus in the bar brings it back.
+* Change: content-answer-facts with five or six facts breaks into 3 + 2 or 2 x 3 instead of 4 + 1.
+* Change: Images aligned left or right no longer float below 480 px. They stand on their own line, at most as wide as the column, also in older markup with div.wp-block-image.
+* Change: The menu patterns navigation-overlay-panel, navigation-overlay-fill and navigation-overlay-dark align items, submenus and the mega menu to the left on a phone; the arrow of the mega menu has the size of a submenu arrow.
+* Change: A first section in full width directly below the title loses its top padding, so the text follows the h1 at block spacing instead of about 140 px lower. Bands with their own ground and dark pages keep it.
+* Change: Pages style faster. No :has() sits above selectors without a class any more, which made Chromium restyle the whole page on every change; on a phone the front page needs 716 ms for styles instead of 1,208 ms.
+* Fix: The search button beside the header action and in the two-row header keeps its 48 px when open; the search field below covers neither the button nor the row.
+* Fix: The search field no longer animates with reduced motion or motion off. Core gave it a transition without a property, so everything moved when it opened.
+* Fix: A grid inside a grid stays a grid, only cards stack for their call to action. The lead post of the posts page keeps text and link centered beside the image.
+* Change: The theme CSS stays under 71 KB as shipped (70 KB before), and up to 160 KB of block stylesheets are printed inside the document.
+
 = 1.2.66 =
 * New: Patterns teaser-posts-trio (three tall image teasers with a button to the archive) and teaser-posts-row (a compact row of four cards with a link to all). Filter the query by a category or tag, and the button leads to the archive of that term through the new binding source leitvia/query-archive, else to the posts page.
 * New: Pattern header-two-rows: logo and search on the ground of the page, below them the menu as a dark bar at full width. Only the bar sticks, the first row scrolls away and comes back with the focus.
@@ -159,7 +184,11 @@ Yes. The theme ships its design contract for agents, and Leitvia Studio gives ag
 * Change: Archive titles show the name of the term without a prefix such as "Category:". An h1 in a term description becomes an h2, so the archive keeps one h1.
 * Change: header-search and header-masthead keep the search in the row beside the menu. From 600 to 1023 px the menu items move behind the menu button, below 600 px the search takes the second row; the logo keeps its size next to a long site title.
 * Fix: The category chips show the twelve largest categories in archives too, and also on a static front page without a posts page.
-* Change: The theme CSS stays under 65 KB as shipped (63 KB before).
+* Change: header-two-rows on phones: logo, site title (one step smaller, wraps to two lines), a search button and the menu button share one line, which sticks; the button opens the search field below the line, with the focus in it and Escape to close. From 600 px a narrow search field of 16rem stands right of logo and title.
+* New: The featured image on the page of its own post or page shows the caption of the image in the media library as figcaption, such as a photo credit; cards of query loops stay without.
+* Change: h1 and h2 hyphenate only words from 16 letters with 7 on each side, so a title such as "Ausstellungen" stays whole on a phone; smaller headings and cards keep their limits.
+* Fix: leitvia-narrow-only and leitvia-wide-only hide a navigation block too; the flex layout of core won before.
+* Change: The theme CSS stays under 68 KB as shipped (63 KB before).
 
 = 1.2.65 =
 * New: Patterns header-grid and footer-grid, a header and a footer in cells with 1 px lines at full width, stacked on phones (the footer two by two), and the menu overlays navigation-overlay-panel and navigation-overlay-fill.

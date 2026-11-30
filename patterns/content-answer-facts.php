@@ -23,12 +23,12 @@
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
-	<!-- wp:group {"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|l"},"blockGap":"var:preset|spacing|l"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"12rem"}} -->
-	<div class="wp-block-group alignwide" style="margin-top:var(--wp--preset--spacing--l)">
+	<!-- wp:group {"align":"wide","className":"leitvia-facts","style":{"spacing":{"margin":{"top":"var:preset|spacing|l"},"blockGap":"var:preset|spacing|l"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"12rem"}} -->
+	<div class="wp-block-group alignwide leitvia-facts" style="margin-top:var(--wp--preset--spacing--l)">
 		<!-- wp:group {"style":{"border":{"top":{"color":"var:preset|color|stroke","width":"0.0625rem"}},"spacing":{"padding":{"top":"var:preset|spacing|s"},"blockGap":"var:preset|spacing|xs"}}} -->
 		<div class="wp-block-group" style="border-top-color:var(--wp--preset--color--stroke);border-top-width:0.0625rem;padding-top:var(--wp--preset--spacing--s)">
-			<!-- wp:paragraph {"className":"is-style-eyebrow"} -->
-			<p class="is-style-eyebrow"><?php esc_html_e( 'Price', 'leitvia' ); ?></p>
+			<!-- wp:paragraph {"className":"is-style-label","textColor":"ink-muted","fontSize":"meta"} -->
+			<p class="is-style-label has-ink-muted-color has-text-color has-meta-font-size"><?php esc_html_e( 'Price', 'leitvia' ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph {"fontSize":"lead"} -->
 			<p class="has-lead-font-size"><?php esc_html_e( 'Fixed price after the first call', 'leitvia' ); ?></p>
@@ -37,8 +37,8 @@
 		<!-- /wp:group -->
 		<!-- wp:group {"style":{"border":{"top":{"color":"var:preset|color|stroke","width":"0.0625rem"}},"spacing":{"padding":{"top":"var:preset|spacing|s"},"blockGap":"var:preset|spacing|xs"}}} -->
 		<div class="wp-block-group" style="border-top-color:var(--wp--preset--color--stroke);border-top-width:0.0625rem;padding-top:var(--wp--preset--spacing--s)">
-			<!-- wp:paragraph {"className":"is-style-eyebrow"} -->
-			<p class="is-style-eyebrow"><?php esc_html_e( 'Duration', 'leitvia' ); ?></p>
+			<!-- wp:paragraph {"className":"is-style-label","textColor":"ink-muted","fontSize":"meta"} -->
+			<p class="is-style-label has-ink-muted-color has-text-color has-meta-font-size"><?php esc_html_e( 'Duration', 'leitvia' ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph {"fontSize":"lead"} -->
 			<p class="has-lead-font-size"><?php esc_html_e( 'Four to six weeks', 'leitvia' ); ?></p>
@@ -47,8 +47,8 @@
 		<!-- /wp:group -->
 		<!-- wp:group {"style":{"border":{"top":{"color":"var:preset|color|stroke","width":"0.0625rem"}},"spacing":{"padding":{"top":"var:preset|spacing|s"},"blockGap":"var:preset|spacing|xs"}}} -->
 		<div class="wp-block-group" style="border-top-color:var(--wp--preset--color--stroke);border-top-width:0.0625rem;padding-top:var(--wp--preset--spacing--s)">
-			<!-- wp:paragraph {"className":"is-style-eyebrow"} -->
-			<p class="is-style-eyebrow"><?php esc_html_e( 'Scope', 'leitvia' ); ?></p>
+			<!-- wp:paragraph {"className":"is-style-label","textColor":"ink-muted","fontSize":"meta"} -->
+			<p class="is-style-label has-ink-muted-color has-text-color has-meta-font-size"><?php esc_html_e( 'Scope', 'leitvia' ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph {"fontSize":"lead"} -->
 			<p class="has-lead-font-size"><?php esc_html_e( 'Five to ten pages', 'leitvia' ); ?></p>
@@ -57,8 +57,8 @@
 		<!-- /wp:group -->
 		<!-- wp:group {"style":{"border":{"top":{"color":"var:preset|color|stroke","width":"0.0625rem"}},"spacing":{"padding":{"top":"var:preset|spacing|s"},"blockGap":"var:preset|spacing|xs"}}} -->
 		<div class="wp-block-group" style="border-top-color:var(--wp--preset--color--stroke);border-top-width:0.0625rem;padding-top:var(--wp--preset--spacing--s)">
-			<!-- wp:paragraph {"className":"is-style-eyebrow"} -->
-			<p class="is-style-eyebrow"><?php esc_html_e( 'Afterwards', 'leitvia' ); ?></p>
+			<!-- wp:paragraph {"className":"is-style-label","textColor":"ink-muted","fontSize":"meta"} -->
+			<p class="is-style-label has-ink-muted-color has-text-color has-meta-font-size"><?php esc_html_e( 'Afterwards', 'leitvia' ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph {"fontSize":"lead"} -->
 			<p class="has-lead-font-size"><?php esc_html_e( 'Care and updates by the month', 'leitvia' ); ?></p>

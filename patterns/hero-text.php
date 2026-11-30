@@ -15,8 +15,8 @@
 <div class="wp-block-group alignfull has-surface-background-color has-background" style="padding-top:var(--wp--preset--spacing--xl);padding-bottom:var(--wp--preset--spacing--xl)">
 	<!-- wp:group {"align":"wide","layout":{"type":"constrained","contentSize":"48rem","justifyContent":"left"}} -->
 	<div class="wp-block-group alignwide">
-		<!-- wp:paragraph {"style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.08em"}},"textColor":"ink-muted","fontSize":"meta"} -->
-		<p class="has-ink-muted-color has-text-color has-meta-font-size" style="letter-spacing:0.08em;text-transform:uppercase"><?php esc_html_e( 'Services', 'leitvia' ); ?></p>
+		<!-- wp:paragraph {"className":"is-style-label","textColor":"ink-muted","fontSize":"meta"} -->
+		<p class="is-style-label has-ink-muted-color has-text-color has-meta-font-size"><?php esc_html_e( 'Services', 'leitvia' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- wp:heading {"level":1,"fontSize":"display"} -->
 		<h1 class="wp-block-heading has-display-font-size"><?php esc_html_e( 'Furniture repairs that last another twenty years', 'leitvia' ); ?></h1>

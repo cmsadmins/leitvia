@@ -21,14 +21,15 @@ body:has(main .wp-block-post-content .wp-block-search) header .wp-block-search {
  * menu. Below 1024 px the items go behind the menu button, as in header-cta, and the logo group takes the room button
  * and search leave. Below 600 px the search takes a line of its own at full width.
  */
-header .is-layout-flex:has(> .wp-block-navigation) > .wp-block-search {
+header .is-layout-flex:has(> .wp-block-navigation) > .wp-block-search:not(.wp-block-search__button-only) {
 	flex: 0 1 16rem;
 	min-width: 11rem;
 }
-header .is-layout-flex:has(> .wp-block-search) > .wp-block-navigation {
+header .is-layout-flex:has(> .wp-block-search:not(.wp-block-search__button-only)) > .wp-block-navigation {
 	flex: 2 1 0;
 }
-header .is-layout-flex:has(> .wp-block-navigation):has(> .wp-block-search) > .wp-block-group:first-child {
+/* Its siblings by its own :has(): a :has() of the row above .wp-block-group would restyle every group on a change. */
+header .is-layout-flex > .wp-block-group:first-child:has(~ .wp-block-navigation):has(~ .wp-block-search) {
 	flex: 1 1 0;
 
 	& > .wp-block-site-logo {
@@ -49,7 +50,78 @@ header .is-layout-flex:has(> .wp-block-navigation):has(> .wp-block-search) > .wp
 	}
 }
 @media (max-width: 599.98px) {
-	header .is-layout-flex:has(> .wp-block-navigation) > .wp-block-search {
+	header .is-layout-flex:has(> .wp-block-navigation) > .wp-block-search:not(.wp-block-search__button-only) {
 		flex-basis: 100%;
 	}
+}
+
+/*
+ * Search that opens from its button (core: button only, header-two-rows). Core keeps the field hidden until the button
+ * is pressed, then moves the focus into it; Escape or leaving the form closes it and the focus returns to the button.
+ * From 1024 px the closed search looks like a narrow field of 16rem, the button with the magnifier fills it, so a click
+ * anywhere opens it in the same place. Below 1024 px the button alone stands in the line and the open field lies below
+ * the header across its width, so it takes no room from logo and title. Beside the header action (header-search-cta) the
+ * button alone stands in the row at every width and the open field hangs below it, as wide as 20rem or the screen.
+ */
+:is(.leitvia-header-top, header :has(> .is-style-header-action)) .wp-block-search__button-only .wp-block-search__button {
+	min-width: 3rem;
+	min-height: 3rem; /* the open field leaves the row, the button keeps its 48 px */
+	align-items: center;
+	padding: 0 var(--wp--preset--spacing--xs);
+	border: 0;
+	background: none;
+	color: inherit;
+}
+header :has(> .is-style-header-action) > .wp-block-search__button-only {
+	position: relative;
+	flex: none;
+
+	&:not(.wp-block-search__searchfield-hidden) .wp-block-search__input {
+		position: absolute;
+		inset: calc(100% + var(--wp--preset--spacing--xxs)) 0 auto auto;
+		z-index: 2;
+		width: min(20rem, 100vw - 2 * var(--wp--style--root--padding-right));
+		background-color: var(--wp--preset--color--surface);
+		box-shadow: var(--wp--preset--shadow--subtle);
+	}
+}
+.leitvia-header-top .wp-block-search__button-only {
+	@media (width >= 64rem) {
+		& .wp-block-search__inside-wrapper {
+			width: 16rem;
+			border: 1px solid var(--wp--preset--color--ink-muted);
+			border-radius: var(--wp--preset--border-radius--s);
+		}
+		& .wp-block-search__input {
+			border: 0;
+		}
+		&.wp-block-search__searchfield-hidden .wp-block-search__button {
+			flex: auto;
+			justify-content: flex-end;
+		}
+	}
+	@media (width < 64rem) {
+		&:not(.wp-block-search__searchfield-hidden) .wp-block-search__input {
+			position: absolute;
+			inset: calc(100% + var(--wp--preset--spacing--xxs)) var(--wp--style--root--padding-right) auto var(--wp--style--root--padding-left);
+			z-index: 2;
+			width: auto;
+			background-color: var(--wp--preset--color--surface);
+			box-shadow: var(--wp--preset--shadow--subtle);
+		}
+	}
+}
+
+/*
+ * Core gives the field of a button-only search transition-duration 300ms without a property, so everything about it
+ * moves as it opens, also its place below the header. With reduced motion or Motion off (html or body
+ * .leitvia-motion-off) it opens at once.
+ */
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-search__button-only .wp-block-search__input {
+		transition: none;
+	}
+}
+.leitvia-motion-off .wp-block-search__button-only .wp-block-search__input {
+	transition: none;
 }

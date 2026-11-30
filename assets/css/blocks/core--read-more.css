@@ -1,0 +1,8 @@
+/*
+ * Read-more link (core/read-more), the call to action at the foot of every post teaser of the theme: core takes the
+ * underline away, the theme keeps it as on every text link, so the link is not marked by color alone (WCAG 1.4.1). The
+ * weight 600 comes from theme.json. A block that sets a text decoration of its own keeps it.
+ */
+.wp-block-read-more:not([style*="text-decoration"]):any-link {
+	text-decoration: underline;
+}

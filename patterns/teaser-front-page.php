@@ -3,7 +3,7 @@
  * Title: Front page
  * Slug: leitvia/teaser-front-page
  * Categories: posts
- * Description: Newspaper front page in three columns under a page heading: the sticky lead story wide with image, desk, headline, excerpt, author and date, beside it four headlines in brief and three more stories with small images. Use as the top of the home page of a news site that marks its lead story as sticky.
+ * Description: Newspaper front page in three columns under a page heading: the sticky lead story wide with image, desk, headline, excerpt, author and date, beside it four headlines in brief and three more stories with small images, each story with a read-more link. Use as the top of the home page of a news site that marks its lead story as sticky.
  * Keywords: posts, front page, newspaper, news, lead story, sticky, query
  * Block Types: core/query
  * Viewport Width: 1400
@@ -43,6 +43,7 @@
 							<!-- wp:post-date {"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}}} /-->
 						</div>
 						<!-- /wp:group -->
+						<!-- wp:read-more /-->
 					</div>
 					<!-- /wp:group -->
 				<!-- /wp:post-template -->
@@ -63,6 +64,7 @@
 						<!-- wp:post-terms {"term":"category","style":{"typography":{"fontWeight":"600"}},"textColor":"accent","fontSize":"meta","fontFamily":"ui"} /-->
 						<!-- wp:post-title {"level":3,"isLink":true,"style":{"typography":{"fontWeight":"600","lineHeight":"1.2"},"elements":{"link":{"color":{"text":"var:preset|color|ink"}}}},"fontSize":"heading-s"} /-->
 						<!-- wp:post-excerpt {"excerptLength":18,"textColor":"ink-muted","fontSize":"meta"} /-->
+						<!-- wp:read-more /-->
 					</div>
 					<!-- /wp:group -->
 				<!-- /wp:post-template -->
@@ -83,6 +85,7 @@
 						<!-- wp:post-featured-image {"aspectRatio":"16/9","sizeSlug":"medium_large"} /-->
 						<!-- wp:post-title {"level":3,"isLink":true,"style":{"typography":{"fontWeight":"600","lineHeight":"1.2"},"elements":{"link":{"color":{"text":"var:preset|color|ink"}}}},"fontSize":"heading-s"} /-->
 						<!-- wp:post-date {"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}}} /-->
+						<!-- wp:read-more /-->
 					</div>
 					<!-- /wp:group -->
 				<!-- /wp:post-template -->

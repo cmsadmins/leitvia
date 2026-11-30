@@ -3,7 +3,7 @@
  * Title: Header in two rows
  * Slug: leitvia/header-two-rows
  * Categories: header
- * Description: Site logo and title on the left and a search field on the right on the page ground, below them the main navigation as a dark bar across the full width; only the bar stays at the top of the screen while the page scrolls. Use on portals and magazines with many sections, where the menu needs a row of its own.
+ * Description: Site logo and title on the left and a narrow search field on the right on the page ground, below them the main navigation as a dark bar across the full width; only the bar stays at the top of the screen while the page scrolls. Below 1024 px logo, title, a search button that opens the field and the menu button share one line. Use on portals and magazines with many sections, where the menu needs a row of its own.
  * Keywords: header, navigation, menu, search, logo, two rows, dark bar, portal, magazine
  * Block Types: core/template-part/header
  * Viewport Width: 1400
@@ -24,7 +24,7 @@
 				<!-- wp:site-title {"level":0,"fontSize":"heading-s","fontFamily":"heading"} /-->
 			</div>
 			<!-- /wp:group -->
-			<!-- wp:search {"label":"<?php echo esc_attr__( 'Site search', 'leitvia' ); ?>","showLabel":false,"buttonText":"<?php echo esc_attr__( 'Search', 'leitvia' ); ?>"} /-->
+			<!-- wp:search {"label":"<?php echo esc_attr__( 'Site search', 'leitvia' ); ?>","showLabel":false,"buttonText":"<?php echo esc_attr__( 'Search', 'leitvia' ); ?>","buttonPosition":"button-only","buttonUseIcon":true} /-->
 		</div>
 		<!-- /wp:group -->
 	</div>

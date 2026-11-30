@@ -1,6 +1,6 @@
 {
 	"$comment": "Machine-readable design contract of the Leitvia theme. Agents read this instead of guessing. Semver: major = removed or renamed role/pattern, minor = added, patch = descriptions. Explained for humans in design.md. A reference checker for compositionRules lives in the Leitvia monorepo and is not shipped with the theme. pageFrames: slots are unordered and may repeat; a page fills them with any number of patterns whose role the slot allows. Patterns with role frame (header, footer, hidden page parts) carry placeholder composition metadata that checks ignore. sectionKinds: what a section does for a page (answer, facts, packages, tiles, steps, faq, related); a pattern names the kinds it fills in provides, a page frame names the kinds it needs in requires (a finding missingSection) and those it advises in recommends (a finding recommendedSection without points). A kind that is a composition role (hook, context, proof, detail, offer, close) is filled by any section of that role. The frame is checked only when the page names it (compose-page, check-composition with frame), so pages without a frame keep their score. A pattern may list in continues the patterns it continues as one section, such as price cards after a row of their parts: next to one of them it repeats no layout and tone.",
-	"contractVersion": "1.13.19",
+	"contractVersion": "1.13.20",
 	"theme": "leitvia",
 	"rules": [
 		"Use only role presets. Never hex, px, custom CSS or !important.",
@@ -11,7 +11,8 @@
 		"Text over an image sits on an overlay or in a box with a role pair from 'pairs', never straight on the image.",
 		"Follow compositionRules before publishing.",
 		"Never convey meaning by color alone; badges, labels and icons carry text.",
-		"Keep one left edge and one text width on every page type; see layout."
+		"Keep one left edge and one text width on every page type; see layout.",
+		"Every teaser card ends in a call to action at its foot: core/read-more in a query loop (set its content for another text, such as Visit the exhibition), a link that names its target in a static card (paragraph with the class leitvia-card-cta). A card that is one link as a whole shows the call as text, never as a second link."
 	],
 	"layout": {
 		"$comment": "Width and left edge of every page. theme.json sets the root padding to max(spacing m, (100vw - wideSize) / 2), so the padding of the page is the wide edge; templates lay out main and the post content as constrained with justifyContent left. The Leitvia monorepo checks the templates statically (lint rule template-left-edge) and measures the edge on every template.",
@@ -498,7 +499,7 @@
 		{
 			"name": "navigation-overlay",
 			"area": "navigation-overlay",
-			"purpose": "Menu of every header pattern: close button and the navigation as a vertical list on the page background. Opens from the menu button on small screens, and on header-minimal and header-grid at every width. Patterns for it: navigation-overlay-panel (a panel from the right) and navigation-overlay-fill (the whole screen on the accent), with update-template-part."
+			"purpose": "Menu of every header pattern: close button and the navigation as a vertical list on the page background. Opens from the menu button on small screens, and on header-minimal and header-grid at every width. Patterns for it: navigation-overlay-panel (a panel from the right), navigation-overlay-fill (the whole screen on the accent) and navigation-overlay-dark (the whole screen on ink), with update-template-part. An edit of backgroundColor with the matching textColor on the outer group recolors any of them, such as ink with surface. The three set the items in capitals; className is-style-normal-case on their navigation keeps the items as typed, the choice for new sites."
 		}
 	],
 	"templates": [
@@ -532,7 +533,7 @@
 		},
 		{
 			"slug": "page-article",
-			"purpose": "Custom template for a guide or long read under a page address, laid out like a post: breadcrumbs, the one h1, excerpt, byline (author, publish and update dates, reading time), 16:9 featured image, content, the author box and comments. compose-page gives it to a page with the frame article; Leitvia Studio prints an Article with author and dates for it."
+			"purpose": "Custom template for a guide or long read under a page address, laid out like a post: breadcrumbs, the one h1, excerpt, byline (author, publish and update dates, reading time), 16:9 featured image, content with the sidebar of single beside it on large screens (a table of contents when a plugin adds one, author and dates), the author box and comments. compose-page gives it to a page with the frame article; Leitvia Studio prints an Article with author and dates for it."
 		},
 		{
 			"slug": "page-dark",
@@ -646,7 +647,7 @@
 			"block": "core/group",
 			"name": "note",
 			"purpose": "Neutral hint box on a tinted background, without a left accent line.",
-			"context": "Inside the content, for a short neutral hint of one to three sentences."
+			"context": "Inside the content, for a short neutral hint of one to three sentences (see content-notice)."
 		},
 		{
 			"block": "core/group",
@@ -685,6 +686,12 @@
 			"context": "At most one card per row, next to cards with the style card; its button is the primary one, the others take the outline style."
 		},
 		{
+			"block": "core/group",
+			"name": "logos",
+			"purpose": "A row of logo images of one height in place of a width per image: 2em of the font size of the group, 1.5em on phones. The fontSize of the group is the step (meta for small, lead or heading-s for large logos). On an inverse or ink band and on dark pages the logos are drawn in white from their alpha channel.",
+			"context": "The group that holds the logos of clients, partners or seals, as in the pattern proof-logos: one Image block per logo with the name as alt and, where there is one, a link to the proof (href). Logo files need a transparent background; never for photos."
+		},
+		{
 			"block": "core/gallery",
 			"name": "collage",
 			"purpose": "Three to five photos set off against each other on a grid of 6 by 6 cells, each reaching at most a sixth into its neighbour, media radius and the subtle shadow; on phones two offset columns without overlap.",
@@ -695,6 +702,12 @@
 			"name": "illustration",
 			"purpose": "Cut-out illustration on a transparent background: no media radius, no shadow.",
 			"context": "Illustrations and cut-out product shots, never photos."
+		},
+		{
+			"block": "core/image",
+			"name": "screen",
+			"purpose": "Screenshot in the frame of a browser window: a bar with three dots above the image, hairline, media radius, raised shadow.",
+			"context": "Screenshots of a website, an admin screen or an app next to the text that explains them (see content-feature-tabs); never for photos or illustrations."
 		},
 		{
 			"block": "core/list",
@@ -745,6 +758,12 @@
 			"context": "The main navigation of a header, for a sober technical or corporate site whose menu should stay one quiet line. Type the items in normal case."
 		},
 		{
+			"block": "core/navigation",
+			"name": "normal-case",
+			"purpose": "The items of the open menu as typed: the menu patterns of the part navigation-overlay (navigation-overlay-panel, -fill, -dark) set their items in capitals, this style keeps normal case and normal letter spacing. Outside the open menu nothing changes.",
+			"context": "The navigation inside a menu pattern of the template part navigation-overlay, the default for new sites: menus read best in normal case. Type the items in normal case."
+		},
+		{
 			"block": "core/paragraph",
 			"name": "badge",
 			"purpose": "Small square label in caps on a tint, such as a plan highlight or a status.",
@@ -755,6 +774,12 @@
 			"name": "eyebrow",
 			"purpose": "Short label in capitals by CSS (text-transform, so type it in normal case), 12 px in the ui font, in accent; its weight follows fontWeight.eyebrow of the token set.",
 			"context": "Directly above a section heading, two to four words; also the hint of a price card (Save 19 %) and the heads of footer link columns. Never type capitals: the style sets them, and screen readers read typed capitals letter by letter."
+		},
+		{
+			"block": "core/paragraph",
+			"name": "label",
+			"purpose": "Short label in normal case in the ui font, weight 600; size and color come from the block (meta and ink-muted in the patterns). The eyebrow without capitals and letter spacing.",
+			"context": "The line above a page title (hero-text, hero-centered, hero-editorial) and the labels of facts (content-answer-facts). For capitals change the className to is-style-eyebrow; it also takes the accent color."
 		},
 		{
 			"block": "core/paragraph",
@@ -882,9 +907,10 @@
 		"accentMinGap": 2,
 		"maxDensityRun": 2,
 		"heroFirstOnly": true,
+		"numberedKind": "steps",
 		"maxSections": 12,
 		"scoring": {
-			"$comment": "A page starts at 100 and loses these points per finding, down to 0. heroTemplate: a hero on a template that shows the title; maxSections: more sections than maxSections; unknownPattern: a section that is no listed pattern. missingSection: a kind the page frame requires is on no section; recommendedSection: a kind the frame recommends is missing, named without points.",
+			"$comment": "A page starts at 100 and loses these points per finding, down to 0. heroTemplate: a hero on a template that shows the title; maxSections: more sections than maxSections; unknownPattern: a section that is no listed pattern. missingSection: a kind the page frame requires is on no section; recommendedSection: a kind the frame recommends is missing, named without points. numbered: two sections of the kind numberedKind (numbered sequences such as steps 01 to 04) in a row; numberedPage: a second one elsewhere on the page, named without points.",
 			"heroFirstOnly": 20,
 			"heroTemplate": 20,
 			"noAdjacentRepeat": 10,
@@ -894,7 +920,9 @@
 			"maxSections": 10,
 			"unknownPattern": 25,
 			"missingSection": 10,
-			"recommendedSection": 0
+			"recommendedSection": 0,
+			"numbered": 10,
+			"numberedPage": 0
 		},
 		"narrative": [
 			"hook",
@@ -1023,6 +1051,49 @@
 				"tiles",
 				"steps",
 				"faq",
+				"close"
+			]
+		},
+		{
+			"type": "topic",
+			"purpose": "The overview of a place or a topic without offers of its own, such as a district or a theme of a guide: answer the main question, give the key facts, list what belongs to it and lead to every page of it.",
+			"template": "page-landing",
+			"slots": [
+				{
+					"name": "intro",
+					"roles": [
+						"hook"
+					]
+				},
+				{
+					"name": "content",
+					"roles": [
+						"context",
+						"detail"
+					]
+				},
+				{
+					"name": "context",
+					"roles": [
+						"proof"
+					]
+				},
+				{
+					"name": "actions",
+					"roles": [
+						"close"
+					]
+				}
+			],
+			"requires": [
+				"hook",
+				"answer",
+				"facts",
+				"tiles",
+				"faq"
+			],
+			"recommends": [
+				"related",
 				"close"
 			]
 		},
@@ -1697,6 +1768,34 @@
 			}
 		},
 		{
+			"slug": "leitvia/content-notice",
+			"title": "Notice",
+			"description": "One short paragraph in a framed notice box in the content width, with the group style Note; Warning, Success or Tip set the tone. Use for a hint readers must not miss, such as changed opening hours, a closed entrance or a deadline; a link can go on a passage of the text.",
+			"area": "content",
+			"useWhen": "One hint of one to three sentences that readers must see before they go on, such as changed opening hours, a closure, a deadline or a condition. Set the tone with className on the inner group: is-style-note (neutral), is-style-warning (a caution, start with a word that names the risk), is-style-success (a confirmation) or is-style-tip (advice). add_link of leitvia/update-block sets a link on a passage of the text, such as the page with the details.",
+			"composition": {
+				"tone": "surface",
+				"density": "dense",
+				"layout": "centered",
+				"weight": "light",
+				"role": "context",
+				"width": "reading"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "The text needs a heading, a list or more than three sentences (use content-text), it is advice in the voice of a named author (use content-author-tip), or the page already shows a notice within two sections.",
+				"a11y": "A plain paragraph in a group: the frame and tint carry no meaning alone, so the first words name what the notice is about, such as Closed or Please note. Text stays ink on the light tint of every style; a link stays underlined.",
+				"contentLength": {
+					"heading": null,
+					"text": [
+						60,
+						220
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
 			"slug": "leitvia/content-ornament",
 			"title": "Ornament divider",
 			"description": "One small decorative drawing centered between two sections, shown whole on the page background with little space above and below. Use to repeat a motif of the brand as a quiet divider, at most twice per page.",
@@ -2182,6 +2281,45 @@
 					"text": [
 						150,
 						300
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia/content-feature-tabs",
+			"title": "Features as tabs with screenshots",
+			"description": "Heading and a short lead above four tabs; each tab holds a heading, two sentences and a link next to a screenshot in the frame of a browser window. Use to show what a product does screen by screen. Without JavaScript the panels show one below the other.",
+			"area": "content",
+			"useWhen": "A product, app or service with three to six screens that each explain one feature, such as a software landing page.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "split",
+				"weight": "heavy",
+				"role": "detail",
+				"width": "wide"
+			},
+			"images": [
+				{
+					"aspectRatio": "16/10",
+					"displayWidth": "48rem",
+					"recommendedSize": "1600x1000",
+					"count": 4,
+					"source": "inline"
+				}
+			],
+			"docs": {
+				"avoidWhen": "Photos or illustrations without a screen (use content-text-media), or features without a screenshot each (use content-feature-grid).",
+				"a11y": "Each tab label names the feature; the alt text of each screenshot says what the screen shows. Without JavaScript all panels stay readable one below the other.",
+				"contentLength": {
+					"heading": [
+						30,
+						70
+					],
+					"text": [
+						60,
+						200
 					]
 				},
 				"replacedBy": null
@@ -2778,6 +2916,31 @@
 			}
 		},
 		{
+			"slug": "leitvia/header-search-cta",
+			"title": "Header with search and button",
+			"description": "Site logo and title on the left, the main navigation, a search button with a magnifier and one button for the main action on the right, with a fine line below. The search button opens the search field below it. Below 1024 px the menu items collapse behind the menu button; the search stays in the header, and the button for the main action moves into the menu below 600 px. Use when visitors search as well as browse and one action matters on every page.",
+			"area": "header",
+			"useWhen": "Sites with many pages or posts and one action that matters on every page: visitors find content by search (a second way to every page, WCAG 2.4.5) and the action stays in view.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "split",
+				"weight": "light",
+				"role": "frame",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "More than six top level menu items; no single main action, use header-search; a search field that should stand open, use header-search or header-two-rows.",
+				"a11y": "Labelled navigation with a menu button on small screens; the search button has the name Search, opens a labelled field that takes the focus, and Escape closes it with the focus back on the button; the button link names its target and stays reachable at every width, in the header or at the end of the menu.",
+				"contentLength": {
+					"heading": null,
+					"text": null
+				},
+				"replacedBy": null
+			}
+		},
+		{
 			"slug": "leitvia/header-grid",
 			"title": "Header in grid cells",
 			"description": "The header as a table of cells with 1 px lines in the text color: a slim light service row with two groups of links on the left and right, then one link on the left, site logo and title in the wide middle cell and a menu button labelled Menu on the right that opens the navigation overlay at every width. Below 600 px the service row stays on top, link and menu button share the next row and the logo takes a row of its own. Use for agencies, studios and portfolios with a graphic, grid based look.",
@@ -2830,7 +2993,7 @@
 		{
 			"slug": "leitvia/header-two-rows",
 			"title": "Header in two rows",
-			"description": "Site logo and title on the left and a search field on the right on the page ground, below them the main navigation as a dark bar across the full width; only the bar stays at the top of the screen while the page scrolls. Use on portals and magazines with many sections, where the menu needs a row of its own.",
+			"description": "Site logo and title on the left and a narrow search field on the right on the page ground, below them the main navigation as a dark bar across the full width; only the bar stays at the top of the screen while the page scrolls. Below 1024 px logo, title, a search button that opens the field and the menu button share one line. Use on portals and magazines with many sections, where the menu needs a row of its own.",
 			"area": "header",
 			"useWhen": "Portals, magazines and sites with many sections or long menu labels, where the menu needs the whole width and visitors search often.",
 			"composition": {
@@ -3217,7 +3380,7 @@
 		{
 			"slug": "leitvia/hero-teaser-trio",
 			"title": "Hero with three teasers",
-			"description": "Page intro as three large picture teasers: heading and lead text in one row above three tall images, each with a number, a linked title and one sentence below. Use on home pages that lead straight into three services, stories or offers instead of one big message.",
+			"description": "Page intro as three large picture teasers: heading and lead text in one row above three tall images, each with a number, a title, one sentence and a link below. Use on home pages that lead straight into three services, stories or offers instead of one big message.",
 			"area": "hero",
 			"useWhen": "Home pages that lead straight into three services, stories or offers of equal weight.",
 			"composition": {
@@ -3239,7 +3402,7 @@
 			],
 			"docs": {
 				"avoidWhen": "Only one offer, or teasers without strong photos; follow it with a list or text section, not with another grid.",
-				"a11y": "Holds the only h1; teaser titles are h2 links that name their target. Each image needs alt text unless the title says everything it shows.",
+				"a11y": "Holds the only h1; teaser titles are h2, and the link below each sentence names its target (Learn more about websites), one link per teaser. Each image needs alt text unless the title says everything it shows.",
 				"contentLength": {
 					"heading": [
 						20,
@@ -3645,7 +3808,7 @@
 		{
 			"slug": "leitvia/hidden-page-post-card",
 			"title": "Post card",
-			"description": "One post in a post grid: 16:9 featured image, category, title, excerpt and date. The title is the one link and covers the whole card; the category links stay their own targets.",
+			"description": "One post in a post grid: 16:9 featured image, category, title, excerpt, date and a Continue reading hint at the foot. The title is the one link and covers the whole card; the category links stay their own targets.",
 			"area": "page",
 			"useWhen": "Inserted by the home, archive, author and index templates as the content of each post in the post grid.",
 			"composition": {
@@ -3667,7 +3830,7 @@
 			],
 			"docs": {
 				"avoidWhen": "Never insert manually; it is hidden from the inserter and owned by a template.",
-				"a11y": "The h2 title link is the one link to the post and covers the card, so a screen reader hears each post once; category links stay separate. The image has no link, and an alt text that only repeats the title is emptied. Keyboard focus rings the whole card.",
+				"a11y": "The read-more link at the foot is the one link to the post and covers the card, core adds the post title to its name, so a screen reader hears each post once; the title is a plain h2 and category links stay separate. The image has no link, and an alt text that only repeats the title is emptied. Keyboard focus rings the whole card.",
 				"contentLength": {
 					"heading": null,
 					"text": null
@@ -3756,7 +3919,7 @@
 		{
 			"slug": "leitvia/hidden-page-related-posts",
 			"title": "Related posts",
-			"description": "Up to three other posts from the categories of the current post (or its primary category or its tags, by the setting of the site) below a single post, as cards with featured image, category, linked title, excerpt and date, in three columns from tablet width and one on phones. Renders nothing when there are none.",
+			"description": "Up to three other posts from the categories of the current post (or its primary category or its tags, by the setting of the site) below a single post, as cards with featured image, category, title, excerpt, date and a Continue reading hint, the title a link that covers the card, in three columns from tablet width and one on phones. Renders nothing when there are none.",
 			"area": "page",
 			"useWhen": "Inserted by the single template below the post.",
 			"composition": {
@@ -3778,7 +3941,7 @@
 			],
 			"docs": {
 				"avoidWhen": "Never insert manually; it is hidden from the inserter and owned by a template.",
-				"a11y": "An h2 above up to three cards with an h3 title link each, the only link of the card besides its categories; dates as time elements; an alt text that only repeats the title is emptied. The whole section is left out when no other post matches.",
+				"a11y": "An h2 above up to three cards with an h3 title and a read-more link each, named with the post title by core and the only link of the card besides its categories; dates as time elements; an alt text that only repeats the title is emptied. The whole section is left out when no other post matches.",
 				"contentLength": {
 					"heading": null,
 					"text": null
@@ -3890,7 +4053,7 @@
 			"images": [],
 			"docs": {
 				"avoidWhen": "With invented clients; replace the demo logos with real ones first.",
-				"a11y": "Each logo is an Icon block that takes the text color and carries the company name as its label; the label is a heading so the band can be found.",
+				"a11y": "Each logo is an Icon block that takes the text color and carries the company name as its label, or an Image block with the name as alt (the row has the block style logos, so images share one height); the label is a heading so the band can be found.",
 				"contentLength": {
 					"heading": [
 						10,
@@ -4081,7 +4244,7 @@
 		{
 			"slug": "leitvia/teaser-editorial-grid",
 			"title": "Editorial grid",
-			"description": "Magazine front with the latest post large on two thirds of the width, with image, category, title and excerpt, and the next four posts as a text column beside it. Use on a home or journal page when one story should lead.",
+			"description": "Magazine front with the latest post large on two thirds of the width, with image, category, title and excerpt, and the next four posts as a text column beside it, each post with a read-more link. Use on a home or journal page when one story should lead.",
 			"area": "teaser",
 			"useWhen": "Home or journal pages where the latest story should lead and four more follow beside it.",
 			"composition": {
@@ -4103,7 +4266,7 @@
 			],
 			"docs": {
 				"avoidWhen": "Sites with fewer than five posts; the side column then looks unfinished. Use teaser-posts-grid instead.",
-				"a11y": "All post titles are h3 links under the section h2. The second query skips the first post, so no story appears twice.",
+				"a11y": "All post titles are h3 links under the section h2. Each post ends in a read-more link; core adds the post title for screen readers, so every link names its post. The second query skips the first post, so no story appears twice.",
 				"contentLength": {
 					"heading": [
 						10,
@@ -4156,7 +4319,7 @@
 		{
 			"slug": "leitvia/teaser-front-page",
 			"title": "Front page",
-			"description": "Newspaper front page in three columns under a page heading: the sticky lead story wide with image, desk, headline, excerpt, author and date, beside it four headlines in brief and three more stories with small images. Use as the top of the home page of a news site that marks its lead story as sticky.",
+			"description": "Newspaper front page in three columns under a page heading: the sticky lead story wide with image, desk, headline, excerpt, author and date, beside it four headlines in brief and three more stories with small images, each story with a read-more link. Use as the top of the home page of a news site that marks its lead story as sticky.",
 			"area": "teaser",
 			"useWhen": "The first section of the home page of a news site or daily publication with one sticky lead story and at least seven more posts.",
 			"composition": {
@@ -4185,7 +4348,7 @@
 			],
 			"docs": {
 				"avoidWhen": "Sites without a sticky post, the lead column then stays empty; magazines that want one story only, use teaser-featured-post.",
-				"a11y": "The page heading is the h1 of the home page, so the page needs no other h1. The lead headline is an h2, the two side columns have an h2 each with h3 headlines. The lead comes first in the reading order; the queries skip sticky posts and each other, so no story appears twice.",
+				"a11y": "The page heading is the h1 of the home page, so the page needs no other h1. The lead headline is an h2, the two side columns have an h2 each with h3 headlines. The lead comes first in the reading order; the queries skip sticky posts and each other, so no story appears twice. Each post ends in a read-more link; core adds the post title for screen readers, so every link names its post.",
 				"contentLength": {
 					"heading": [
 						20,
@@ -4202,7 +4365,7 @@
 		{
 			"slug": "leitvia/teaser-posts-badge",
 			"title": "Posts with category badges",
-			"description": "The three latest posts in a grid, each with its category as a badge on the featured image, a linked title, the date and the reading time. Use on product or landing pages to point to recent articles.",
+			"description": "The three latest posts in a grid, each with its category as a badge on the featured image, a linked title, the date, the reading time and a read-more link. Use on product or landing pages to point to recent articles.",
 			"area": "teaser",
 			"useWhen": "Product or landing pages that point to three recent articles.",
 			"composition": {
@@ -4224,7 +4387,7 @@
 			],
 			"docs": {
 				"avoidWhen": "The blog has fewer than three posts or posts lack featured images.",
-				"a11y": "Category badges sit on the image but are text links with their own contrast; titles are h3 links.",
+				"a11y": "Category badges sit on the image but are text links with their own contrast; titles are h3 links. Each post ends in a read-more link; core adds the post title for screen readers, so every link names its post.",
 				"contentLength": {
 					"heading": [
 						15,
@@ -4238,7 +4401,7 @@
 		{
 			"slug": "leitvia/teaser-posts-grid",
 			"title": "Posts grid",
-			"description": "Heading above the six latest posts in three columns, each with image, category, title, short excerpt and date. Use on a home or landing page to point readers to recent writing.",
+			"description": "Heading above the six latest posts in three columns, each with image, category, title, short excerpt, date and a read-more link at the foot. Use on a home or landing page to point readers to recent writing.",
 			"area": "teaser",
 			"useWhen": "Home or landing pages that point readers to recent writing with images.",
 			"composition": {
@@ -4260,7 +4423,7 @@
 			],
 			"docs": {
 				"avoidWhen": "Posts have no featured images, or a grid on surface is adjacent.",
-				"a11y": "Titles are h3 links under the section h2; dates are time elements.",
+				"a11y": "Titles are h3 links under the section h2; dates are time elements. Each post ends in a read-more link; core adds the post title for screen readers, so every link names its post.",
 				"contentLength": {
 					"heading": [
 						10,
@@ -4274,7 +4437,7 @@
 		{
 			"slug": "leitvia/teaser-posts-list",
 			"title": "Posts list",
-			"description": "Heading above the five latest posts as a ruled list with the date on the left and title and excerpt on the right. Use where text matters more than images, such as a journal or news section.",
+			"description": "Heading above the five latest posts as a ruled list with the date on the left and title, excerpt and a read-more link on the right. Use where text matters more than images, such as a journal or news section.",
 			"area": "teaser",
 			"useWhen": "Journal or news sections where text matters more than images.",
 			"composition": {
@@ -4288,7 +4451,7 @@
 			"images": [],
 			"docs": {
 				"avoidWhen": "The posts depend on their images to be understood.",
-				"a11y": "Titles are h3 links; the date column comes first in source order, so it is read before the title.",
+				"a11y": "Titles are h3 links; the date column comes first in source order, so it is read before the title. Each post ends in a read-more link; core adds the post title for screen readers, so every link names its post.",
 				"contentLength": {
 					"heading": [
 						10,
@@ -4302,7 +4465,7 @@
 		{
 			"slug": "leitvia/teaser-related-news",
 			"title": "Related news",
-			"description": "Heading above the three latest posts on the topic of the current page, as cards with image, category, title, short excerpt and date. The topic comes from the categories and tags the page names, else from the categories of a post; without matching posts it shows the posts a plugin picks for the page, such as posts about it, else the latest posts, and without any other post it renders nothing. Use on service and topic pages to point to news on that topic.",
+			"description": "Heading above the three latest posts on the topic of the current page, as cards with image, category, title, short excerpt, date and a read-more link at the foot. The topic comes from the categories and tags the page names, else from the categories of a post; without matching posts it shows the posts a plugin picks for the page, such as posts about it, else the latest posts, and without any other post it renders nothing. Use on service and topic pages to point to news on that topic.",
 			"area": "teaser",
 			"useWhen": "Service, product or topic pages that point to news on their topic. Name the categories or tags of the page with the field news of leitvia/set-page-structure; without them the section shows the latest posts.",
 			"composition": {
@@ -4324,7 +4487,7 @@
 			],
 			"docs": {
 				"avoidWhen": "The site has no posts yet, or a posts grid stands on the same page.",
-				"a11y": "Titles are h3 links under the section h2; dates are time elements. The section with its heading is left out while there is no other post; the current post never shows.",
+				"a11y": "Titles are h3 links under the section h2; dates are time elements. Each post ends in a read-more link; core adds the post title for screen readers, so every link names its post. The section with its heading is left out while there is no other post; the current post never shows.",
 				"contentLength": {
 					"heading": [
 						10,
@@ -4341,7 +4504,7 @@
 		{
 			"slug": "leitvia/teaser-posts-row",
 			"title": "Posts row with link to all",
-			"description": "Compact row of the four latest posts of one category or tag: heading and a link to the archive in one line above four small cards with image, linked title and date. Choose the category or tag in the filters of the query; without one it shows the latest posts and the link leads to the posts page. Use several in a row on a home page with many sections, places or topics.",
+			"description": "Compact row of the four latest posts of one category or tag: heading and a link to the archive in one line above four small cards with image, linked title, date and a read-more link. Choose the category or tag in the filters of the query; without one it shows the latest posts and the link leads to the posts page. Use several in a row on a home page with many sections, places or topics.",
 			"area": "teaser",
 			"useWhen": "Home pages with many sections, places or topics: one row per category or tag, each with a link to its archive. Choose the category or tag in the filters of the query.",
 			"composition": {
@@ -4363,7 +4526,7 @@
 			],
 			"docs": {
 				"avoidWhen": "Only one section with posts; use teaser-posts-grid or teaser-posts-trio instead.",
-				"a11y": "Titles are h3 links under the row h2; dates are time elements. Name the link after the archive, such as View all posts on printing; the row is left out while the query finds no post.",
+				"a11y": "Titles are h3 links under the row h2; dates are time elements. Each post ends in a read-more link; core adds the post title for screen readers, so every link names its post. Name the link after the archive, such as View all posts on printing; the row is left out while the query finds no post.",
 				"contentLength": {
 					"heading": [
 						10,
@@ -4377,7 +4540,7 @@
 		{
 			"slug": "leitvia/teaser-posts-trio",
 			"title": "Posts as three teasers",
-			"description": "Heading and lead text in one row above the three latest posts as tall picture teasers, each with its date, a linked title and a short excerpt, then a button to the archive of the category or tag the query shows. Choose the category or tag in the filters of the query; without one it shows the latest posts and the button leads to the posts page. Use on topic, place or section pages that lead into their newest posts in the look of Hero with three teasers.",
+			"description": "Heading and lead text in one row above the three latest posts as tall picture teasers, each with its date, a linked title, a short excerpt and a read-more link, then a button to the archive of the category or tag the query shows. Choose the category or tag in the filters of the query; without one it shows the latest posts and the button leads to the posts page. Use on topic, place or section pages that lead into their newest posts in the look of Hero with three teasers.",
 			"area": "teaser",
 			"useWhen": "Topic, place or section pages that lead into the three newest posts of their category or tag, with a button to the archive. Choose the category or tag in the filters of the query.",
 			"composition": {
@@ -4399,7 +4562,7 @@
 			],
 			"docs": {
 				"avoidWhen": "Posts have no featured images, or Hero with three teasers stands on the same page.",
-				"a11y": "Titles are h3 links under the section h2; dates are time elements. The button names the archive it leads to; the section is left out while the query finds no post.",
+				"a11y": "Titles are h3 links under the section h2; dates are time elements. Each post ends in a read-more link; core adds the post title for screen readers, so every link names its post. The button names the archive it leads to; the section is left out while the query finds no post.",
 				"contentLength": {
 					"heading": [
 						10,
@@ -4416,7 +4579,7 @@
 		{
 			"slug": "leitvia/teaser-icon-tiles",
 			"title": "Icon tiles",
-			"description": "Heading and a short intro above four tiles, each with an icon and a title that links to its page; the whole tile is one link. Two across on phones, up to four across on wide screens. Use for a short menu of topics or services, such as the ways to plan a visit.",
+			"description": "Heading and a short intro above four tiles, each with an icon, a title that links to its page and a Learn more hint at its foot; the whole tile is one link. Two across on phones, up to four across on wide screens. Use for a short menu of topics or services, such as the ways to plan a visit.",
 			"area": "teaser",
 			"useWhen": "A short menu of four to eight topics or services with a page each, where an icon and a title say enough. Tiles take surface-alt or a surface-extra as background; icons are core icons (core/icon, collection core).",
 			"composition": {
@@ -4430,7 +4593,7 @@
 			"images": [],
 			"docs": {
 				"avoidWhen": "A topic needs a sentence of explanation or there is no page to link to; use teaser-pictogram-list, teaser-services or content-feature-grid instead.",
-				"a11y": "Titles are h3 links that name their target; the whole tile clicks through the title link, so each tile is one tab stop with the focus ring on the tile. Icons are decorative.",
+				"a11y": "Titles are h3 links that name their target; the whole tile clicks through the title link, so each tile is one tab stop with the focus ring on the tile. The Learn more at the foot is text, not a second link. Icons are decorative.",
 				"contentLength": {
 					"heading": [
 						10,
@@ -4448,7 +4611,7 @@
 		{
 			"slug": "leitvia/teaser-pictogram-list",
 			"title": "Service cards with pictogram",
-			"description": "Heading and a short intro above four cards, each with a small pictogram or drawing on the left, shown whole, and a linked title with one sentence on the right. Two across on wide screens, a compact list on phones. Use for services or topics that have a pictogram and a page each.",
+			"description": "Heading and a short intro above four cards, each with a small pictogram or drawing on the left, shown whole, and a title, one sentence and a link on the right. Two across on wide screens, a compact list on phones. Use for services or topics that have a pictogram and a page each.",
 			"area": "teaser",
 			"useWhen": "Two to six services or topics that each have a pictogram or a small drawing, one sentence and a page. The pictogram is shown whole at 4rem, so the cards stay compact on phones. Titles up to 30 characters, the sentence up to 90.",
 			"composition": {
@@ -4470,7 +4633,7 @@
 			],
 			"docs": {
 				"avoidWhen": "The targets have photos (use teaser-cards-3), a title says enough (teaser-icon-tiles), or there is no page to link to (content-feature-grid).",
-				"a11y": "Titles are h3 links that name their target. The pictograms only decorate: empty alt and leitviaDecorative. A pictogram with a transparent ground needs lines with a contrast of 3:1 on surface-alt.",
+				"a11y": "Titles are h3; the link below the sentence names its target (Learn more about planning), one link per card. The pictograms only decorate: empty alt and leitviaDecorative. A pictogram with a transparent ground needs lines with a contrast of 3:1 on surface-alt.",
 				"contentLength": {
 					"heading": [
 						10,
@@ -4843,6 +5006,31 @@
 				},
 				"replacedBy": null
 			}
+		},
+		{
+			"slug": "leitvia/navigation-overlay-dark",
+			"title": "Dark menu",
+			"description": "The open menu over the whole screen on ink with surface text: a close button at the top right, the menu items large in capitals in the ui font, left-aligned, and at the bottom a small site logo with one contact link. Use for the template part navigation-overlay of headers with a menu button, such as Header in two rows or Header minimal, on dark brands or when the header is dark.",
+			"area": "navigation",
+			"useWhen": "The menu of a header with a menu button over the whole screen on ink, for dark brands, dark headers such as the bar of Header in two rows, and dark style variations.",
+			"composition": {
+				"tone": "ink",
+				"density": "regular",
+				"layout": "list",
+				"weight": "light",
+				"role": "frame",
+				"width": "full"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "Light, airy sites with a light header; use navigation-overlay-panel there.",
+				"a11y": "Opens as a modal dialog of core/navigation: focus moves into it and stays there, Escape and the close button close it and return focus to the menu button. Text surface on ink passes AA by contract; links and focus rings take the band colors of ink.",
+				"contentLength": {
+					"heading": null,
+					"text": null
+				},
+				"replacedBy": null
+			}
 		}
 	],
 	"studioPatterns": [
@@ -5009,7 +5197,7 @@
 		{
 			"slug": "leitvia-studio/teaser-type-entries",
 			"title": "Entries of a type",
-			"description": "Heading above the latest entries of one post type as a ruled list, each with its linked title and excerpt. Use as the overview of courses, events or other entries of the content model, with their fields in each row.",
+			"description": "Heading above the latest entries of one post type as a ruled list, each with its linked title, excerpt and a read-more link. Use as the overview of courses, events or other entries of the content model, with their fields in each row.",
 			"area": "teaser",
 			"useWhen": "Overview page of a post type of the content model, such as courses or events. Build it with leitvia/create-content from this markup: set query.postType to the type and add a paragraph per field bound to leitvia/meta.",
 			"composition": {

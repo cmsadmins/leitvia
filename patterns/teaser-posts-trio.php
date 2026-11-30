@@ -3,7 +3,7 @@
  * Title: Posts as three teasers
  * Slug: leitvia/teaser-posts-trio
  * Categories: posts, featured
- * Description: Heading and lead text in one row above the three latest posts as tall picture teasers, each with its date, a linked title and a short excerpt, then a button to the archive of the category or tag the query shows. Choose the category or tag in the filters of the query; without one it shows the latest posts and the button leads to the posts page. Use on topic, place or section pages that lead into their newest posts in the look of Hero with three teasers.
+ * Description: Heading and lead text in one row above the three latest posts as tall picture teasers, each with its date, a linked title, a short excerpt and a read-more link, then a button to the archive of the category or tag the query shows. Choose the category or tag in the filters of the query; without one it shows the latest posts and the button leads to the posts page. Use on topic, place or section pages that lead into their newest posts in the look of Hero with three teasers.
  * Keywords: posts, latest, category, tag, teasers, three, more from this category, archive, query
  * Block Types: core/query
  * Viewport Width: 1400
@@ -41,9 +41,15 @@
 				<!-- wp:post-date {"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}},"style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.1em","fontWeight":"500","fontSize":"0.75rem"}},"textColor":"accent"} /-->
 				<!-- wp:post-title {"level":3,"isLink":true,"style":{"elements":{"link":{"color":{"text":"var:preset|color|ink"}}}},"fontSize":"heading-m"} /-->
 				<!-- wp:post-excerpt {"excerptLength":20,"textColor":"ink-muted"} /-->
+				<!-- wp:read-more /-->
 			</div>
 			<!-- /wp:group -->
 		<!-- /wp:post-template -->
+		<!-- wp:query-no-results -->
+			<!-- wp:paragraph {"textColor":"ink-muted"} -->
+			<p class="has-ink-muted-color has-text-color"><?php esc_html_e( 'There are no posts here at the moment.', 'leitvia' ); ?></p>
+			<!-- /wp:paragraph -->
+		<!-- /wp:query-no-results -->
 		<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|l"}}}} -->
 		<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--l)">
 			<!-- wp:button {"metadata":{"bindings":{"url":{"source":"leitvia/query-archive"}}},"className":"is-style-outline"} -->

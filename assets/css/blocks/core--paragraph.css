@@ -43,6 +43,14 @@
 	text-transform: uppercase;
 }
 
+/* Label: the eyebrow voice in normal case, such as the label of a fact or the line above a page title; the pattern
+   sets size and color, so a site switches to capitals by changing the style to eyebrow. */
+.is-style-label {
+	font-family: var(--wp--preset--font-family--ui);
+	font-weight: 600;
+	line-height: 1.4;
+}
+
 /* The weight of the eyebrow comes from fontWeight.eyebrow of a token set (Leitvia Studio), else 500 as the badge. */
 .is-style-eyebrow {
 	color: var(--wp--preset--color--accent);

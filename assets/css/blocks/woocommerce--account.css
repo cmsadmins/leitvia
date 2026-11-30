@@ -60,13 +60,15 @@ body.woocommerce-account .woocommerce {
 		display: grid;
 		grid-template-columns: 14rem minmax(0, 1fr);
 		gap: var(--wp--preset--spacing--xl);
-		& > * {
-			width: auto;
-		}
 		&::before,
 		&::after {
 			display: none;
 		}
+	}
+	/* The children of the grid by their own :has(), not below the :has() of .woocommerce (restyles the page). */
+	body.woocommerce-account .woocommerce > :is(.woocommerce-MyAccount-navigation, .woocommerce-MyAccount-navigation ~ *, :has(~ .woocommerce-MyAccount-navigation)),
+	body.woocommerce-account .woocommerce .col2-set > * {
+		width: auto;
 	}
 	body.woocommerce-account .woocommerce .col2-set {
 		grid-template-columns: 1fr 1fr;

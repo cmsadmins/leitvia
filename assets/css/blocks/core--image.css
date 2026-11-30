@@ -76,3 +76,49 @@
 		max-height: 10rem;
 	}
 }
+
+/*
+ * Phones: an image floating left or right beside text (align left or right, often with a fixed width) leaves a column
+ * of one word per line below 30rem (480 px). There it stands on its own line, at most as wide as the column.
+ */
+@media (width < 30rem) {
+	:is(.wp-block-image, .wp-block-image > *):is(.alignleft, .alignright) {
+		float: none;
+		margin-inline: 0;
+		max-inline-size: 100%;
+	}
+}
+
+/*
+ * Image style Screen: a screenshot in the frame of a browser window, a bar with three dots (one pseudo element with two
+ * shadows in the text colour) above the image, a hairline and the raised shadow. The image rounds its lower corners
+ * instead of a clipping frame, so the focus ring of a linked screenshot stays whole (WCAG 2.4.7).
+ */
+.wp-block-image.is-style-screen {
+	position: relative;
+	padding-top: 1.75rem;
+	border: 1px solid var(--wp--preset--color--stroke);
+	border-radius: var(--wp--preset--border-radius--media);
+	background: var(--wp--preset--color--surface-alt);
+	box-shadow: var(--wp--preset--shadow--raised);
+}
+.wp-block-image.is-style-screen::before {
+	content: "";
+	position: absolute;
+	top: .7rem;
+	left: .75rem;
+	width: .4rem;
+	height: .4rem;
+	border-radius: 50%;
+	background: currentcolor;
+	box-shadow: .65rem 0, 1.3rem 0;
+	opacity: .4;
+}
+.wp-block-image.is-style-screen img {
+	width: 100%;
+	border-top: 1px solid var(--wp--preset--color--stroke);
+	border-radius: 0 0 var(--wp--preset--border-radius--media) var(--wp--preset--border-radius--media);
+}
+.wp-block-image.is-style-screen > a {
+	display: block;
+}

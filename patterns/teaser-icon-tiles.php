@@ -3,7 +3,7 @@
  * Title: Icon tiles
  * Slug: leitvia/teaser-icon-tiles
  * Categories: text, featured
- * Description: Heading and a short intro above four tiles, each with an icon and a title that links to its page; the whole tile is one link. Two across on phones, up to four across on wide screens. Use for a short menu of topics or services, such as the ways to plan a visit.
+ * Description: Heading and a short intro above four tiles, each with an icon, a title that links to its page and a Learn more hint at its foot; the whole tile is one link. Two across on phones, up to four across on wide screens. Use for a short menu of topics or services, such as the ways to plan a visit.
  * Keywords: tiles, icons, cards, links, topics, services, grid, menu
  * Viewport Width: 1400
  *
@@ -33,6 +33,9 @@
 				<!-- wp:heading {"level":3,"fontSize":"heading-s"} -->
 				<h3 class="wp-block-heading has-heading-s-font-size"><a><?php esc_html_e( 'Getting here', 'leitvia' ); ?></a></h3>
 				<!-- /wp:heading -->
+				<!-- wp:paragraph {"className":"leitvia-card-cta","style":{"typography":{"fontWeight":"600","textDecoration":"underline"}},"textColor":"accent"} -->
+				<p class="leitvia-card-cta has-accent-color has-text-color" style="font-weight:600;text-decoration:underline"><?php esc_html_e( 'Learn more', 'leitvia' ); ?></p>
+				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->
 			<!-- wp:group {"className":"is-style-tile","style":{"spacing":{"blockGap":"var:preset|spacing|s"}},"backgroundColor":"surface-alt","layout":{"type":"flex","orientation":"vertical"}} -->
@@ -41,6 +44,9 @@
 				<!-- wp:heading {"level":3,"fontSize":"heading-s"} -->
 				<h3 class="wp-block-heading has-heading-s-font-size"><a><?php esc_html_e( 'Opening hours', 'leitvia' ); ?></a></h3>
 				<!-- /wp:heading -->
+				<!-- wp:paragraph {"className":"leitvia-card-cta","style":{"typography":{"fontWeight":"600","textDecoration":"underline"}},"textColor":"accent"} -->
+				<p class="leitvia-card-cta has-accent-color has-text-color" style="font-weight:600;text-decoration:underline"><?php esc_html_e( 'Learn more', 'leitvia' ); ?></p>
+				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->
 		</div>
@@ -53,6 +59,9 @@
 				<!-- wp:heading {"level":3,"fontSize":"heading-s"} -->
 				<h3 class="wp-block-heading has-heading-s-font-size"><a><?php esc_html_e( 'Guided tours', 'leitvia' ); ?></a></h3>
 				<!-- /wp:heading -->
+				<!-- wp:paragraph {"className":"leitvia-card-cta","style":{"typography":{"fontWeight":"600","textDecoration":"underline"}},"textColor":"accent"} -->
+				<p class="leitvia-card-cta has-accent-color has-text-color" style="font-weight:600;text-decoration:underline"><?php esc_html_e( 'Learn more', 'leitvia' ); ?></p>
+				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->
 			<!-- wp:group {"className":"is-style-tile","style":{"spacing":{"blockGap":"var:preset|spacing|s"}},"backgroundColor":"surface-alt","layout":{"type":"flex","orientation":"vertical"}} -->
@@ -61,6 +70,9 @@
 				<!-- wp:heading {"level":3,"fontSize":"heading-s"} -->
 				<h3 class="wp-block-heading has-heading-s-font-size"><a><?php esc_html_e( 'Contact and booking', 'leitvia' ); ?></a></h3>
 				<!-- /wp:heading -->
+				<!-- wp:paragraph {"className":"leitvia-card-cta","style":{"typography":{"fontWeight":"600","textDecoration":"underline"}},"textColor":"accent"} -->
+				<p class="leitvia-card-cta has-accent-color has-text-color" style="font-weight:600;text-decoration:underline"><?php esc_html_e( 'Learn more', 'leitvia' ); ?></p>
+				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->
 		</div>

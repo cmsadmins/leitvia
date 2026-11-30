@@ -151,13 +151,14 @@ add_action( 'init', __NAMESPACE__ . '\register_block_styles' );
 /**
  * Prints the stylesheets of the blocks on a page inside the document. At the 20 KB of core, navigation, image and cover
  * stay linked and hold back the first paint; on a throttled phone that alone costs a second and the Speed Index. Core
- * counts smallest first, so 150 KB (150 x 1024 bytes) takes a page of many blocks; stylesheets beyond that, like the
- * classic one of WooCommerce, stay linked. The document grows by a few KB gzip, which arrive with it.
+ * counts smallest first, so 160 KB (160 x 1024 bytes) takes a page of many blocks, such as the demo page of every
+ * pattern; stylesheets beyond that, like the classic one of WooCommerce, stay linked. The document grows by a few KB
+ * gzip, which arrive with it.
  *
  * @return int Bytes of CSS to print inline.
  */
 function inline_styles_limit(): int {
-	return 153600;
+	return 163840;
 }
 add_filter( 'styles_inline_size_limit', __NAMESPACE__ . '\inline_styles_limit' );
 
@@ -435,6 +436,7 @@ function register_block_style_variations(): void {
 		'core/paragraph'  => array(
 			'badge'     => __( 'Badge', 'leitvia' ),
 			'eyebrow'   => __( 'Eyebrow', 'leitvia' ),
+			'label'     => __( 'Label', 'leitvia' ),
 			'claim'     => __( 'Claim', 'leitvia' ),
 			'highlight' => __( 'Highlight', 'leitvia' ),
 		),
@@ -469,9 +471,12 @@ function register_block_style_variations(): void {
 			'sticky-header-mobile'  => __( 'Sticky header on small screens', 'leitvia' ),
 			'overlay-header'        => __( 'Header over the stage', 'leitvia' ),
 			'full-height'           => __( 'Full height', 'leitvia' ),
+			// Logo images of one height, see "Logo row" in core--group.css.
+			'logos'                 => __( 'Logo row', 'leitvia' ),
 		),
 		'core/navigation' => array(
-			'uppercase' => __( 'Capitals', 'leitvia' ),
+			'uppercase'   => __( 'Capitals', 'leitvia' ),
+			'normal-case' => __( 'Normal case in the open menu', 'leitvia' ),
 		),
 		'core/cover'      => array(
 			'inverse' => __( 'Inverse', 'leitvia' ),
@@ -479,6 +484,8 @@ function register_block_style_variations(): void {
 		// Cut-out illustrations: no media radius and no shadow, see core/image in theme.json.
 		'core/image'      => array(
 			'illustration' => __( 'Illustration', 'leitvia' ),
+			// A screenshot in the frame of a browser window, see core--image.css.
+			'screen'       => __( 'Screen', 'leitvia' ),
 		),
 		// Three to five photos set off and overlapping a little (pattern content-photo-collage), see core--gallery.css.
 		'core/gallery'    => array(
@@ -661,7 +668,8 @@ add_filter( 'render_block_core/image', __NAMESPACE__ . '\term_image_size', 10, 3
 /**
  * Block bindings source leitvia/query-archive: the url of a button inside a query becomes the archive of what the
  * query lists, so "More from this category" follows the category or tag chosen in the filters of the query
- * (patterns/teaser-posts-trio.php, teaser-posts-row.php). Presentation only: nothing is stored.
+ * (patterns/teaser-posts-trio.php, teaser-posts-row.php). Presentation only: nothing is stored. A url of its own
+ * replaces the binding in the editor and through the abilities of Leitvia Studio.
  */
 function register_query_archive_binding(): void {
 	if ( ! function_exists( 'register_block_bindings_source' ) ) {
@@ -672,15 +680,17 @@ function register_query_archive_binding(): void {
 		array(
 			'label'              => __( 'Archive of the query', 'leitvia' ),
 			'get_value_callback' => __NAMESPACE__ . '\query_archive_value',
-			'uses_context'       => array( 'query' ),
+			'uses_context'       => array( 'query', 'postId' ),
 		)
 	);
 }
 add_action( 'init', __NAMESPACE__ . '\register_query_archive_binding' );
 
 /**
- * Address of the archive of the first term in the filters of the query (taxQuery), else of the archive of its post
- * type, for posts the posts page or the home page. Null outside a query, so the block keeps its saved url.
+ * Address of the archive of the first term in the filters of the query (taxQuery); else the url the button saved, for
+ * a query without a term whose list has no archive of its own; else the archive of its post type, for posts the posts
+ * page or the home page. The filter leitvia_query_archive_url may name another target, such as the page of the place
+ * whose events the query lists. Null outside a query, so the block keeps its saved url.
  *
  * @param array     $args      Binding arguments, unused.
  * @param \WP_Block $block     Button block inside a query.
@@ -691,18 +701,34 @@ function query_archive_value( array $args, \WP_Block $block, string $attribute )
 	if ( 'url' !== $attribute || ! is_array( $query ) ) {
 		return null;
 	}
+	$link    = null;
 	$filters = (array) ( $query['taxQuery'] ?? array() );
 	// Newer editors keep the chosen terms under include (and the left out ones under exclude).
 	$filters = is_array( $filters['include'] ?? null ) ? $filters['include'] : $filters;
 	foreach ( $filters as $taxonomy => $terms ) {
 		$term = is_array( $terms ) && $terms ? get_term( (int) reset( $terms ), (string) $taxonomy ) : null;
-		$link = $term instanceof \WP_Term ? get_term_link( $term ) : '';
-		if ( is_string( $link ) && '' !== $link ) {
-			return $link;
+		$term = $term instanceof \WP_Term ? get_term_link( $term ) : '';
+		if ( is_string( $term ) && '' !== $term ) {
+			$link = $term;
+			break;
 		}
 	}
-	$link = get_post_type_archive_link( (string) ( $query['postType'] ?? 'post' ) );
-	return $link ? $link : null;
+	if ( null === $link ) {
+		$tags = new \WP_HTML_Tag_Processor( (string) ( $block->parsed_block['innerHTML'] ?? '' ) );
+		$href = $tags->next_tag( 'a' ) ? $tags->get_attribute( 'href' ) : null;
+		$type = get_post_type_archive_link( (string) ( $query['postType'] ?? 'post' ) );
+		$link = is_string( $href ) && '' !== $href ? $href : ( $type ? $type : null );
+	}
+	/**
+	 * Filters the target of a button bound to leitvia/query-archive, for lists the term and post type archives do not
+	 * describe, such as the events of one place.
+	 *
+	 * @param string|null $link  Address, null to keep the saved url of the block.
+	 * @param array       $query Query attribute of the query around the button.
+	 * @param \WP_Block   $block Button block.
+	 */
+	$link = apply_filters( 'leitvia_query_archive_url', $link, $query, $block );
+	return is_string( $link ) && '' !== $link ? $link : null;
 }
 
 /**
@@ -893,6 +919,304 @@ function featured_image_alt( string $html, array $block, \WP_Block $instance ): 
 	return $tags->get_updated_html();
 }
 add_filter( 'render_block_core/post-featured-image', __NAMESPACE__ . '\featured_image_alt', 10, 3 );
+
+/**
+ * On the page of its own post the featured image is left out when the content starts with the same image (an image,
+ * cover or media and text block, or classic content with that attachment first), as imported posts often do; the
+ * photo would stand twice in a row. Cards of a query loop keep it.
+ *
+ * @param string    $html     Block HTML.
+ * @param array     $block    Parsed block.
+ * @param \WP_Block $instance Block instance with the post context.
+ */
+function featured_image_duplicate( string $html, array $block, \WP_Block $instance ): string {
+	$post = (int) ( $instance->context['postId'] ?? 0 );
+	if ( ! $post || '' === $html || post_template_depth() || ! is_singular() || get_queried_object_id() !== $post ) {
+		return $html;
+	}
+	$thumb = (int) get_post_thumbnail_id( $post );
+	return $thumb && first_content_image( (string) get_post_field( 'post_content', $post ) ) === $thumb ? '' : $html;
+}
+add_filter( 'render_block_core/post-featured-image', __NAMESPACE__ . '\featured_image_duplicate', 5, 3 );
+
+/**
+ * State of a featured image that moves below the first block of the content (featured_image_place() after_first): its
+ * finished HTML, and whether the content of the post renders right now and its first block is still to come.
+ *
+ * @param array{html?: string, armed?: bool}|null $set Values to change, null to read.
+ * @return array{html: string, armed: bool}
+ */
+function featured_image_state( ?array $set = null ): array {
+	static $state = array(
+		'html'  => '',
+		'armed' => false,
+	);
+	$state        = null === $set ? $state : $set + $state;
+	return $state;
+}
+
+/**
+ * On the page of its own post the featured image of the template stands where featured_image_place() says: top keeps
+ * it, hidden renders nothing, after_first keeps the finished figure at the width of the text for the end of the first
+ * block of the content (featured_image_after_first()). Cards of a query loop keep theirs. Runs after the alt text and
+ * the caption.
+ *
+ * @param string    $html     Block HTML.
+ * @param array     $block    Parsed block.
+ * @param \WP_Block $instance Block instance with the post context.
+ */
+function featured_image_placed( string $html, array $block, \WP_Block $instance ): string {
+	$post = (int) ( $instance->context['postId'] ?? 0 );
+	if ( '' === $html || ! $post || post_template_depth() || ! is_singular() || get_queried_object_id() !== $post ) {
+		return $html;
+	}
+	$place = featured_image_place( $post );
+	$tags  = new \WP_HTML_Tag_Processor( $html );
+	if ( 'after_first' === $place && $tags->next_tag() ) {
+		$tags->remove_class( 'alignwide' );
+		$tags->remove_class( 'alignfull' );
+	}
+	// Every render of the template starts anew: a render without the content block (a check of Studio) leaves nothing.
+	featured_image_state( array( 'html' => 'after_first' === $place ? $tags->get_updated_html() : '' ) );
+	return 'top' === $place ? $html : '';
+}
+add_filter( 'render_block_core/post-featured-image', __NAMESPACE__ . '\featured_image_placed', 20, 3 );
+
+/**
+ * Marks the first block of the content for a featured image that waits (featured_image_state()): the post content
+ * block arms it, the next block at the top level of the content gets the mark, which featured_image_after() reads.
+ * Classic content (a block without name) is no first block; the image then stands before the content. Runs on
+ * render_block_data.
+ *
+ * @param array      $parsed Parsed block.
+ * @param array      $source Block before the filters.
+ * @param mixed|null $parent_block Block around it, null at the top level.
+ */
+function featured_image_after_first( array $parsed, array $source = array(), $parent_block = null ): array {
+	$state = featured_image_state();
+	if ( 'core/post-content' === ( $parsed['blockName'] ?? '' ) ) {
+		featured_image_state( array( 'armed' => '' !== $state['html'] ) );
+	} elseif ( $state['armed'] && null === $parent_block && ( null !== $parsed['blockName'] || '' !== trim( (string) $parsed['innerHTML'] ) ) ) {
+		featured_image_state( array( 'armed' => false ) );
+		$parsed['leitviaFeaturedAfter'] = null !== $parsed['blockName'];
+	}
+	return $parsed;
+}
+add_filter( 'render_block_data', __NAMESPACE__ . '\featured_image_after_first', 10, 3 );
+
+/**
+ * The featured image that waits follows the block with the mark of featured_image_after_first(). Runs on render_block.
+ *
+ * @param string $html  Block HTML.
+ * @param array  $block Parsed block.
+ */
+function featured_image_after( string $html, array $block ): string {
+	if ( empty( $block['leitviaFeaturedAfter'] ) ) {
+		return $html;
+	}
+	$image = featured_image_state()['html'];
+	featured_image_state( array( 'html' => '' ) );
+	return $html . $image;
+}
+add_filter( 'render_block', __NAMESPACE__ . '\featured_image_after', 10, 2 );
+
+/**
+ * The content of the post directly below its title: the block before the post content block is the title, a group
+ * with the title (the header of page-article) or a featured image that does not show there (none, hidden or
+ * after_first). Then content_after_title() takes the top padding from a first full-width section on the page ground,
+ * which the image used to bridge (140 px at 1440 px with the padding xxl): its text follows the H1 at the block gap.
+ * The post content block arms the mark, the next block at the top level of the content gets it. Runs on
+ * render_block_data.
+ *
+ * @param array      $parsed       Parsed block.
+ * @param array      $source       Block before the filters.
+ * @param mixed|null $parent_block Block around it, null at the top level.
+ */
+function content_after_title_data( array $parsed, array $source = array(), $parent_block = null ): array {
+	static $armed = false;
+	if ( 'core/post-content' === ( $parsed['blockName'] ?? '' ) ) {
+		$before = array();
+		foreach ( $parent_block instanceof \WP_Block ? $parent_block->parsed_block['innerBlocks'] : array() as $sibling ) {
+			if ( 'core/post-content' === $sibling['blockName'] ) {
+				break;
+			}
+			$before = $sibling['blockName'] ? $sibling : $before;
+		}
+		$post  = (int) get_queried_object_id();
+		$image = 'core/post-featured-image' === ( $before['blockName'] ?? '' );
+		$title = 'core/post-title' === ( $before['blockName'] ?? '' ) || ( 'core/group' === ( $before['blockName'] ?? '' ) && in_array( 'core/post-title', block_names( $before['innerBlocks'] ), true ) );
+		$armed = is_singular() && $post && ( $title || ( $image && ( ! has_post_thumbnail( $post ) || 'top' !== featured_image_place( $post ) ) ) );
+	} elseif ( $armed && null === $parent_block && ! in_array( $parsed['blockName'] ?? null, array( null, 'core/pattern' ), true ) ) {
+		// A Pattern block renders its content at the top level as well: its first block takes the mark.
+		$armed                       = false;
+		$parsed['leitviaAfterTitle'] = true;
+	}
+	return $parsed;
+}
+add_filter( 'render_block_data', __NAMESPACE__ . '\content_after_title_data', 10, 3 );
+
+/**
+ * A full-width group with the mark of content_after_title_data() on the page ground (no background or surface, not
+ * Inverse, not on a dark page, where surface is a light band) drops its top padding, an inline style of the group.
+ * Runs on render_block.
+ *
+ * @param string $html  Block HTML.
+ * @param array  $block Parsed block.
+ */
+function content_after_title( string $html, array $block ): string {
+	$attrs = $block['attrs'] ?? array();
+	$band  = ! in_array( $attrs['backgroundColor'] ?? 'surface', array( 'surface' ), true ) || ! empty( $attrs['gradient'] ) || ! empty( $attrs['style']['color']['background'] ) || ! empty( $attrs['style']['color']['gradient'] )
+		|| str_contains( (string) ( $attrs['className'] ?? '' ), 'is-style-inverse' );
+	if ( empty( $block['leitviaAfterTitle'] ) || 'core/group' !== $block['blockName'] || 'full' !== ( $attrs['align'] ?? '' ) || $band || is_dark_page() ) {
+		return $html;
+	}
+	$tags = new \WP_HTML_Tag_Processor( $html );
+	if ( $tags->next_tag() ) {
+		$style = trim( (string) preg_replace( '/(^|;)\s*padding-top:[^;]*;?/', '$1', (string) $tags->get_attribute( 'style' ) ), '; ' );
+		'' === $style ? $tags->remove_attribute( 'style' ) : $tags->set_attribute( 'style', $style );
+	}
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block', __NAMESPACE__ . '\content_after_title', 10, 2 );
+
+/**
+ * A featured image that found no first block (empty or classic content) stands before the content. Runs on
+ * render_block_core/post-content.
+ *
+ * @param string $html Block HTML.
+ */
+function featured_image_before_content( string $html ): string {
+	$image = featured_image_state()['html'];
+	featured_image_state(
+		array(
+			'html'  => '',
+			'armed' => false,
+		)
+	);
+	return $image . $html;
+}
+add_filter( 'render_block_core/post-content', __NAMESPACE__ . '\featured_image_before_content' );
+
+/**
+ * The call of a static card (paragraph leitvia-card-cta with a link, the last line of a teaser) may be short, up to
+ * three words such as Read more: like core/read-more with the post title, its link takes the heading of the card before
+ * it as hidden text for screen readers, so every link of a row names its target (WCAG 2.4.4) and the visible text
+ * starts the name (2.5.3). A longer link, one that names the heading already, or one with hidden text or an aria-label
+ * of its own stays as it is.
+ * Runs on the innermost group with a heading before the call; outer groups find the call done.
+ *
+ * @param string $html Block HTML.
+ */
+function card_cta_target( string $html ): string {
+	if ( ! str_contains( $html, 'leitvia-card-cta' ) || ! preg_match( '#<h[2-6]\b#', $html ) ) {
+		return $html;
+	}
+	return (string) preg_replace_callback(
+		'#(<p\b[^>]*\bclass="[^"]*\bleitvia-card-cta\b[^"]*"[^>]*>\s*<a\b(?![^>]*\baria-label=)[^>]*>)(.*?)(</a>)#s',
+		static function ( array $call ) use ( $html ): string {
+			if ( str_contains( $call[2][0], 'screen-reader-text' ) || ! preg_match_all( '#<h[2-6]\b[^>]*>(.*?)</h[2-6]>#s', substr( $html, 0, $call[0][1] ), $headings ) ) {
+				return $call[0][0];
+			}
+			$heading = trim( wp_strip_all_tags( end( $headings[1] ) ) );
+			$text    = html_entity_decode( wp_strip_all_tags( $call[2][0] ), ENT_QUOTES );
+			// A call of four words and more names its target itself ("Learn more about planning").
+			if ( '' === $heading || count( preg_split( '/\s+/u', trim( $text ) ) ) > 3 || false !== mb_stripos( $text, html_entity_decode( $heading, ENT_QUOTES ) ) ) {
+				return $call[0][0];
+			}
+			return $call[1][0] . $call[2][0] . '<span class="screen-reader-text">: ' . $heading . '</span>' . $call[3][0];
+		},
+		$html,
+		-1,
+		$count,
+		PREG_OFFSET_CAPTURE
+	);
+}
+add_filter( 'render_block_core/group', __NAMESPACE__ . '\card_cta_target' );
+
+/**
+ * Attachment ID of the image the content starts with, 0 when it starts with anything else.
+ *
+ * @param string $content Post content.
+ */
+function first_content_image( string $content ): int {
+	foreach ( parse_blocks( $content ) as $first ) {
+		$name = (string) $first['blockName'];
+		if ( '' === $name && '' === trim( $first['innerHTML'] ) ) {
+			continue;
+		}
+		$keys = array(
+			'core/image'      => 'id',
+			'core/cover'      => 'id',
+			'core/media-text' => 'mediaId',
+		);
+		if ( isset( $keys[ $name ] ) ) {
+			return (int) ( $first['attrs'][ $keys[ $name ] ] ?? 0 );
+		}
+		// Classic content: the first element is an image (in a link, paragraph or caption shortcode) of the library.
+		if ( '' === $name && preg_match( '#^\s*(?:\[caption[^\]]*\]\s*)?(?:<(?:p|a|figure|div)\b[^>]*>\s*)*<img\b[^>]*\bwp-image-(\d+)\b#i', $first['innerHTML'], $match ) ) {
+			return (int) $match[1];
+		}
+		return 0;
+	}
+	return 0;
+}
+
+/**
+ * The featured image of the post a page shows (single, page and their templates) takes the caption of its image in
+ * the media library as figcaption, such as a photo credit; core prints none. Cards and lists of a query loop stay
+ * without, there the image only leads to the post.
+ *
+ * @param string    $html     Block HTML.
+ * @param array     $block    Parsed block.
+ * @param \WP_Block $instance Block instance with the post context.
+ */
+function featured_image_caption( string $html, array $block, \WP_Block $instance ): string {
+	$post = (int) ( $instance->context['postId'] ?? 0 );
+	if ( ! $post || post_template_depth() || ! is_singular() || get_queried_object_id() !== $post || ! str_ends_with( rtrim( $html ), '</figure>' ) ) {
+		return $html;
+	}
+	$caption = trim( (string) wp_get_attachment_caption( (int) get_post_thumbnail_id( $post ) ) );
+	if ( '' === $caption ) {
+		return $html;
+	}
+	return substr( rtrim( $html ), 0, -9 ) . '<figcaption class="wp-element-caption">' . wp_kses_post( $caption ) . '</figcaption></figure>';
+}
+add_filter( 'render_block_core/post-featured-image', __NAMESPACE__ . '\featured_image_caption', 10, 3 );
+
+/**
+ * Number of query loops (core/post-template) rendering right now. The post template hands its blocks only postId and
+ * postType, not the queryId of the query, so the blocks of a card cannot tell from their context that they are in one.
+ *
+ * @param int $step 1 when a post template starts, -1 when it is done, 0 to read.
+ */
+function post_template_depth( int $step = 0 ): int {
+	static $depth = 0;
+	$depth        = max( 0, $depth + $step );
+	return $depth;
+}
+/**
+ * A query loop starts: counts one more for post_template_depth(). Runs on render_block_data.
+ *
+ * @param array $parsed Parsed block.
+ */
+function post_template_enter( array $parsed ): array {
+	if ( 'core/post-template' === ( $parsed['blockName'] ?? '' ) ) {
+		post_template_depth( 1 );
+	}
+	return $parsed;
+}
+add_filter( 'render_block_data', __NAMESPACE__ . '\post_template_enter' );
+
+/**
+ * A query loop is done: counts one less for post_template_depth(). Runs on render_block_core/post-template.
+ *
+ * @param string $html Block HTML.
+ */
+function post_template_leave( string $html ): string {
+	post_template_depth( -1 );
+	return $html;
+}
+add_filter( 'render_block_core/post-template', __NAMESPACE__ . '\post_template_leave' );
 
 /**
  * The Chips style of the categories block (patterns/hidden-page-category-chips.php) starts with a link to all posts,
@@ -1146,13 +1470,14 @@ add_filter( 'query_loop_block_query_vars', __NAMESPACE__ . '\related_news_vars',
 
 /**
  * The section of patterns/teaser-related-news.php (class leitvia-related-news) is left out with its heading while its
- * query finds no post: core renders no post template then.
+ * query finds no post: core renders no post template then. A section whose query has a text for no results
+ * (core/query-no-results) stays, so that text shows.
  *
  * @param string $html  Block HTML.
  * @param array  $block Parsed block.
  */
 function related_news_empty( string $html, array $block ): string {
-	return in_array( 'leitvia-related-news', explode( ' ', $block['attrs']['className'] ?? '' ), true ) && ! str_contains( $html, 'wp-block-post-template' ) ? '' : $html;
+	return in_array( 'leitvia-related-news', explode( ' ', $block['attrs']['className'] ?? '' ), true ) && ! str_contains( $html, 'wp-block-post-template' ) && ! in_array( 'core/query-no-results', block_names( $block['innerBlocks'] ?? array() ), true ) ? '' : $html;
 }
 add_filter( 'render_block_core/group', __NAMESPACE__ . '\related_news_empty', 10, 2 );
 
@@ -1318,7 +1643,8 @@ add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\inline_dark_page', 20 );
  * Drops a list of posts with its heading while there is no post to show: the related posts query, and every post
  * teaser (leitvia/teaser-* with a query) as a whole section, so no heading and button stand above an empty grid. A
  * teaser is found by the patternName the editor and Studio put on its root block, or as a Pattern block in a
- * template. Teasers without a query (cards, tiles, services) stay as they are.
+ * template. Teasers without a query (cards, tiles, services) stay as they are, so does a list whose query has a text
+ * for no results (core/query-no-results): core shows that text in place of the posts.
  *
  * @param string $html  Block HTML.
  * @param array  $block Parsed block.
@@ -1327,11 +1653,12 @@ function hide_empty_post_lists( string $html, array $block ): string {
 	if ( 'core/pattern' === $block['blockName'] ) {
 		$slug    = (string) ( $block['attrs']['slug'] ?? '' );
 		$pattern = str_starts_with( $slug, 'leitvia/teaser-' ) ? \WP_Block_Patterns_Registry::get_instance()->get_registered( $slug ) : null;
-		$list    = $pattern && str_contains( (string) $pattern['content'], '<!-- wp:query ' );
+		$list    = $pattern && str_contains( (string) $pattern['content'], '<!-- wp:query ' ) && ! str_contains( (string) $pattern['content'], '<!-- wp:query-no-results' );
 	} else {
 		$name = $block['attrs']['metadata']['patternName'] ?? '';
 		$list = ( 'core/query' === $block['blockName'] && RELATED_POSTS === ( $block['attrs']['namespace'] ?? '' ) )
 			|| ( is_string( $name ) && str_starts_with( $name, 'leitvia/teaser-' ) && in_array( 'core/query', block_names( array( $block ) ), true ) );
+		$list = $list && ! in_array( 'core/query-no-results', block_names( array( $block ) ), true );
 	}
 	return $list && ! str_contains( $html, 'wp-block-post-template' ) ? '' : $html;
 }

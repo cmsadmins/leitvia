@@ -3,7 +3,7 @@
  * Title: Posts with category badges
  * Slug: leitvia/teaser-posts-badge
  * Categories: posts
- * Description: The three latest posts in a grid, each with its category as a badge on the featured image, a linked title, the date and the reading time. Use on product or landing pages to point to recent articles.
+ * Description: The three latest posts in a grid, each with its category as a badge on the featured image, a linked title, the date, the reading time and a read-more link. Use on product or landing pages to point to recent articles.
  * Keywords: posts, latest, articles, badge, category, query
  * Block Types: core/query
  * Viewport Width: 1400
@@ -34,9 +34,15 @@
 					<!-- wp:post-time-to-read {"displayAsRange":false} /-->
 				</div>
 				<!-- /wp:group -->
+				<!-- wp:read-more /-->
 			</div>
 			<!-- /wp:group -->
 		<!-- /wp:post-template -->
+		<!-- wp:query-no-results -->
+			<!-- wp:paragraph {"textColor":"ink-muted"} -->
+			<p class="has-ink-muted-color has-text-color"><?php esc_html_e( 'There are no posts here at the moment.', 'leitvia' ); ?></p>
+			<!-- /wp:paragraph -->
+		<!-- /wp:query-no-results -->
 	</div>
 	<!-- /wp:query -->
 </div>

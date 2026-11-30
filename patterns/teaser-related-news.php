@@ -3,7 +3,7 @@
  * Title: Related news
  * Slug: leitvia/teaser-related-news
  * Categories: posts
- * Description: Heading above the three latest posts on the topic of the current page, as cards with image, category, title, short excerpt and date. The topic comes from the categories and tags the page names, else from the categories of a post; without matching posts it shows the posts a plugin picks for the page, such as posts about it, else the latest posts, and without any other post it renders nothing. Use on service and topic pages to point to news on that topic.
+ * Description: Heading above the three latest posts on the topic of the current page, as cards with image, category, title, short excerpt, date and a read-more link at the foot. The topic comes from the categories and tags the page names, else from the categories of a post; without matching posts it shows the posts a plugin picks for the page, such as posts about it, else the latest posts, and without any other post it renders nothing. Use on service and topic pages to point to news on that topic.
  * Keywords: related news, posts, topic, category, tag, query
  * Block Types: core/query
  * Viewport Width: 1400
@@ -27,6 +27,7 @@
 				<!-- wp:post-title {"level":3,"isLink":true,"style":{"elements":{"link":{"color":{"text":"var:preset|color|ink"}}}},"fontSize":"heading-s"} /-->
 				<!-- wp:post-excerpt {"excerptLength":20,"textColor":"ink-muted"} /-->
 				<!-- wp:post-date {"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}}} /-->
+				<!-- wp:read-more /-->
 			</div>
 			<!-- /wp:group -->
 		<!-- /wp:post-template -->

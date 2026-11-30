@@ -3,7 +3,7 @@
  * Title: Post card
  * Slug: leitvia/hidden-page-post-card
  * Categories: posts
- * Description: One post in a post grid: 16:9 featured image, category, title, excerpt and date. The title is the one link and covers the whole card; the category links stay their own targets.
+ * Description: One post in a post grid: 16:9 featured image, category, title, excerpt, date and a Continue reading hint at the foot. The title is the one link and covers the whole card; the category links stay their own targets.
  * Keywords: post card, teaser, grid, news, query
  * Inserter: no
  *
@@ -20,6 +20,9 @@
 		<!-- wp:post-title {"isLink":true} /-->
 		<!-- wp:post-excerpt {"excerptLength":25} /-->
 		<!-- wp:post-date {"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}},"textColor":"ink-muted","fontSize":"meta"} /-->
+		<!-- wp:paragraph {"className":"leitvia-card-cta","style":{"typography":{"fontWeight":"600","textDecoration":"underline"}},"textColor":"accent"} -->
+		<p class="leitvia-card-cta has-accent-color has-text-color" style="font-weight:600;text-decoration:underline"><?php esc_html_e( 'Continue reading', 'leitvia' ); ?></p>
+		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
 </div>
