@@ -3,7 +3,7 @@
  * Title: Menu panel from the right
  * Slug: leitvia/navigation-overlay-panel
  * Categories: navigation
- * Description: The open menu as a panel that slides in from the right edge over the dimmed page, up to 36rem wide and full width on phones, on surface-alt: a close button at the top right, the menu items large in capitals in the ui font, left-aligned, and at the bottom a small site logo with one contact link. The ground takes a surface-extra of the token set through backgroundColor. Use for the template part navigation-overlay of headers with a menu button, such as Header in grid cells or Header minimal.
+ * Description: The open menu as a panel up to 36rem wide from the right over the dimmed page on surface-alt, with a close button, the menu items large in capitals and a small logo with one contact link.
  * Keywords: menu, overlay, panel, navigation, off-canvas, contact
  * Block Types: core/template-part/navigation-overlay
  * Viewport Width: 1400

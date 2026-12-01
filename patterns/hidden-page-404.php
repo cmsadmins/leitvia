@@ -17,7 +17,7 @@
 <!-- wp:paragraph -->
 <p><?php esc_html_e( 'The page you are looking for does not exist or has moved. Try the search or go back to the homepage.', 'leitvia' ); ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:search {"label":"<?php echo esc_html__( 'Search this site', 'leitvia' ); ?>","buttonText":"<?php echo esc_html__( 'Search', 'leitvia' ); ?>"} /-->
+<!-- wp:search {"label":"<?php echo esc_attr__( 'Search this site', 'leitvia' ); ?>","buttonText":"<?php echo esc_attr__( 'Search', 'leitvia' ); ?>"} /-->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 	<!-- wp:button -->

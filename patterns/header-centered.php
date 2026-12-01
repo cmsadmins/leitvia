@@ -3,7 +3,7 @@
  * Title: Header centered
  * Slug: leitvia/header-centered
  * Categories: header
- * Description: Large centered site title like a magazine masthead, a fine dividing line and the main navigation centered below. Use for publications, journals and personal sites.
+ * Description: The site title large and centered like a magazine masthead, a fine line and the main navigation centered below.
  * Keywords: header, masthead, centered, navigation, magazine
  * Block Types: core/template-part/header
  * Viewport Width: 1400

@@ -3,7 +3,7 @@
  * Title: Header with search and button
  * Slug: leitvia/header-search-cta
  * Categories: header
- * Description: Site logo and title on the left, the main navigation, a search button with a magnifier and one button for the main action on the right, with a fine line below. The search button opens the search field below it. Below 1024 px the menu items collapse behind the menu button; the search stays in the header, and the button for the main action moves into the menu below 600 px. Use when visitors search as well as browse and one action matters on every page.
+ * Description: Site logo and title on the left, the main navigation, a search button that opens the field and one button for the main action on the right, above a fine line.
  * Keywords: header, navigation, search, magnifier, button, call to action, contact, booking
  * Block Types: core/template-part/header
  * Viewport Width: 1400

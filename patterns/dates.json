@@ -5,7 +5,7 @@
 	},
 	"leitvia/content-asymmetric": {
 		"added": "2026-10-18",
-		"updated": "2026-11-05"
+		"updated": "2026-12-01"
 	},
 	"leitvia/content-author-tip": {
 		"added": "2026-11-08",
@@ -25,7 +25,7 @@
 	},
 	"leitvia/content-comparison": {
 		"added": "2026-11-01",
-		"updated": "2026-11-01"
+		"updated": "2026-12-01"
 	},
 	"leitvia/content-divider": {
 		"added": "2026-11-22",
@@ -37,11 +37,11 @@
 	},
 	"leitvia/content-faq": {
 		"added": "2026-10-15",
-		"updated": "2026-10-17"
+		"updated": "2026-12-01"
 	},
 	"leitvia/content-feature-catalog": {
 		"added": "2026-10-15",
-		"updated": "2026-11-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/content-feature-grid": {
 		"added": "2026-10-15",
@@ -53,11 +53,11 @@
 	},
 	"leitvia/content-gallery": {
 		"added": "2026-11-17",
-		"updated": "2026-11-17"
+		"updated": "2026-12-01"
 	},
 	"leitvia/content-media-pair": {
 		"added": "2026-10-18",
-		"updated": "2026-11-05"
+		"updated": "2026-12-01"
 	},
 	"leitvia/content-notice": {
 		"added": "2026-11-28",
@@ -85,7 +85,7 @@
 	},
 	"leitvia/content-quote": {
 		"added": "2026-10-15",
-		"updated": "2026-11-04"
+		"updated": "2026-12-01"
 	},
 	"leitvia/content-statement": {
 		"added": "2026-10-18",
@@ -93,7 +93,7 @@
 	},
 	"leitvia/content-stats": {
 		"added": "2026-10-15",
-		"updated": "2026-11-05"
+		"updated": "2026-12-01"
 	},
 	"leitvia/content-steps": {
 		"added": "2026-10-15",
@@ -105,15 +105,15 @@
 	},
 	"leitvia/content-text": {
 		"added": "2026-11-22",
-		"updated": "2026-11-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/content-text-figures": {
 		"added": "2026-11-22",
-		"updated": "2026-11-22"
+		"updated": "2026-12-01"
 	},
 	"leitvia/content-text-illustration": {
 		"added": "2026-11-22",
-		"updated": "2026-11-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/content-text-media": {
 		"added": "2026-10-15",
@@ -125,15 +125,11 @@
 	},
 	"leitvia/content-video": {
 		"added": "2026-10-28",
-		"updated": "2026-11-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/content-video-split": {
 		"added": "2026-11-22",
-		"updated": "2026-11-22"
-	},
-	"leitvia/content-video-wide": {
-		"added": "2026-11-22",
-		"updated": "2026-11-22"
+		"updated": "2026-12-01"
 	},
 	"leitvia/cta-banner": {
 		"added": "2026-10-15",
@@ -149,7 +145,7 @@
 	},
 	"leitvia/cta-newsletter": {
 		"added": "2026-10-15",
-		"updated": "2026-11-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/cta-split": {
 		"added": "2026-10-15",
@@ -157,71 +153,71 @@
 	},
 	"leitvia/footer-columns": {
 		"added": "2026-10-15",
-		"updated": "2026-11-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/footer-grid": {
 		"added": "2026-11-25",
-		"updated": "2026-11-25"
+		"updated": "2026-12-01"
 	},
 	"leitvia/footer-mega": {
 		"added": "2026-10-15",
-		"updated": "2026-11-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/footer-minimal": {
 		"added": "2026-10-15",
-		"updated": "2026-11-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/footer-newsletter": {
 		"added": "2026-10-15",
-		"updated": "2026-11-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/header-centered": {
 		"added": "2026-10-15",
-		"updated": "2026-10-19"
+		"updated": "2026-12-01"
 	},
 	"leitvia/header-cta": {
 		"added": "2026-10-15",
-		"updated": "2026-11-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/header-default": {
 		"added": "2026-10-15",
-		"updated": "2026-10-19"
+		"updated": "2026-12-01"
 	},
 	"leitvia/header-grid": {
 		"added": "2026-11-25",
-		"updated": "2026-11-25"
+		"updated": "2026-12-01"
 	},
 	"leitvia/header-masthead": {
 		"added": "2026-10-24",
-		"updated": "2026-10-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/header-minimal": {
 		"added": "2026-10-15",
-		"updated": "2026-10-19"
+		"updated": "2026-12-01"
 	},
 	"leitvia/header-search": {
 		"added": "2026-10-15",
-		"updated": "2026-11-26"
+		"updated": "2026-12-01"
 	},
 	"leitvia/header-search-cta": {
 		"added": "2026-10-15",
-		"updated": "2026-11-28"
+		"updated": "2026-12-01"
 	},
 	"leitvia/header-shop": {
 		"added": "2026-10-15",
-		"updated": "2026-10-19"
+		"updated": "2026-12-01"
 	},
 	"leitvia/header-split": {
 		"added": "2026-10-26",
-		"updated": "2026-11-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/header-two-rows": {
 		"added": "2026-11-26",
-		"updated": "2026-11-27"
+		"updated": "2026-12-01"
 	},
 	"leitvia/header-utility": {
 		"added": "2026-10-26",
-		"updated": "2026-11-25"
+		"updated": "2026-12-01"
 	},
 	"leitvia/hero-centered": {
 		"added": "2026-10-15",
@@ -241,7 +237,7 @@
 	},
 	"leitvia/hero-search": {
 		"added": "2026-10-24",
-		"updated": "2026-11-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/hero-split-image": {
 		"added": "2026-10-15",
@@ -249,7 +245,7 @@
 	},
 	"leitvia/hero-teaser-trio": {
 		"added": "2026-10-26",
-		"updated": "2026-11-26"
+		"updated": "2026-12-01"
 	},
 	"leitvia/hero-text": {
 		"added": "2026-11-25",
@@ -257,7 +253,7 @@
 	},
 	"leitvia/hidden-page-404": {
 		"added": "2026-10-15",
-		"updated": "2026-10-15"
+		"updated": "2026-12-01"
 	},
 	"leitvia/hidden-page-author-no-results": {
 		"added": "2026-10-15",
@@ -341,19 +337,15 @@
 	},
 	"leitvia/navigation-overlay-dark": {
 		"added": "2026-11-25",
-		"updated": "2026-11-27"
-	},
-	"leitvia/navigation-overlay-fill": {
-		"added": "2026-11-25",
-		"updated": "2026-11-26"
+		"updated": "2026-12-01"
 	},
 	"leitvia/navigation-overlay-panel": {
 		"added": "2026-11-25",
-		"updated": "2026-11-26"
+		"updated": "2026-12-01"
 	},
 	"leitvia/offer-pricing-3": {
 		"added": "2026-10-15",
-		"updated": "2026-11-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/page-accessibility-statement": {
 		"added": "2026-10-15",
@@ -369,7 +361,7 @@
 	},
 	"leitvia/proof-testimonial": {
 		"added": "2026-10-15",
-		"updated": "2026-11-04"
+		"updated": "2026-12-01"
 	},
 	"leitvia/proof-testimonials-grid": {
 		"added": "2026-10-15",
@@ -381,35 +373,35 @@
 	},
 	"leitvia/shop-bestsellers": {
 		"added": "2026-10-19",
-		"updated": "2026-11-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/shop-category-tiles": {
 		"added": "2026-10-19",
-		"updated": "2026-11-04"
+		"updated": "2026-12-01"
 	},
 	"leitvia/shop-legal-guarantee": {
 		"added": "2026-10-25",
-		"updated": "2026-10-25"
+		"updated": "2026-12-01"
 	},
 	"leitvia/shop-legal-info": {
 		"added": "2026-10-19",
-		"updated": "2026-10-19"
+		"updated": "2026-12-01"
 	},
 	"leitvia/shop-new-arrivals": {
 		"added": "2026-10-19",
-		"updated": "2026-11-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/shop-product-hero": {
 		"added": "2026-10-19",
-		"updated": "2026-11-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/shop-trust-badges": {
 		"added": "2026-10-19",
-		"updated": "2026-11-05"
+		"updated": "2026-12-01"
 	},
 	"leitvia/shop-usp-bar": {
 		"added": "2026-10-19",
-		"updated": "2026-10-24"
+		"updated": "2026-12-01"
 	},
 	"leitvia/teaser-cards-3": {
 		"added": "2026-10-15",
@@ -417,31 +409,27 @@
 	},
 	"leitvia/teaser-editorial-grid": {
 		"added": "2026-10-18",
-		"updated": "2026-11-26"
+		"updated": "2026-12-01"
 	},
 	"leitvia/teaser-featured-post": {
 		"added": "2026-10-15",
-		"updated": "2026-11-06"
+		"updated": "2026-12-01"
 	},
 	"leitvia/teaser-front-page": {
 		"added": "2026-10-24",
-		"updated": "2026-11-26"
+		"updated": "2026-12-01"
 	},
 	"leitvia/teaser-icon-tiles": {
 		"added": "2026-11-08",
-		"updated": "2026-11-26"
+		"updated": "2026-12-01"
 	},
 	"leitvia/teaser-pictogram-list": {
 		"added": "2026-11-22",
 		"updated": "2026-11-26"
 	},
-	"leitvia/teaser-posts-badge": {
-		"added": "2026-10-15",
-		"updated": "2026-11-28"
-	},
 	"leitvia/teaser-posts-grid": {
 		"added": "2026-10-15",
-		"updated": "2026-11-28"
+		"updated": "2026-12-01"
 	},
 	"leitvia/teaser-posts-list": {
 		"added": "2026-10-15",
@@ -449,15 +437,15 @@
 	},
 	"leitvia/teaser-posts-row": {
 		"added": "2026-11-26",
-		"updated": "2026-11-28"
+		"updated": "2026-12-01"
 	},
 	"leitvia/teaser-posts-trio": {
 		"added": "2026-11-26",
-		"updated": "2026-11-28"
+		"updated": "2026-12-01"
 	},
 	"leitvia/teaser-related-news": {
 		"added": "2026-10-15",
-		"updated": "2026-11-26"
+		"updated": "2026-12-01"
 	},
 	"leitvia/teaser-services": {
 		"added": "2026-10-15",

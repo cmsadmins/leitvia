@@ -3,7 +3,7 @@
  * Title: Pricing, three plans
  * Slug: leitvia/offer-pricing-3
  * Categories: call-to-action, services
- * Description: Three static plan cards with price, billing period, check list and button, the middle plan framed in the accent color and marked as most popular, with a VAT note above and a note on terms below. Use on pricing and product pages.
+ * Description: Three static plan cards with price, billing period, check list and button, the middle plan framed in the accent color and marked as most popular, with a VAT note above and a note on terms below. Use for exactly three plans with one fixed price each; prices by volume take content-price-list, a monthly and yearly switch offer-pricing-plans.
  * Keywords: pricing, plans, prices, tiers, subscription, offer
  * Viewport Width: 1400
  *
@@ -26,7 +26,7 @@
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
-	<!-- wp:group {"leitviaAnimation":"fade","align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|l"},"blockGap":"var:preset|spacing|m"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
+	<!-- wp:group {"leitviaAnimation":"stagger","align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|l"},"blockGap":"var:preset|spacing|m"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
 	<div class="wp-block-group alignwide" style="margin-top:var(--wp--preset--spacing--l)">
 		<!-- wp:group {"style":{"border":{"width":"0.0625rem"},"spacing":{"padding":{"top":"var:preset|spacing|m","right":"var:preset|spacing|m","bottom":"var:preset|spacing|m","left":"var:preset|spacing|m"},"blockGap":"var:preset|spacing|xs"}},"backgroundColor":"surface","borderColor":"stroke","layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 		<div class="wp-block-group has-border-color has-stroke-border-color has-surface-background-color has-background" style="border-width:0.0625rem;padding-top:var(--wp--preset--spacing--m);padding-right:var(--wp--preset--spacing--m);padding-bottom:var(--wp--preset--spacing--m);padding-left:var(--wp--preset--spacing--m)">

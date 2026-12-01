@@ -3,7 +3,7 @@
  * Title: New arrivals
  * Slug: leitvia/shop-new-arrivals
  * Categories: leitvia-shop
- * Description: Heading, a short line and a link to the full range above the four newest products in a grid, each with image, name, price and add to cart button; four across on wide screens. Use on a shop home page or above the footer of a category page.
+ * Description: Heading, a short line and a link to the range above the four newest products with image, name, price and add to cart button, on surface-alt.
  * Keywords: shop, products, new, latest, arrivals, grid, woocommerce
  * Viewport Width: 1400
  *

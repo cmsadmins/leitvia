@@ -11,7 +11,7 @@
  */
 
 ?>
-<!-- wp:group {"metadata":{"name":"Text section"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|xxl","bottom":"var:preset|spacing|xxl"}}},"backgroundColor":"surface","layout":{"type":"constrained","justifyContent":"left"}} -->
+<!-- wp:group {"metadata":{"name":"Text section"},"leitviaAnimation":"fade","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|xxl","bottom":"var:preset|spacing|xxl"}}},"backgroundColor":"surface","layout":{"type":"constrained","justifyContent":"left"}} -->
 <div class="wp-block-group alignfull has-surface-background-color has-background" style="padding-top:var(--wp--preset--spacing--xxl);padding-bottom:var(--wp--preset--spacing--xxl)">
 	<!-- wp:heading {"fontSize":"heading-l"} -->
 	<h2 class="wp-block-heading has-heading-l-font-size"><?php esc_html_e( 'What happens between the first call and the finished work', 'leitvia' ); ?></h2>

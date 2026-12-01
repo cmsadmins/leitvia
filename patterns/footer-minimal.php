@@ -3,7 +3,7 @@
  * Title: Footer minimal
  * Slug: leitvia/footer-minimal
  * Categories: footer
- * Description: A single quiet line below a fine rule with the site title and copyright on the left and a short navigation on the right. Use on blogs, portfolios and small sites.
+ * Description: One quiet line below a fine rule with the site title and copyright on the left and a short navigation on the right.
  * Keywords: footer, minimal, copyright, navigation, simple
  * Block Types: core/template-part/footer
  * Viewport Width: 1400

@@ -3,7 +3,7 @@
  * Title: Header for shops
  * Slug: leitvia/header-shop
  * Categories: header
- * Description: Site logo and title on the left, main navigation, a product search, the customer account link and the mini cart on the right and a fine line below; on small screens the search moves to its own row. Use as the header of WooCommerce shop pages.
+ * Description: Site logo and title on the left, the main navigation, the customer account and the mini cart on the right and a product search, above a fine line.
  * Keywords: header, shop, store, cart, mini cart, account, product search, woocommerce
  * Block Types: core/template-part/header
  * Viewport Width: 1400

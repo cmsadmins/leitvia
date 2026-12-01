@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Leitvia 1.2.67\n"
+"Project-Id-Version: Leitvia 1.2.68\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/leitvia\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -803,7 +803,7 @@ msgstr ""
 
 #: patterns/content-faq.php
 msgctxt "Pattern description"
-msgid "Heading and short intro next to five expandable questions with answers, the first one open. Use to answer common questions before people get in touch."
+msgid "Heading and short intro next to five expandable questions with answers, the first one open; with Leitvia Studio active the questions also give FAQ structured data. Use to answer common questions before people get in touch."
 msgstr ""
 
 #: patterns/content-feature-catalog.php
@@ -929,7 +929,7 @@ msgstr ""
 
 #: patterns/content-feature-catalog.php
 msgctxt "Pattern description"
-msgid "A legend of plan badges above two feature groups, each with a large count, a short intro and a grid of items marked with the plan that includes them. Use on product pages to show the full scope of an offer."
+msgid "A legend of plan badges above two feature groups, each with a large count, a short intro and a grid of items marked with their plan, static and without a filter."
 msgstr ""
 
 #: patterns/content-feature-grid.php
@@ -1377,7 +1377,11 @@ msgid "They asked better questions about our readers than we had asked ourselves
 msgstr ""
 
 #: patterns/content-quote.php
-msgid "Miriam Achterberg, Managing Editor, The Harbour Review"
+msgid "Miriam Achterberg"
+msgstr ""
+
+#: patterns/content-quote.php
+msgid "Managing Editor, The Harbour Review"
 msgstr ""
 
 #: patterns/content-quote.php
@@ -1459,7 +1463,7 @@ msgstr ""
 
 #: patterns/content-stats.php
 msgctxt "Pattern description"
-msgid "Heading and a short intro above four large figures with labels, four across on wide screens and two by two on narrower ones, never three and one. Use to back up a claim with numbers, for example on an about or company page."
+msgid "Heading and a short intro above four large static figures with labels on fine lines, four across on wide screens and two by two on narrower ones. Use for figures in words such as 2 days or since 1998, on calm pages and on sites without Leitvia Studio; plain numbers that should count up take content-stats-counter."
 msgstr ""
 
 #: patterns/content-steps-images.php patterns/content-steps.php
@@ -1676,23 +1680,23 @@ msgstr ""
 msgid "The video shows the three steps that matter most. It plays only when you start it, and the transcript below holds the same content as text."
 msgstr ""
 
-#: patterns/content-video-split.php patterns/content-video-wide.php patterns/content-video.php
+#: patterns/content-video-split.php patterns/content-video.php
 msgid "The process in five steps. Upload the video file here and choose a still of it as the poster."
 msgstr ""
 
-#: patterns/content-video-split.php patterns/content-video-wide.php patterns/content-video.php
+#: patterns/content-video-split.php patterns/content-video.php
 msgid "Transcript of the video"
 msgstr ""
 
-#: patterns/content-video-split.php patterns/content-video-wide.php patterns/content-video.php
+#: patterns/content-video-split.php patterns/content-video.php
 msgid "The first scene: what the viewer sees and what the caption says."
 msgstr ""
 
-#: patterns/content-video-split.php patterns/content-video-wide.php patterns/content-video.php
+#: patterns/content-video-split.php patterns/content-video.php
 msgid "The next scene, in the same words as on screen."
 msgstr ""
 
-#: patterns/content-video-split.php patterns/content-video-wide.php patterns/content-video.php
+#: patterns/content-video-split.php patterns/content-video.php
 msgid "A label or the source of the video, such as: AI-generated content, AI voice."
 msgstr ""
 
@@ -1704,24 +1708,6 @@ msgstr ""
 #: patterns/content-video-split.php
 msgctxt "Pattern description"
 msgid "Heading and a short text on the left, a video on the right, and below both a folded transcript and a small note in the reading width. Use when a short video supports a text and neither should push the other down the page."
-msgstr ""
-
-#: patterns/content-video-wide.php
-msgid "Watch the whole process from start to finish"
-msgstr ""
-
-#: patterns/content-video-wide.php
-msgid "Two minutes of video show every step. The transcript below holds the same content as text."
-msgstr ""
-
-#: patterns/content-video-wide.php
-msgctxt "Pattern title"
-msgid "Wide video with transcript"
-msgstr ""
-
-#: patterns/content-video-wide.php
-msgctxt "Pattern description"
-msgid "Heading and short introduction on the left above a video in the wide width, followed by a folded transcript and a small note in the reading width. Use when the video is the main content of the section and needs room."
 msgstr ""
 
 #: patterns/content-video.php
@@ -1739,7 +1725,7 @@ msgstr ""
 
 #: patterns/content-video.php
 msgctxt "Pattern description"
-msgid "Heading and short introduction above a video with a poster image and a caption, followed by a folded transcript with the text of every scene and a small note for a label or the source. Use to explain a process in a short video that stays accessible without sound."
+msgid "Heading and a short lead above a video in the wide width with poster and caption, then a folded transcript and a small note for a label or the source in the reading width. Use for a video that stays accessible without sound; set the video to the text width for a small screen recording."
 msgstr ""
 
 #: patterns/cta-banner.php
@@ -1857,7 +1843,7 @@ msgid "Notes on writing for the web, one project we learned from and a single li
 msgstr ""
 
 #: patterns/cta-newsletter.php
-msgid "Connect your newsletter or form plugin here."
+msgid "We use your address only to send the letter."
 msgstr ""
 
 #: patterns/cta-newsletter.php
@@ -1871,7 +1857,7 @@ msgstr ""
 
 #: patterns/cta-newsletter.php
 msgctxt "Pattern description"
-msgid "Framed letter card on a tinted band with an italic heading, a short promise and a subscribe button; connect a newsletter or form plugin in place of the note. Use at the end of articles or on a blog index."
+msgid "Framed letter card on a tinted band with an italic heading, a short promise, a note on how the address is used and a subscribe button. Use at the end of articles or on a blog index."
 msgstr ""
 
 #: patterns/cta-split.php
@@ -1979,7 +1965,7 @@ msgstr ""
 
 #: patterns/footer-columns.php
 msgctxt "Pattern description"
-msgid "Quiet footer below a fine rule with the site title and tagline next to three columns of links under small caps heads, closed by a copyright line and legal links. Use as the standard footer on most sites."
+msgid "Site title and tagline beside three columns of links under small heads, closed by the copyright line and the legal links."
 msgstr ""
 
 #: patterns/footer-grid.php
@@ -1989,7 +1975,7 @@ msgstr ""
 
 #: patterns/footer-grid.php
 msgctxt "Pattern description"
-msgid "One row of equal cells with 1 px lines in the text color, each a link in small capitals (contact, work, privacy policy, imprint and the cookie settings when a consent tool is active), and the copyright line below. Below 600 px the cells form two columns. Use with Header in grid cells for agencies, studios and portfolios with a graphic, grid based look."
+msgid "One row of equal cells with 1 px lines, each a link in small capitals such as contact, work and the legal pages, with the copyright line below."
 msgstr ""
 
 #: patterns/footer-mega.php
@@ -2131,7 +2117,7 @@ msgstr ""
 
 #: patterns/footer-mega.php
 msgctxt "Pattern description"
-msgid "Large dark footer with a brand block of short pitch, trust facts and contact details, four link columns (four across or two by two, never three and one), legal navigation, social links, an empty Language switcher group for the language switcher block of a translation plugin and a back to top link. Use on product and company sites with many pages."
+msgid "Dark footer with a brand column of pitch, trust facts and contact details, four link columns, legal links, social links, a slot for a language switcher and a back to top link."
 msgstr ""
 
 #: patterns/footer-minimal.php patterns/footer-newsletter.php patterns/hidden-page-sidebar.php
@@ -2145,7 +2131,7 @@ msgstr ""
 
 #: patterns/footer-minimal.php
 msgctxt "Pattern description"
-msgid "A single quiet line below a fine rule with the site title and copyright on the left and a short navigation on the right. Use on blogs, portfolios and small sites."
+msgid "One quiet line below a fine rule with the site title and copyright on the left and a short navigation on the right."
 msgstr ""
 
 #: patterns/footer-newsletter.php
@@ -2171,7 +2157,7 @@ msgstr ""
 
 #: patterns/footer-newsletter.php
 msgctxt "Pattern description"
-msgid "Accent footer that opens with a newsletter row of heading, short promise and subscribe button, then closes with the site title, copyright and a short navigation. Use on blogs and publications that live from subscribers."
+msgid "Accent footer with a newsletter row of heading, short promise and subscribe button above the site title, the copyright line and a short navigation."
 msgstr ""
 
 #: patterns/header-centered.php patterns/header-cta.php patterns/header-default.php patterns/header-grid.php patterns/header-masthead.php patterns/header-minimal.php patterns/header-search-cta.php patterns/header-search.php patterns/header-shop.php patterns/header-split.php patterns/header-two-rows.php patterns/header-utility.php
@@ -2185,7 +2171,7 @@ msgstr ""
 
 #: patterns/header-centered.php
 msgctxt "Pattern description"
-msgid "Large centered site title like a magazine masthead, a fine dividing line and the main navigation centered below. Use for publications, journals and personal sites."
+msgid "The site title large and centered like a magazine masthead, a fine line and the main navigation centered below."
 msgstr ""
 
 #: patterns/header-cta.php patterns/header-search-cta.php
@@ -2199,7 +2185,7 @@ msgstr ""
 
 #: patterns/header-cta.php
 msgctxt "Pattern description"
-msgid "Site logo and title on the left, the main navigation and one button for the main action on the right, such as booking or getting in touch, with a fine line below. Below 1024 px the menu items collapse behind the menu button; the button stays in the header and moves into the menu below 600 px. Use when one action matters on every page."
+msgid "Site logo and title on the left, the main navigation and one button for the main action on the right, above a fine line."
 msgstr ""
 
 #: patterns/header-default.php
@@ -2209,7 +2195,7 @@ msgstr ""
 
 #: patterns/header-default.php
 msgctxt "Pattern description"
-msgid "Site logo and title on the left, main navigation on the right and a fine line below; collapses into a menu button on small screens. Use as the standard header on most sites."
+msgid "Site logo and title on the left and the main navigation on the right above a fine line, collapsing into a menu button on small screens."
 msgstr ""
 
 #: patterns/header-grid.php
@@ -2231,7 +2217,7 @@ msgstr ""
 
 #: patterns/header-grid.php
 msgctxt "Pattern description"
-msgid "The header as a table of cells with 1 px lines in the text color: a slim light service row with two groups of links on the left and right, then one link on the left, site logo and title in the wide middle cell and a menu button labelled Menu on the right that opens the navigation overlay at every width. Below 600 px the service row stays on top, link and menu button share the next row and the logo takes a row of its own. Use for agencies, studios and portfolios with a graphic, grid based look."
+msgid "The header as cells with 1 px lines: a service row of links, then one link, site logo and title in the middle and a menu button labelled Menu that opens the navigation at every width."
 msgstr ""
 
 #: patterns/header-masthead.php
@@ -2245,7 +2231,7 @@ msgstr ""
 
 #: patterns/header-masthead.php
 msgctxt "Pattern description"
-msgid "Newspaper masthead with a large centered site logo and the tagline below it, then the main navigation and the search between a heavy and a fine rule. Use for news sites and daily publications with a wide logo."
+msgid "A wide site logo centered with the tagline below, then the main navigation and the search between a heavy and a fine rule."
 msgstr ""
 
 #: patterns/header-minimal.php
@@ -2255,7 +2241,7 @@ msgstr ""
 
 #: patterns/header-minimal.php
 msgctxt "Pattern description"
-msgid "Site title on the left and a menu button on the right that always opens the navigation as a full-screen overlay. Use on landing pages where the content should own the first screen."
+msgid "Site title on the left and a menu button on the right that opens the navigation over the whole screen at every width."
 msgstr ""
 
 #: patterns/header-search-cta.php patterns/header-search.php patterns/header-two-rows.php
@@ -2269,7 +2255,7 @@ msgstr ""
 
 #: patterns/header-search-cta.php
 msgctxt "Pattern description"
-msgid "Site logo and title on the left, the main navigation, a search button with a magnifier and one button for the main action on the right, with a fine line below. The search button opens the search field below it. Below 1024 px the menu items collapse behind the menu button; the search stays in the header, and the button for the main action moves into the menu below 600 px. Use when visitors search as well as browse and one action matters on every page."
+msgid "Site logo and title on the left, the main navigation, a search button that opens the field and one button for the main action on the right, above a fine line."
 msgstr ""
 
 #: patterns/header-search.php
@@ -2279,7 +2265,7 @@ msgstr ""
 
 #: patterns/header-search.php
 msgctxt "Pattern description"
-msgid "Site logo and title on the left, main navigation and a search field with a labelled button on the right and a fine line below; below 1024 px the menu items collapse behind the menu button, and on phones the search moves to its own row. Use on sites with many pages, so visitors can search as well as browse."
+msgid "Site logo and title on the left, the main navigation and an open search field with a labelled button on the right, above a fine line."
 msgstr ""
 
 #: patterns/header-shop.php
@@ -2293,7 +2279,7 @@ msgstr ""
 
 #: patterns/header-shop.php
 msgctxt "Pattern description"
-msgid "Site logo and title on the left, main navigation, a product search, the customer account link and the mini cart on the right and a fine line below; on small screens the search moves to its own row. Use as the header of WooCommerce shop pages."
+msgid "Site logo and title on the left, the main navigation, the customer account and the mini cart on the right and a product search, above a fine line."
 msgstr ""
 
 #: patterns/header-split.php
@@ -2307,7 +2293,7 @@ msgstr ""
 
 #: patterns/header-split.php
 msgctxt "Pattern description"
-msgid "The main navigation on the left, site logo and title exactly in the middle and one button on the right, with a fine line below. Below 1024 px the menu button sits on the left and the logo stays in the middle; on phones the button moves into the menu. Use for restaurants, studios, firms and brands whose logo should lead."
+msgid "The main navigation on the left, site logo and title in the middle and one outlined button on the right, above a fine line."
 msgstr ""
 
 #: patterns/header-two-rows.php
@@ -2317,7 +2303,7 @@ msgstr ""
 
 #: patterns/header-two-rows.php
 msgctxt "Pattern description"
-msgid "Site logo and title on the left and a narrow search field on the right on the page ground, below them the main navigation as a dark bar across the full width; only the bar stays at the top of the screen while the page scrolls. Below 1024 px logo, title, a search button that opens the field and the menu button share one line. Use on portals and magazines with many sections, where the menu needs a row of its own."
+msgid "Site logo, title and a search in the first row and the main navigation as a dark bar across the full width below, which alone stays on top while the page scrolls."
 msgstr ""
 
 #: patterns/header-utility.php
@@ -2343,7 +2329,7 @@ msgstr ""
 
 #: patterns/header-utility.php
 msgctxt "Pattern description"
-msgid "A slim dark bar above the header with opening hours, a phone number and one more link, right-aligned at the width of the header and underlined only on hover and focus (paragraph style Highlight marks one link, such as an emergency line), then site logo and title, the main navigation and one button for the main action. Below 1024 px the menu items collapse behind the menu button; the button stays in the header and moves into the menu below 600 px. Below 600 px the bar keeps one line with the first link on its right, the phone number; the whole bar repeats at the end of the menu. Use for practices, trades and services that people call before they visit."
+msgid "A slim dark service bar with opening hours, a phone number and one link above the header with site logo, title, the main navigation and one button."
 msgstr ""
 
 #: patterns/hero-centered.php
@@ -2949,11 +2935,11 @@ msgctxt "Pattern description"
 msgid "Sidebar content with a short about text, the category list and the latest posts."
 msgstr ""
 
-#: patterns/navigation-overlay-dark.php patterns/navigation-overlay-fill.php patterns/navigation-overlay-panel.php
+#: patterns/navigation-overlay-dark.php patterns/navigation-overlay-panel.php
 msgid "Menu"
 msgstr ""
 
-#: patterns/navigation-overlay-dark.php patterns/navigation-overlay-fill.php patterns/navigation-overlay-panel.php
+#: patterns/navigation-overlay-dark.php patterns/navigation-overlay-panel.php
 msgid "Write to us"
 msgstr ""
 
@@ -2964,17 +2950,7 @@ msgstr ""
 
 #: patterns/navigation-overlay-dark.php
 msgctxt "Pattern description"
-msgid "The open menu over the whole screen on ink with surface text: a close button at the top right, the menu items large in capitals in the ui font, left-aligned, and at the bottom a small site logo with one contact link. Use for the template part navigation-overlay of headers with a menu button, such as Header in two rows or Header minimal, on dark brands or when the header is dark."
-msgstr ""
-
-#: patterns/navigation-overlay-fill.php
-msgctxt "Pattern title"
-msgid "Menu on the accent"
-msgstr ""
-
-#: patterns/navigation-overlay-fill.php
-msgctxt "Pattern description"
-msgid "The open menu over the whole screen on the accent with on-accent text: a close button at the top right, the menu items large in capitals in the ui font, left-aligned, and at the bottom a small site logo with one contact link. Use for the template part navigation-overlay of headers with a menu button, such as Header in grid cells or Header minimal, on brands with a strong accent."
+msgid "The open menu over the whole screen on ink with a close button, the menu items large in capitals and a small logo with one contact link at the bottom; with the ground set to accent and the text to on-accent it becomes the menu on the accent."
 msgstr ""
 
 #: patterns/navigation-overlay-panel.php
@@ -2984,7 +2960,7 @@ msgstr ""
 
 #: patterns/navigation-overlay-panel.php
 msgctxt "Pattern description"
-msgid "The open menu as a panel that slides in from the right edge over the dimmed page, up to 36rem wide and full width on phones, on surface-alt: a close button at the top right, the menu items large in capitals in the ui font, left-aligned, and at the bottom a small site logo with one contact link. The ground takes a surface-extra of the token set through backgroundColor. Use for the template part navigation-overlay of headers with a menu button, such as Header in grid cells or Header minimal."
+msgid "The open menu as a panel up to 36rem wide from the right over the dimmed page on surface-alt, with a close button, the menu items large in capitals and a small logo with one contact link."
 msgstr ""
 
 #: patterns/offer-pricing-3.php
@@ -3106,7 +3082,7 @@ msgstr ""
 
 #: patterns/offer-pricing-3.php
 msgctxt "Pattern description"
-msgid "Three static plan cards with price, billing period, check list and button, the middle plan framed in the accent color and marked as most popular, with a VAT note above and a note on terms below. Use on pricing and product pages."
+msgid "Three static plan cards with price, billing period, check list and button, the middle plan framed in the accent color and marked as most popular, with a VAT note above and a note on terms below. Use for exactly three plans with one fixed price each; prices by volume take content-price-list, a monthly and yearly switch offer-pricing-plans."
 msgstr ""
 
 #: patterns/page-accessibility-statement.php
@@ -3392,7 +3368,7 @@ msgstr ""
 
 #: patterns/shop-bestsellers.php
 msgctxt "Pattern description"
-msgid "Heading, a short line and a link to the shop above the four products that sell best, in a grid with image, name, price and add to cart button. Use on a shop home page to show what other customers choose."
+msgid "Heading, a short line and a link to the shop above the four best selling products with image, name, price and add to cart button."
 msgstr ""
 
 #: patterns/shop-category-tiles.php
@@ -3406,7 +3382,7 @@ msgstr ""
 
 #: patterns/shop-category-tiles.php
 msgctxt "Pattern description"
-msgid "Heading above one tile per product category of the shop, three across on wide screens, each with the image of the category when it has one, the linked category name and its description. The tiles follow the categories of the shop on their own. Use on a shop home page to lead visitors into the range."
+msgid "Heading above one tile per product category with its image, linked name and description, three across and filled from the categories of the shop."
 msgstr ""
 
 #: patterns/shop-legal-guarantee.php
@@ -3416,7 +3392,7 @@ msgstr ""
 
 #: patterns/shop-legal-guarantee.php
 msgctxt "Pattern description"
-msgid "The EU notice on the legal guarantee from Germanized, as a disclosure with a text summary, the official label and a link to europa.eu. Shows only while the notice is switched on in Germanized and the product is not virtual. Available only while Germanized is active. Use in the single product template below the add to cart form."
+msgid "The EU notice on the legal guarantee from Germanized as a disclosure with a summary, the official label and a link to europa.eu."
 msgstr ""
 
 #: patterns/shop-legal-info.php
@@ -3426,7 +3402,7 @@ msgstr ""
 
 #: patterns/shop-legal-info.php
 msgctxt "Pattern description"
-msgid "The price information German law asks for next to a product price: tax note (incl. VAT), shipping note with a link to the shipping costs, unit price and delivery time, from the blocks of Germanized. Available only while Germanized is active. Use below the price in a product template or a product grid."
+msgid "The price information German law asks for next to a price (tax, shipping costs, unit price and delivery time) from the blocks of Germanized."
 msgstr ""
 
 #: patterns/shop-new-arrivals.php
@@ -3448,7 +3424,7 @@ msgstr ""
 
 #: patterns/shop-new-arrivals.php
 msgctxt "Pattern description"
-msgid "Heading, a short line and a link to the full range above the four newest products in a grid, each with image, name, price and add to cart button; four across on wide screens. Use on a shop home page or above the footer of a category page."
+msgid "Heading, a short line and a link to the range above the four newest products with image, name, price and add to cart button, on surface-alt."
 msgstr ""
 
 #: patterns/shop-product-hero.php
@@ -3478,7 +3454,7 @@ msgstr ""
 
 #: patterns/shop-product-hero.php
 msgctxt "Pattern description"
-msgid "Two-column shop intro: eyebrow, heading, lead text and two buttons on the left, the newest product of the shop on the right with its image, name, price and add to cart button. Use as the first section of a shop home page."
+msgid "Shop intro with eyebrow, h1, lead and two buttons on the left and the newest product with image, name, price and add to cart button on the right."
 msgstr ""
 
 #: patterns/shop-trust-badges.php
@@ -3520,7 +3496,7 @@ msgstr ""
 
 #: patterns/shop-trust-badges.php
 msgctxt "Pattern description"
-msgid "Heading above four trust facts with a fine line on top, four across on wide screens: secure checkout, the payment methods as plain text, where orders ship from and how fast support answers. No logos of payment providers or seal issuers. Use on shop pages near the product grid or before the footer."
+msgid "Heading above four trust facts with a fine line on top each: secure checkout, payment methods as text, shipping and support."
 msgstr ""
 
 #: patterns/shop-usp-bar.php
@@ -3554,7 +3530,7 @@ msgstr ""
 
 #: patterns/shop-usp-bar.php
 msgctxt "Pattern description"
-msgid "A slim ink band with three short shop promises side by side: shipping, returns and payment, each a small heading with one line of detail; payment methods are named as text, never as logos. Use right below a shop hero or above a product grid."
+msgid "A slim ink band with three shop promises side by side, each a short heading on shipping, returns or payment with one line of detail."
 msgstr ""
 
 #: patterns/teaser-cards-3.php
@@ -3625,6 +3601,10 @@ msgstr ""
 
 #: patterns/teaser-editorial-grid.php patterns/teaser-posts-list.php
 msgid "From the journal"
+msgstr ""
+
+#: patterns/teaser-editorial-grid.php patterns/teaser-posts-grid.php patterns/teaser-posts-list.php patterns/teaser-posts-row.php patterns/teaser-posts-trio.php
+msgid "There are no posts here at the moment."
 msgstr ""
 
 #: patterns/teaser-editorial-grid.php
@@ -3775,24 +3755,6 @@ msgstr ""
 #: patterns/teaser-pictogram-list.php
 msgctxt "Pattern description"
 msgid "Heading and a short intro above four cards, each with a small pictogram or drawing on the left, shown whole, and a title, one sentence and a link on the right. Two across on wide screens, a compact list on phones. Use for services or topics that have a pictogram and a page each."
-msgstr ""
-
-#: patterns/teaser-posts-badge.php
-msgid "Notes from the team"
-msgstr ""
-
-#: patterns/teaser-posts-badge.php patterns/teaser-posts-grid.php patterns/teaser-posts-list.php patterns/teaser-posts-row.php patterns/teaser-posts-trio.php
-msgid "There are no posts here at the moment."
-msgstr ""
-
-#: patterns/teaser-posts-badge.php
-msgctxt "Pattern title"
-msgid "Posts with category badges"
-msgstr ""
-
-#: patterns/teaser-posts-badge.php
-msgctxt "Pattern description"
-msgid "The three latest posts in a grid, each with its category as a badge on the featured image, a linked title, the date, the reading time and a read-more link. Use on product or landing pages to point to recent articles."
 msgstr ""
 
 #: patterns/teaser-posts-grid.php
@@ -3960,7 +3922,7 @@ msgid "https://leitvia.com"
 msgstr ""
 
 #: style.css
-msgid "Leitvia is an accessible block theme for full site editing, built on semantic design tokens. 92 patterns, 21 templates and 6 style variations cover blogs, magazines, company sites and WooCommerce shops. Built to meet WCAG 2.2 AA, and it loads nothing from other servers: fonts and images ship with the theme. Patterns use roles instead of fixed values, so editors and AI agents can change the whole design without breaking layout or contrast."
+msgid "Leitvia is an accessible block theme for full site editing, built on semantic design tokens. 90 patterns, 21 templates and 6 style variations cover blogs, magazines, company sites and WooCommerce shops. Built to meet WCAG 2.2 AA, and it loads nothing from other servers: fonts and images ship with the theme. Patterns use roles instead of fixed values, so editors and AI agents can change the whole design without breaking layout or contrast."
 msgstr ""
 
 #: style.css

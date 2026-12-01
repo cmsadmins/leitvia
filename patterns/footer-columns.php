@@ -3,7 +3,7 @@
  * Title: Footer with columns
  * Slug: leitvia/footer-columns
  * Categories: footer
- * Description: Quiet footer below a fine rule with the site title and tagline next to three columns of links under small caps heads, closed by a copyright line and legal links. Use as the standard footer on most sites.
+ * Description: Site title and tagline beside three columns of links under small heads, closed by the copyright line and the legal links.
  * Keywords: footer, links, sitemap, copyright, legal
  * Block Types: core/template-part/footer
  * Viewport Width: 1400

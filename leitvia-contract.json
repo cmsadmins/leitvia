@@ -1,6 +1,6 @@
 {
 	"$comment": "Machine-readable design contract of the Leitvia theme. Agents read this instead of guessing. Semver: major = removed or renamed role/pattern, minor = added, patch = descriptions. Explained for humans in design.md. A reference checker for compositionRules lives in the Leitvia monorepo and is not shipped with the theme. pageFrames: slots are unordered and may repeat; a page fills them with any number of patterns whose role the slot allows. Patterns with role frame (header, footer, hidden page parts) carry placeholder composition metadata that checks ignore. sectionKinds: what a section does for a page (answer, facts, packages, tiles, steps, faq, related); a pattern names the kinds it fills in provides, a page frame names the kinds it needs in requires (a finding missingSection) and those it advises in recommends (a finding recommendedSection without points). A kind that is a composition role (hook, context, proof, detail, offer, close) is filled by any section of that role. The frame is checked only when the page names it (compose-page, check-composition with frame), so pages without a frame keep their score. A pattern may list in continues the patterns it continues as one section, such as price cards after a row of their parts: next to one of them it repeats no layout and tone.",
-	"contractVersion": "1.13.20",
+	"contractVersion": "1.13.21",
 	"theme": "leitvia",
 	"rules": [
 		"Use only role presets. Never hex, px, custom CSS or !important.",
@@ -499,7 +499,7 @@
 		{
 			"name": "navigation-overlay",
 			"area": "navigation-overlay",
-			"purpose": "Menu of every header pattern: close button and the navigation as a vertical list on the page background. Opens from the menu button on small screens, and on header-minimal and header-grid at every width. Patterns for it: navigation-overlay-panel (a panel from the right), navigation-overlay-fill (the whole screen on the accent) and navigation-overlay-dark (the whole screen on ink), with update-template-part. An edit of backgroundColor with the matching textColor on the outer group recolors any of them, such as ink with surface. The three set the items in capitals; className is-style-normal-case on their navigation keeps the items as typed, the choice for new sites."
+			"purpose": "Menu of every header pattern: close button and the navigation as a vertical list on the page background. Opens from the menu button on small screens, and on header-minimal and header-grid at every width. Patterns for it: navigation-overlay-panel (a panel from the right) and navigation-overlay-dark (the whole screen on ink), with update-template-part. An edit of backgroundColor with the matching textColor on the outer group recolors either, such as accent with on-accent. Both set the items in capitals; className is-style-normal-case on their navigation keeps the items as typed, the choice for new sites."
 		}
 	],
 	"templates": [
@@ -1441,7 +1441,7 @@
 			"title": "Changelog",
 			"description": "Heading and intro above three releases as expandable sections, each titled with version and date and listing its changes, the latest one open. Use on product, download or documentation pages.",
 			"area": "content",
-			"useWhen": "Product, download or documentation pages that show what changed in recent releases.",
+			"useWhen": "Product, download or documentation pages that show what changed in the last few releases; not for the history of a company, take leitvia-studio/content-timeline.",
 			"composition": {
 				"tone": "surface",
 				"density": "dense",
@@ -1472,7 +1472,7 @@
 			"title": "Compare two options",
 			"description": "Two cards side by side, each with a label, heading, check list and footnote, the right one on an ink background and marked as recommended. Use to explain two modes or editions of a product.",
 			"area": "content",
-			"useWhen": "Explaining two modes, editions or approaches side by side, with one recommended.",
+			"useWhen": "Exactly two modes or editions side by side with one recommended; three or four options go into content-comparison.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -1503,7 +1503,7 @@
 			"title": "Comparison table",
 			"description": "Eyebrow, heading and short intro above a wide comparison table with a header row of options, one row per feature, a last row linking to each option and a caption with source and date. Use on product and comparison pages when three or four options differ feature by feature.",
 			"area": "content",
-			"useWhen": "Product or comparison pages where three or four plans, editions or options differ in the same features.",
+			"useWhen": "Three or four plans or options that differ in the same features, as a table with a link per option; two options go into content-compare-two.",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "regular",
@@ -1534,7 +1534,7 @@
 			"title": "Line divider",
 			"description": "One fine line in the accent color of the brand between two sections, on the page background with little space above and below. Use as a quiet divider when the brand has no drawn motif, at most twice per page.",
 			"area": "content",
-			"useWhen": "A quiet break between two sections of the same tone when the brand has no drawn motif. The line takes the accent color of the token set, so it fits every brand. At most twice per page, never directly after the hero or before the footer.",
+			"useWhen": "A quiet line between two sections of the same tone when the brand has no drawn motif (else content-ornament), at most twice per page, never right after the hero or before the footer.",
 			"composition": {
 				"tone": "surface",
 				"density": "dense",
@@ -1588,9 +1588,9 @@
 		{
 			"slug": "leitvia/content-faq",
 			"title": "Frequently asked questions",
-			"description": "Heading and short intro next to five expandable questions with answers, the first one open. Use to answer common questions before people get in touch.",
+			"description": "Heading and short intro next to five expandable questions with answers, the first one open; with Leitvia Studio active the questions also give FAQ structured data. Use to answer common questions before people get in touch.",
 			"area": "content",
-			"useWhen": "Answering recurring questions on service, product or contact pages before people get in touch.",
+			"useWhen": "Recurring questions the site answers itself, on service, product, shop or contact pages; the only FAQ pattern, with Studio it also gives FAQPage structured data.",
 			"composition": {
 				"tone": "surface",
 				"density": "dense",
@@ -1601,7 +1601,7 @@
 			},
 			"images": [],
 			"docs": {
-				"avoidWhen": "There are fewer than three real questions, or answers need tables, images or long instructions.",
+				"avoidWhen": "Fewer than three real questions, answers that need tables, images or long instructions, or answers quoted from others (no structured data for those).",
 				"a11y": "Questions are native details summaries; write each as a full question so it makes sense out of context.",
 				"contentLength": {
 					"heading": [
@@ -1622,9 +1622,9 @@
 		{
 			"slug": "leitvia/content-feature-catalog",
 			"title": "Feature catalog",
-			"description": "A legend of plan badges above two feature groups, each with a large count, a short intro and a grid of items marked with the plan that includes them. Use on product pages to show the full scope of an offer.",
+			"description": "A legend of plan badges above two feature groups, each with a large count, a short intro and a grid of items marked with their plan, static and without a filter.",
 			"area": "content",
-			"useWhen": "Product pages that must show the full scope of an offer, grouped and marked by plan.",
+			"useWhen": "Eight or more features of a product in topic groups, each marked with its plan, also on a site without Leitvia Studio; for one list that readers filter by plan take leitvia-studio/content-features-catalog.",
 			"composition": {
 				"tone": "surface",
 				"density": "dense",
@@ -1655,7 +1655,7 @@
 			"title": "Feature grid",
 			"description": "Heading and lead text above six tiles, each with a short title and description. Use to list services, features or principles at a glance.",
 			"area": "content",
-			"useWhen": "Listing six services, features or principles at a glance after an introduction. With an icon per item use the successor leitvia-studio/content-scope-grid; leitvia/replace-pattern switches an existing section to it.",
+			"useWhen": "Six services, features or principles with a title and two lines each and no link, on a site without Leitvia Studio; with Studio take the successor leitvia-studio/content-scope-grid.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -1687,7 +1687,7 @@
 			"title": "Photo gallery",
 			"description": "Heading and a short lead above eight photos in an even grid, all in the same 4:3 frame, four across from tablet width and two on phones. Each photo opens whole in the lightbox. Use for many photos of one service or project; add images up to forty.",
 			"area": "content",
-			"useWhen": "Many photos of one service, project or place, from six to about forty, that need no text each. Add images with repeat and remove those you lack; keep a multiple of four, or of two on phones, so the last row is full. Captions stay off; a photo that needs words belongs in text and media.",
+			"useWhen": "Six to about forty photos of one service, project or place that need no text each; three to five photos beside a text take content-photo-collage.",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "regular",
@@ -1800,7 +1800,7 @@
 			"title": "Ornament divider",
 			"description": "One small decorative drawing centered between two sections, shown whole on the page background with little space above and below. Use to repeat a motif of the brand as a quiet divider, at most twice per page.",
 			"area": "content",
-			"useWhen": "A brand has a drawn motif (a sprig, a line, a mark) that should return between sections. Place it between two sections of the same tone, at most twice per page, and never directly after the hero or before the footer.",
+			"useWhen": "A drawn motif of the brand between two sections of the same tone (without one take content-divider), at most twice per page, never right after the hero or before the footer.",
 			"composition": {
 				"tone": "surface",
 				"density": "dense",
@@ -1939,7 +1939,7 @@
 			"title": "Price list",
 			"description": "Heading and short explanation above a comparison table of quantities, total prices and unit prices, with a caption and a dated source note. Use when prices depend on volume, for example per site or per seat.",
 			"area": "content",
-			"useWhen": "Prices that depend on volume, such as per site, per seat or per unit.",
+			"useWhen": "Prices that depend on volume, such as per site, per seat or per unit; plans that differ by features take offer-pricing-3.",
 			"composition": {
 				"tone": "surface",
 				"density": "dense",
@@ -1973,7 +1973,7 @@
 			"title": "Large quote",
 			"description": "A single large quotation with its source on a tinted background. Use to let a client, reader or author speak in their own words.",
 			"area": "content",
-			"useWhen": "A single strong voice that breaks up a run of informative sections.",
+			"useWhen": "One voice of a client, reader, author or team member without a portrait; with is-style-inverse on the outer group it is the dark quote at the end of a job page.",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "airy",
@@ -1984,7 +1984,7 @@
 			},
 			"images": [],
 			"docs": {
-				"avoidWhen": "The quote is generic praise without a real, named source.",
+				"avoidWhen": "The quote is generic praise without a real, named source; with a portrait of a client use proof-testimonial.",
 				"a11y": "Uses a native blockquote with cite; name the person and their role in the cite.",
 				"contentLength": {
 					"heading": null,
@@ -2030,9 +2030,9 @@
 		{
 			"slug": "leitvia/content-stats",
 			"title": "Key figures",
-			"description": "Heading and a short intro above four large figures with labels, four across on wide screens and two by two on narrower ones, never three and one. Use to back up a claim with numbers, for example on an about or company page.",
+			"description": "Heading and a short intro above four large static figures with labels on fine lines, four across on wide screens and two by two on narrower ones. Use for figures in words such as 2 days or since 1998, on calm pages and on sites without Leitvia Studio; plain numbers that should count up take content-stats-counter.",
 			"area": "content",
-			"useWhen": "Backing up a claim with four figures, for example on about, company or service pages.",
+			"useWhen": "Four sourced figures as proof on an about, company or service page, when the page is calm or a figure is in words.",
 			"composition": {
 				"tone": "surface",
 				"density": "airy",
@@ -2066,7 +2066,7 @@
 			"title": "Process steps",
 			"description": "Heading above four numbered steps, each with a title and a short description, four across on wide screens and two by two on narrower ones, never three and one. Use to explain a process, an onboarding path or how a service works.",
 			"area": "content",
-			"useWhen": "Explaining a process, onboarding path or how a service works in four steps. With an icon and a title per step use the successor leitvia-studio/content-process-icons, as a timeline with a key figure leitvia-studio/content-process-timeline; leitvia/replace-pattern switches an existing section to it.",
+			"useWhen": "Four steps of a process without icons or images, or any site without Leitvia Studio; with Studio and an icon per step take leitvia-studio/content-process-icons, with a photo per step leitvia/content-steps-images.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -2101,7 +2101,7 @@
 			"title": "Process steps with images",
 			"description": "Heading above four numbered steps side by side, each with a small image, a large number in the heading font, a title and one or two sentences; on narrow screens they stack one below the other. Use to show how a job runs in three to five steps when each step has a photo or a drawing, without a long section per step.",
 			"area": "content",
-			"useWhen": "Explaining how a job or service runs in three to five steps, each with a photo or a cut-out drawing of its own, on one screen instead of a section per step. Use remove or repeat on the columns; keep titles to a few words and the text to one or two sentences.",
+			"useWhen": "Three to five steps when each one has a photo or a drawing of its own; without images take leitvia/content-steps, for dated events leitvia-studio/content-timeline.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -2143,7 +2143,7 @@
 			"title": "Text section",
 			"description": "Heading, paragraphs and a subheading in the reading width, without an image. Use for a longer explanation that needs nothing beside it, between sections with images.",
 			"area": "content",
-			"useWhen": "A longer explanation of 80 to 300 words that needs no image: an approach, a background, the answer to one question. Add paragraphs, subheadings (h3) and lists as the text needs them.",
+			"useWhen": "One explanation of 80 to 300 words without an image, with h3 and lists as needed; for two columns of running text take content-two-columns, for one large sentence content-statement.",
 			"composition": {
 				"tone": "surface",
 				"density": "airy",
@@ -2291,7 +2291,7 @@
 			"title": "Features as tabs with screenshots",
 			"description": "Heading and a short lead above four tabs; each tab holds a heading, two sentences and a link next to a screenshot in the frame of a browser window. Use to show what a product does screen by screen. Without JavaScript the panels show one below the other.",
 			"area": "content",
-			"useWhen": "A product, app or service with three to six screens that each explain one feature, such as a software landing page.",
+			"useWhen": "Three to six features of software or an app, each explained by one real screenshot; never for photos or features without a screen.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -2330,7 +2330,7 @@
 			"title": "Two text columns",
 			"description": "Full-width heading above two columns of running text. Use for an introduction or statement that is too long for a single narrow column.",
 			"area": "content",
-			"useWhen": "An introduction or statement too long for one narrow column, typically on about pages.",
+			"useWhen": "An introduction of 300 to 450 words across the wide width, typically on about pages; shorter text goes into content-text.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -2359,20 +2359,20 @@
 		{
 			"slug": "leitvia/content-video",
 			"title": "Video with transcript",
-			"description": "Heading and short introduction above a video with a poster image and a caption, followed by a folded transcript with the text of every scene and a small note for a label or the source. Use to explain a process in a short video that stays accessible without sound.",
+			"description": "Heading and a short lead above a video in the wide width with poster and caption, then a folded transcript and a small note for a label or the source in the reading width. Use for a video that stays accessible without sound; set the video to the text width for a small screen recording.",
 			"area": "content",
-			"useWhen": "Showing a process or a product step by step in a short video, with the same content as text for everyone who cannot or does not want to watch.",
+			"useWhen": "A video that shows a process, a product or a place, with its content as text for everyone who cannot watch; with text beside it take content-video-split.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
 				"layout": "list",
-				"weight": "medium",
+				"weight": "heavy",
 				"role": "detail",
-				"width": "reading"
+				"width": "wide"
 			},
 			"images": [],
 			"docs": {
-				"avoidWhen": "The video has spoken words; then it needs captions in a text track as well, not only a transcript. Never let it play on its own.",
+				"avoidWhen": "The video has spoken words without captions in a text track, or it would play on its own. A small screen recording that blurs when enlarged: set align of the core/video to null with leitvia/update-block.",
 				"a11y": "The video has controls and no autoplay. The transcript in a native details element holds everything the video shows, so nothing depends on watching it. The note below it says who made the video and whether image or voice are AI-generated; remove it when nothing needs saying. The poster is the image of the video, the caption says what it shows.",
 				"contentLength": {
 					"heading": [
@@ -2392,7 +2392,7 @@
 			"title": "Text beside video",
 			"description": "Heading and a short text on the left, a video on the right, and below both a folded transcript and a small note in the reading width. Use when a short video supports a text and neither should push the other down the page.",
 			"area": "content",
-			"useWhen": "A short video that supports a text of one or two sentences, on pages where a centered video would break a run of split sections.",
+			"useWhen": "A short video beside one or two sentences of text, when the video supports the text and is not the main content (then content-video).",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -2403,7 +2403,7 @@
 			},
 			"images": [],
 			"docs": {
-				"avoidWhen": "The video is the main content (use content-video-wide), the text beside it is longer than 300 characters, or the video has spoken words without captions in a text track.",
+				"avoidWhen": "The video is the main content (use content-video), the text beside it is longer than 300 characters, or the video has spoken words without captions in a text track.",
 				"a11y": "The video has controls and no autoplay. Heading and text come before the video in the reading order, the transcript in a native details element follows it and holds everything the video shows. The note says who made the video and whether image or voice are AI-generated.",
 				"contentLength": {
 					"heading": [
@@ -2419,42 +2419,11 @@
 			}
 		},
 		{
-			"slug": "leitvia/content-video-wide",
-			"title": "Wide video with transcript",
-			"description": "Heading and short introduction on the left above a video in the wide width, followed by a folded transcript and a small note in the reading width. Use when the video is the main content of the section and needs room.",
-			"area": "content",
-			"useWhen": "A video that is the main content of its section, such as a product tour or a recorded process, shown in the wide width.",
-			"composition": {
-				"tone": "surface",
-				"density": "regular",
-				"layout": "list",
-				"weight": "heavy",
-				"role": "detail",
-				"width": "wide"
-			},
-			"images": [],
-			"docs": {
-				"avoidWhen": "A small screen recording that looks blurred when enlarged (use content-video), or a video with spoken words without captions in a text track. Never let it play on its own.",
-				"a11y": "The video has controls and no autoplay. The transcript in a native details element holds everything the video shows. The note says who made the video and whether image or voice are AI-generated.",
-				"contentLength": {
-					"heading": [
-						20,
-						70
-					],
-					"text": [
-						80,
-						200
-					]
-				},
-				"replacedBy": null
-			}
-		},
-		{
 			"slug": "leitvia/cta-banner",
 			"title": "Call to action banner",
 			"description": "Full-width accent band with a large heading, a short note and one outline button. Use once near the end of a page to ask for the main action.",
 			"area": "cta",
-			"useWhen": "Once near the end of a page to ask for the main action.",
+			"useWhen": "Once near the end of a page to ask for the main action, with no other accent band within two sections; a call or email with one tap takes cta-contact-buttons.",
 			"composition": {
 				"tone": "accent",
 				"density": "airy",
@@ -2485,7 +2454,7 @@
 			"title": "Contact details",
 			"description": "Tinted band with a heading and short invitation next to a large, divided list with email, phone and studio address. Use on contact or about pages, or as the closing section of a service page.",
 			"area": "cta",
-			"useWhen": "Closing a service, about or contact page with direct contact details.",
+			"useWhen": "Closing a contact, about or service page with email, phone, address and hours; one-tap call or email takes cta-contact-buttons, a form leitvia-studio/cta-contact-form.",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "regular",
@@ -2545,9 +2514,9 @@
 		{
 			"slug": "leitvia/cta-newsletter",
 			"title": "Newsletter invitation",
-			"description": "Framed letter card on a tinted band with an italic heading, a short promise and a subscribe button; connect a newsletter or form plugin in place of the note. Use at the end of articles or on a blog index.",
+			"description": "Framed letter card on a tinted band with an italic heading, a short promise, a note on how the address is used and a subscribe button. Use at the end of articles or on a blog index.",
 			"area": "cta",
-			"useWhen": "End of articles or on a blog index to invite subscriptions.",
+			"useWhen": "End of articles or on a blog index to invite subscriptions; link the button to the sign-up page or insert the form of a newsletter plugin after it.",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "airy",
@@ -2558,8 +2527,8 @@
 			},
 			"images": [],
 			"docs": {
-				"avoidWhen": "No newsletter or form plugin is connected; the button would lead nowhere.",
-				"a11y": "Replace the note with a form that has visible labels; the button text must name the action.",
+				"avoidWhen": "No sign-up page or newsletter plugin exists; the button would lead nowhere.",
+				"a11y": "A form inserted for it needs visible labels; the button text must name the action.",
 				"contentLength": {
 					"heading": [
 						25,
@@ -2615,11 +2584,11 @@
 		{
 			"slug": "leitvia/footer-columns",
 			"title": "Footer with columns",
-			"description": "Quiet footer below a fine rule with the site title and tagline next to three columns of links under small caps heads, closed by a copyright line and legal links. Use as the standard footer on most sites.",
+			"description": "Site title and tagline beside three columns of links under small heads, closed by the copyright line and the legal links.",
 			"area": "footer",
-			"useWhen": "The standard footer for most sites.",
+			"useWhen": "The standard footer for most sites; small sites use footer-minimal, sites with many pages and contact details footer-mega.",
 			"composition": {
-				"tone": "surface-alt",
+				"tone": "surface",
 				"density": "regular",
 				"layout": "grid",
 				"weight": "medium",
@@ -2640,9 +2609,9 @@
 		{
 			"slug": "leitvia/footer-grid",
 			"title": "Footer in grid cells",
-			"description": "One row of equal cells with 1 px lines in the text color, each a link in small capitals (contact, work, privacy policy, imprint and the cookie settings when a consent tool is active), and the copyright line below. Below 600 px the cells form two columns. Use with Header in grid cells for agencies, studios and portfolios with a graphic, grid based look.",
+			"description": "One row of equal cells with 1 px lines, each a link in small capitals such as contact, work and the legal pages, with the copyright line below.",
 			"area": "footer",
-			"useWhen": "Sites with Header in grid cells, or any site that wants its legal and contact links as a row of framed cells.",
+			"useWhen": "Sites with header-grid and its graphic grid look; sites that need link columns or contact details use footer-columns.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -2665,9 +2634,9 @@
 		{
 			"slug": "leitvia/footer-mega",
 			"title": "Footer mega",
-			"description": "Large dark footer with a brand block of short pitch, trust facts and contact details, four link columns (four across or two by two, never three and one), legal navigation, social links, an empty Language switcher group for the language switcher block of a translation plugin and a back to top link. Use on product and company sites with many pages.",
+			"description": "Dark footer with a brand column of pitch, trust facts and contact details, four link columns, legal links, social links, a slot for a language switcher and a back to top link.",
 			"area": "footer",
-			"useWhen": "Product and company sites with many pages, legal links and social profiles.",
+			"useWhen": "Product and company sites with many pages; small sites use footer-columns or footer-minimal.",
 			"composition": {
 				"tone": "ink",
 				"density": "dense",
@@ -2690,9 +2659,9 @@
 		{
 			"slug": "leitvia/footer-minimal",
 			"title": "Footer minimal",
-			"description": "A single quiet line below a fine rule with the site title and copyright on the left and a short navigation on the right. Use on blogs, portfolios and small sites.",
+			"description": "One quiet line below a fine rule with the site title and copyright on the left and a short navigation on the right.",
 			"area": "footer",
-			"useWhen": "Blogs, portfolios and small sites.",
+			"useWhen": "Blogs, portfolios and small sites with a handful of pages; with columns of links use footer-columns.",
 			"composition": {
 				"tone": "surface",
 				"density": "airy",
@@ -2715,9 +2684,9 @@
 		{
 			"slug": "leitvia/footer-newsletter",
 			"title": "Footer with newsletter",
-			"description": "Accent footer that opens with a newsletter row of heading, short promise and subscribe button, then closes with the site title, copyright and a short navigation. Use on blogs and publications that live from subscribers.",
+			"description": "Accent footer with a newsletter row of heading, short promise and subscribe button above the site title, the copyright line and a short navigation.",
 			"area": "footer",
-			"useWhen": "Blogs and publications that live from subscribers.",
+			"useWhen": "Blogs and publications that live from subscribers and have a working sign-up form; without a newsletter use footer-columns.",
 			"composition": {
 				"tone": "accent",
 				"density": "regular",
@@ -2740,9 +2709,9 @@
 		{
 			"slug": "leitvia/header-centered",
 			"title": "Header centered",
-			"description": "Large centered site title like a magazine masthead, a fine dividing line and the main navigation centered below. Use for publications, journals and personal sites.",
+			"description": "The site title large and centered like a magazine masthead, a fine line and the main navigation centered below.",
 			"area": "header",
-			"useWhen": "Publications, journals and personal sites with a masthead feel.",
+			"useWhen": "Publications, journals and personal sites with a short menu and a title in text; with a wide logo and a search use header-masthead.",
 			"composition": {
 				"tone": "surface",
 				"density": "airy",
@@ -2765,9 +2734,9 @@
 		{
 			"slug": "leitvia/header-default",
 			"title": "Header default",
-			"description": "Site logo and title on the left, main navigation on the right and a fine line below; collapses into a menu button on small screens. Use as the standard header on most sites.",
+			"description": "Site logo and title on the left and the main navigation on the right above a fine line, collapsing into a menu button on small screens.",
 			"area": "header",
-			"useWhen": "The standard header for most sites.",
+			"useWhen": "The standard header for most sites; for one main action use header-cta, for a search header-search.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -2790,9 +2759,9 @@
 		{
 			"slug": "leitvia/header-masthead",
 			"title": "Header masthead",
-			"description": "Newspaper masthead with a large centered site logo and the tagline below it, then the main navigation and the search between a heavy and a fine rule. Use for news sites and daily publications with a wide logo.",
+			"description": "A wide site logo centered with the tagline below, then the main navigation and the search between a heavy and a fine rule.",
 			"area": "header",
-			"useWhen": "News sites and daily publications whose wide logo should stand above the navigation like a masthead.",
+			"useWhen": "News sites and daily publications with a wide logo; with a title in text and no logo use header-centered.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -2815,9 +2784,9 @@
 		{
 			"slug": "leitvia/header-minimal",
 			"title": "Header minimal",
-			"description": "Site title on the left and a menu button on the right that always opens the navigation as a full-screen overlay. Use on landing pages where the content should own the first screen.",
+			"description": "Site title on the left and a menu button on the right that opens the navigation over the whole screen at every width.",
 			"area": "header",
-			"useWhen": "Landing pages where the content should own the first screen.",
+			"useWhen": "Landing pages and short sites where the content should own the first screen; when visitors need the menu at a glance use header-default.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -2840,9 +2809,9 @@
 		{
 			"slug": "leitvia/header-search",
 			"title": "Header with search",
-			"description": "Site logo and title on the left, main navigation and a search field with a labelled button on the right and a fine line below; below 1024 px the menu items collapse behind the menu button, and on phones the search moves to its own row. Use on sites with many pages, so visitors can search as well as browse.",
+			"description": "Site logo and title on the left, the main navigation and an open search field with a labelled button on the right, above a fine line.",
 			"area": "header",
-			"useWhen": "Sites with many pages or posts, where visitors look for content as often as they browse; gives a second way to every page (WCAG 2.4.5).",
+			"useWhen": "Sites with many pages or posts where visitors search as often as they browse; with one main action as well use header-search-cta.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -2865,9 +2834,9 @@
 		{
 			"slug": "leitvia/header-shop",
 			"title": "Header for shops",
-			"description": "Site logo and title on the left, main navigation, a product search, the customer account link and the mini cart on the right and a fine line below; on small screens the search moves to its own row. Use as the header of WooCommerce shop pages.",
+			"description": "Site logo and title on the left, the main navigation, the customer account and the mini cart on the right and a product search, above a fine line.",
 			"area": "header",
-			"useWhen": "Header of WooCommerce shops, where visitors search products and reach their cart and account from every page; the shop templates use it through the part header-shop.",
+			"useWhen": "Every WooCommerce shop, whose templates use it through the part header-shop; sites without a shop use header-search.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -2893,9 +2862,9 @@
 		{
 			"slug": "leitvia/header-cta",
 			"title": "Header with button",
-			"description": "Site logo and title on the left, the main navigation and one button for the main action on the right, such as booking or getting in touch, with a fine line below. Below 1024 px the menu items collapse behind the menu button; the button stays in the header and moves into the menu below 600 px. Use when one action matters on every page.",
+			"description": "Site logo and title on the left, the main navigation and one button for the main action on the right, above a fine line.",
 			"area": "header",
-			"useWhen": "Sites with one action that matters on every page, such as booking, a quote or getting in touch.",
+			"useWhen": "Sites with one action that matters on every page, such as booking or getting in touch; without such an action use header-default.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -2918,9 +2887,9 @@
 		{
 			"slug": "leitvia/header-search-cta",
 			"title": "Header with search and button",
-			"description": "Site logo and title on the left, the main navigation, a search button with a magnifier and one button for the main action on the right, with a fine line below. The search button opens the search field below it. Below 1024 px the menu items collapse behind the menu button; the search stays in the header, and the button for the main action moves into the menu below 600 px. Use when visitors search as well as browse and one action matters on every page.",
+			"description": "Site logo and title on the left, the main navigation, a search button that opens the field and one button for the main action on the right, above a fine line.",
 			"area": "header",
-			"useWhen": "Sites with many pages or posts and one action that matters on every page: visitors find content by search (a second way to every page, WCAG 2.4.5) and the action stays in view.",
+			"useWhen": "Sites with many pages and one action that matters on every page; without the action use header-search, without the search header-cta.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -2943,9 +2912,9 @@
 		{
 			"slug": "leitvia/header-grid",
 			"title": "Header in grid cells",
-			"description": "The header as a table of cells with 1 px lines in the text color: a slim light service row with two groups of links on the left and right, then one link on the left, site logo and title in the wide middle cell and a menu button labelled Menu on the right that opens the navigation overlay at every width. Below 600 px the service row stays on top, link and menu button share the next row and the logo takes a row of its own. Use for agencies, studios and portfolios with a graphic, grid based look.",
+			"description": "The header as cells with 1 px lines: a service row of links, then one link, site logo and title in the middle and a menu button labelled Menu that opens the navigation at every width.",
 			"area": "header",
-			"useWhen": "Agencies, studios and portfolios with a graphic, grid based look; pair it with footer-grid and a menu pattern of the part navigation-overlay.",
+			"useWhen": "Agencies, studios and portfolios with a graphic grid look, together with footer-grid and a menu of the part navigation-overlay.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -2968,9 +2937,9 @@
 		{
 			"slug": "leitvia/header-utility",
 			"title": "Header with service bar",
-			"description": "A slim dark bar above the header with opening hours, a phone number and one more link, right-aligned at the width of the header and underlined only on hover and focus (paragraph style Highlight marks one link, such as an emergency line), then site logo and title, the main navigation and one button for the main action. Below 1024 px the menu items collapse behind the menu button; the button stays in the header and moves into the menu below 600 px. Below 600 px the bar keeps one line with the first link on its right, the phone number; the whole bar repeats at the end of the menu. Use for practices, trades and services that people call before they visit.",
+			"description": "A slim dark service bar with opening hours, a phone number and one link above the header with site logo, title, the main navigation and one button.",
 			"area": "header",
-			"useWhen": "Practices, trades, offices and services that people call or visit: opening hours and phone number on every page.",
+			"useWhen": "Practices, trades and services that people call or visit; online only businesses use header-cta.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -2993,9 +2962,9 @@
 		{
 			"slug": "leitvia/header-two-rows",
 			"title": "Header in two rows",
-			"description": "Site logo and title on the left and a narrow search field on the right on the page ground, below them the main navigation as a dark bar across the full width; only the bar stays at the top of the screen while the page scrolls. Below 1024 px logo, title, a search button that opens the field and the menu button share one line. Use on portals and magazines with many sections, where the menu needs a row of its own.",
+			"description": "Site logo, title and a search in the first row and the main navigation as a dark bar across the full width below, which alone stays on top while the page scrolls.",
 			"area": "header",
-			"useWhen": "Portals, magazines and sites with many sections or long menu labels, where the menu needs the whole width and visitors search often.",
+			"useWhen": "Portals and magazines with many sections or long menu labels; small sites use header-default or header-search.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -3018,9 +2987,9 @@
 		{
 			"slug": "leitvia/header-split",
 			"title": "Header with centered logo",
-			"description": "The main navigation on the left, site logo and title exactly in the middle and one button on the right, with a fine line below. Below 1024 px the menu button sits on the left and the logo stays in the middle; on phones the button moves into the menu. Use for restaurants, studios, firms and brands whose logo should lead.",
+			"description": "The main navigation on the left, site logo and title in the middle and one outlined button on the right, above a fine line.",
 			"area": "header",
-			"useWhen": "Restaurants, studios, firms and brands with a strong logo and four or five menu items.",
+			"useWhen": "Restaurants, studios and brands whose logo should lead, with four or five menu items; with more items use header-cta.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -3045,7 +3014,7 @@
 			"title": "Hero centered",
 			"description": "Centered page intro with eyebrow, large heading, lead text and two buttons. Use at the top of landing pages.",
 			"area": "hero",
-			"useWhen": "Top of a landing or campaign page with one clear message and up to two actions.",
+			"useWhen": "Top of a landing or campaign page with one message for everyone; a subpage or service page takes hero-text, a page with a photo hero-split-image or hero-overlap.",
 			"composition": {
 				"tone": "surface",
 				"density": "airy",
@@ -3092,7 +3061,7 @@
 			"title": "Hero text",
 			"description": "Page intro without an image at the wide left edge: eyebrow, large heading, lead text and two buttons. Use at the top of a subpage, service or product page that has no photo of its own.",
 			"area": "hero",
-			"useWhen": "Top of a subpage, service or product page without a photo of its own: the heading, a short answer and up to two actions start at the wide left edge like the sections below. Pages below a hub take it instead of a stage with a symbol.",
+			"useWhen": "Top of a subpage, service or product page without a photo, also below a hub; a landing page with one message for everyone takes hero-centered.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -3139,7 +3108,7 @@
 			"title": "Hero cover image",
 			"description": "Full-width background image with a dark overlay, heading, lead text and a button. Use for strong visual openings on campaign or travel pages.",
 			"area": "hero",
-			"useWhen": "Campaign, event or travel pages where one strong photo sets the mood.",
+			"useWhen": "Campaign, event, travel or about pages where one calm photo sets the mood and the text may sit on it; with a busy photo take hero-overlap.",
 			"composition": {
 				"tone": "image",
 				"density": "airy",
@@ -3194,7 +3163,7 @@
 			"title": "Hero editorial",
 			"description": "Magazine-style article opening with category and date, a wide headline, a lead paragraph and a byline. Use at the top of long reads and features.",
 			"area": "hero",
-			"useWhen": "Top of a long read, feature or case study that should open like a magazine article.",
+			"useWhen": "Top of a long read, feature or case study that opens like a magazine article without buttons; a sales page takes hero-text.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -3272,7 +3241,7 @@
 			"title": "Hero split with image",
 			"description": "Two-column page intro with heading, lead text and buttons next to a tall image. Use when a picture should carry the first impression.",
 			"area": "hero",
-			"useWhen": "Home or service pages where a portrait or product photo should carry the first impression next to the message.",
+			"useWhen": "Home or service pages where a portrait or product photo stands beside the message; a landscape photo that should lead takes hero-overlap.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -3327,7 +3296,7 @@
 			"title": "Hero with card over image",
 			"description": "A large image on the left and a text card on the right that reaches into the image, with eyebrow, heading, lead text and two buttons; on phones the card overlaps the lower edge of the image. Use when a photo should lead but the text must stay on a calm background.",
 			"area": "hero",
-			"useWhen": "Home and service pages where a photo should lead but the message must stay on a calm background, never on the picture.",
+			"useWhen": "Home or service pages with a landscape photo when the text must not sit on the picture; a portrait photo beside the text takes hero-split-image.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -4005,9 +3974,9 @@
 		{
 			"slug": "leitvia/offer-pricing-3",
 			"title": "Pricing, three plans",
-			"description": "Three static plan cards with price, billing period, check list and button, the middle plan framed in the accent color and marked as most popular, with a VAT note above and a note on terms below. Use on pricing and product pages.",
+			"description": "Three static plan cards with price, billing period, check list and button, the middle plan framed in the accent color and marked as most popular, with a VAT note above and a note on terms below. Use for exactly three plans with one fixed price each; prices by volume take content-price-list, a monthly and yearly switch offer-pricing-plans.",
 			"area": "offer",
-			"useWhen": "Pricing and product pages with exactly three plans that differ by features.",
+			"useWhen": "Exactly three plans with one fixed price each that differ by features, on a pricing or product page.",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "dense",
@@ -4041,7 +4010,7 @@
 			"title": "Client logos",
 			"description": "A small label next to a row of five client logos on a tinted band. Use as a quiet pause between larger sections, for example right after the hero.",
 			"area": "proof",
-			"useWhen": "A quiet pause right after the hero or between larger sections, when real client logos exist.",
+			"useWhen": "Right after the hero or between larger sections when real client logos exist; never with invented names.",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "airy",
@@ -4069,7 +4038,7 @@
 			"title": "Team",
 			"description": "Heading and intro above four people with portrait, name and role on one line, four across on wide screens and two by two on narrower ones, never three and one, and a line with a link below them. Use on about or company pages to introduce the people behind the work.",
 			"area": "proof",
-			"useWhen": "About and company pages introducing the people behind the work.",
+			"useWhen": "About or company pages that introduce four (or with repeat eight) real people with real portraits.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -4108,7 +4077,7 @@
 			"title": "Testimonial",
 			"description": "One large client quote with name, role and a round portrait on a dark band that stays dark in every palette. Use once per page to let a single strong voice break up lighter sections.",
 			"area": "proof",
-			"useWhen": "Once per page to let one strong client voice break up lighter sections.",
+			"useWhen": "Once per page for the strongest client voice when a real portrait of that person exists; without a portrait use content-quote.",
 			"composition": {
 				"tone": "ink",
 				"density": "airy",
@@ -4128,7 +4097,7 @@
 			],
 			"docs": {
 				"avoidWhen": "An accent section sits within two sections, or several voices should appear (use proof-testimonials-grid).",
-				"a11y": "Quote and cite use on-accent on accent; the round portrait keeps empty alt because the name follows as text.",
+				"a11y": "Quote and cite stand on the inverse band (pairs in inversePairs); the round portrait keeps an empty alt because the name follows as text.",
 				"contentLength": {
 					"heading": null,
 					"text": [
@@ -4144,7 +4113,7 @@
 			"title": "Testimonials grid",
 			"description": "Heading with one large and two shorter client quotes on a dark background. Use on landing or service pages to show several voices at once.",
 			"area": "proof",
-			"useWhen": "Landing or service pages that should show several client voices at once.",
+			"useWhen": "Three real client voices of which one is clearly the strongest; for one voice use proof-testimonial.",
 			"composition": {
 				"tone": "ink",
 				"density": "regular",
@@ -4175,7 +4144,7 @@
 			"title": "Trust strip",
 			"description": "A slim ink band with four to five short facts in a row, each with a decorative check mark. Use right below a hero or above pricing to answer common doubts at a glance.",
 			"area": "proof",
-			"useWhen": "Right below a hero or above pricing to answer common doubts with short facts.",
+			"useWhen": "Below a hero or above prices to answer common doubts in facts of a few words; no quotes, no logos.",
 			"composition": {
 				"tone": "ink",
 				"density": "dense",
@@ -4246,7 +4215,7 @@
 			"title": "Editorial grid",
 			"description": "Magazine front with the latest post large on two thirds of the width, with image, category, title and excerpt, and the next four posts as a text column beside it, each post with a read-more link. Use on a home or journal page when one story should lead.",
 			"area": "teaser",
-			"useWhen": "Home or journal pages where the latest story should lead and four more follow beside it.",
+			"useWhen": "A home or journal page where the latest post leads and four more follow beside it; for a sticky lead on a news front page use teaser-front-page.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -4363,47 +4332,11 @@
 			}
 		},
 		{
-			"slug": "leitvia/teaser-posts-badge",
-			"title": "Posts with category badges",
-			"description": "The three latest posts in a grid, each with its category as a badge on the featured image, a linked title, the date, the reading time and a read-more link. Use on product or landing pages to point to recent articles.",
-			"area": "teaser",
-			"useWhen": "Product or landing pages that point to three recent articles.",
-			"composition": {
-				"tone": "surface-alt",
-				"density": "regular",
-				"layout": "grid",
-				"weight": "medium",
-				"role": "context",
-				"width": "wide"
-			},
-			"images": [
-				{
-					"aspectRatio": "4/3",
-					"displayWidth": "25rem",
-					"recommendedSize": "800x600",
-					"count": 3,
-					"source": "featured-image"
-				}
-			],
-			"docs": {
-				"avoidWhen": "The blog has fewer than three posts or posts lack featured images.",
-				"a11y": "Category badges sit on the image but are text links with their own contrast; titles are h3 links. Each post ends in a read-more link; core adds the post title for screen readers, so every link names its post.",
-				"contentLength": {
-					"heading": [
-						15,
-						40
-					],
-					"text": null
-				},
-				"replacedBy": null
-			}
-		},
-		{
 			"slug": "leitvia/teaser-posts-grid",
 			"title": "Posts grid",
 			"description": "Heading above the six latest posts in three columns, each with image, category, title, short excerpt, date and a read-more link at the foot. Use on a home or landing page to point readers to recent writing.",
 			"area": "teaser",
-			"useWhen": "Home or landing pages that point readers to recent writing with images.",
+			"useWhen": "Recent posts with images on a home, landing or product page; set perPage to 3 for one row and the style Badge on the category for labels.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -4439,7 +4372,7 @@
 			"title": "Posts list",
 			"description": "Heading above the five latest posts as a ruled list with the date on the left and title, excerpt and a read-more link on the right. Use where text matters more than images, such as a journal or news section.",
 			"area": "teaser",
-			"useWhen": "Journal or news sections where text matters more than images.",
+			"useWhen": "Recent posts where text matters more than images, such as a journal or news section; with images use teaser-posts-grid.",
 			"composition": {
 				"tone": "surface",
 				"density": "dense",
@@ -4467,7 +4400,7 @@
 			"title": "Related news",
 			"description": "Heading above the three latest posts on the topic of the current page, as cards with image, category, title, short excerpt, date and a read-more link at the foot. The topic comes from the categories and tags the page names, else from the categories of a post; without matching posts it shows the posts a plugin picks for the page, such as posts about it, else the latest posts, and without any other post it renders nothing. Use on service and topic pages to point to news on that topic.",
 			"area": "teaser",
-			"useWhen": "Service, product or topic pages that point to news on their topic. Name the categories or tags of the page with the field news of leitvia/set-page-structure; without them the section shows the latest posts.",
+			"useWhen": "Service, product or topic pages that point to news on their topic, named with the field news of leitvia/set-page-structure; never beside teaser-posts-grid.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -4506,7 +4439,7 @@
 			"title": "Posts row with link to all",
 			"description": "Compact row of the four latest posts of one category or tag: heading and a link to the archive in one line above four small cards with image, linked title, date and a read-more link. Choose the category or tag in the filters of the query; without one it shows the latest posts and the link leads to the posts page. Use several in a row on a home page with many sections, places or topics.",
 			"area": "teaser",
-			"useWhen": "Home pages with many sections, places or topics: one row per category or tag, each with a link to its archive. Choose the category or tag in the filters of the query.",
+			"useWhen": "One row per category or tag on a home page with many topics, each with a link to its archive; for a single block of posts use teaser-posts-grid.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -4581,7 +4514,7 @@
 			"title": "Icon tiles",
 			"description": "Heading and a short intro above four tiles, each with an icon, a title that links to its page and a Learn more hint at its foot; the whole tile is one link. Two across on phones, up to four across on wide screens. Use for a short menu of topics or services, such as the ways to plan a visit.",
 			"area": "teaser",
-			"useWhen": "A short menu of four to eight topics or services with a page each, where an icon and a title say enough. Tiles take surface-alt or a surface-extra as background; icons are core icons (core/icon, collection core).",
+			"useWhen": "A short menu of four to eight topics with a page each, where an icon and a title say enough and the whole tile is the link; with a sentence per topic take teaser-pictogram-list or leitvia-studio/teaser-icon-areas.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -4613,7 +4546,7 @@
 			"title": "Service cards with pictogram",
 			"description": "Heading and a short intro above four cards, each with a small pictogram or drawing on the left, shown whole, and a title, one sentence and a link on the right. Two across on wide screens, a compact list on phones. Use for services or topics that have a pictogram and a page each.",
 			"area": "teaser",
-			"useWhen": "Two to six services or topics that each have a pictogram or a small drawing, one sentence and a page. The pictogram is shown whole at 4rem, so the cards stay compact on phones. Titles up to 30 characters, the sentence up to 90.",
+			"useWhen": "Two to six services with their own pictogram or small drawing as an image, one sentence and a page each; with icons of the set take leitvia-studio/teaser-icon-areas, with photos teaser-cards-3.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -4656,7 +4589,7 @@
 			"title": "Services",
 			"description": "Heading and lead text above four numbered services, each with a short description and a link to its page, four across on wide screens and two by two on narrower ones, never three and one. Use on a home or company page to show what you offer.",
 			"area": "teaser",
-			"useWhen": "Home or company pages that show four services with links to their pages. With an icon per service use the successor leitvia-studio/teaser-icon-areas, the recommended form once icons are set; leitvia/replace-pattern switches an existing section to it.",
+			"useWhen": "Four services with a page each, numbered instead of a symbol, also on a site without Leitvia Studio; with an icon per service take the successor leitvia-studio/teaser-icon-areas.",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "regular",
@@ -4690,9 +4623,9 @@
 		{
 			"slug": "leitvia/shop-product-hero",
 			"title": "Shop hero with product",
-			"description": "Two-column shop intro: eyebrow, heading, lead text and two buttons on the left, the newest product of the shop on the right with its image, name, price and add to cart button. Use as the first section of a shop home page.",
+			"description": "Shop intro with eyebrow, h1, lead and two buttons on the left and the newest product with image, name, price and add to cart button on the right.",
 			"area": "hero",
-			"useWhen": "First section of a shop home page on page-landing, when the newest product should stand next to the shop promise.",
+			"useWhen": "The first section of a shop home page on page-landing; with a fixed photo instead of a product use hero-split-image.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -4724,9 +4657,9 @@
 		{
 			"slug": "leitvia/shop-usp-bar",
 			"title": "Shop benefits bar",
-			"description": "A slim ink band with three short shop promises side by side: shipping, returns and payment, each a small heading with one line of detail; payment methods are named as text, never as logos. Use right below a shop hero or above a product grid.",
+			"description": "A slim ink band with three shop promises side by side, each a short heading on shipping, returns or payment with one line of detail.",
 			"area": "proof",
-			"useWhen": "Right below a shop hero or above a product grid, to answer shipping, returns and payment at a glance.",
+			"useWhen": "Right below a shop hero, to answer shipping, returns and payment at a glance; for a fuller section lower on the page use shop-trust-badges.",
 			"composition": {
 				"tone": "ink",
 				"density": "dense",
@@ -4758,9 +4691,9 @@
 		{
 			"slug": "leitvia/shop-category-tiles",
 			"title": "Shop category tiles",
-			"description": "Heading above one tile per product category of the shop, three across on wide screens, each with the image of the category when it has one, the linked category name and its description. The tiles follow the categories of the shop on their own. Use on a shop home page to lead visitors into the range.",
+			"description": "Heading above one tile per product category with its image, linked name and description, three across and filled from the categories of the shop.",
 			"area": "teaser",
-			"useWhen": "Shop home pages that lead into the range by category; the tiles list the product categories that hold products.",
+			"useWhen": "Shop home pages that lead into the range by category, with two categories or more.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -4800,9 +4733,9 @@
 		{
 			"slug": "leitvia/shop-new-arrivals",
 			"title": "New arrivals",
-			"description": "Heading, a short line and a link to the full range above the four newest products in a grid, each with image, name, price and add to cart button; four across on wide screens. Use on a shop home page or above the footer of a category page.",
+			"description": "Heading, a short line and a link to the range above the four newest products with image, name, price and add to cart button, on surface-alt.",
 			"area": "teaser",
-			"useWhen": "Shop home pages and the end of category pages, to show the four newest products.",
+			"useWhen": "Shop home pages and the end of category pages in shops that add products often; for the top sellers use shop-bestsellers.",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "dense",
@@ -4834,9 +4767,9 @@
 		{
 			"slug": "leitvia/shop-bestsellers",
 			"title": "Bestsellers",
-			"description": "Heading, a short line and a link to the shop above the four products that sell best, in a grid with image, name, price and add to cart button. Use on a shop home page to show what other customers choose.",
+			"description": "Heading, a short line and a link to the shop above the four best selling products with image, name, price and add to cart button.",
 			"area": "teaser",
-			"useWhen": "Shop home pages, to show the four products that sell best as social proof.",
+			"useWhen": "Shop home pages of a shop that already sells, to show what others choose; a new shop uses shop-new-arrivals.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -4868,9 +4801,9 @@
 		{
 			"slug": "leitvia/shop-trust-badges",
 			"title": "Shop trust badges",
-			"description": "Heading above four trust facts with a fine line on top, four across on wide screens: secure checkout, the payment methods as plain text, where orders ship from and how fast support answers. No logos of payment providers or seal issuers. Use on shop pages near the product grid or before the footer.",
+			"description": "Heading above four trust facts with a fine line on top each: secure checkout, payment methods as text, shipping and support.",
 			"area": "proof",
-			"useWhen": "Shop pages near the product grid or before the footer, to answer doubts about checkout, payment, shipping and support.",
+			"useWhen": "Shop pages near the product grid or before the footer; right below the hero use the slimmer shop-usp-bar, never both with the same promises.",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "regular",
@@ -4902,9 +4835,9 @@
 		{
 			"slug": "leitvia/shop-legal-info",
 			"title": "Legal price information",
-			"description": "The price information German law asks for next to a product price: tax note (incl. VAT), shipping note with a link to the shipping costs, unit price and delivery time, from the blocks of Germanized. Available only while Germanized is active. Use below the price in a product template or a product grid.",
+			"description": "The price information German law asks for next to a price (tax, shipping costs, unit price and delivery time) from the blocks of Germanized.",
 			"area": "page",
-			"useWhen": "Below the price in the single product template (it is placed there already) or in a product grid, while Germanized is active.",
+			"useWhen": "Below the price in a product template or grid while Germanized is active; the single product template has it already.",
 			"composition": {
 				"tone": "surface",
 				"density": "dense",
@@ -4931,9 +4864,9 @@
 		{
 			"slug": "leitvia/shop-legal-guarantee",
 			"title": "Legal guarantee notice",
-			"description": "The EU notice on the legal guarantee from Germanized, as a disclosure with a text summary, the official label and a link to europa.eu. Shows only while the notice is switched on in Germanized and the product is not virtual. Available only while Germanized is active. Use in the single product template below the add to cart form.",
+			"description": "The EU notice on the legal guarantee from Germanized as a disclosure with a summary, the official label and a link to europa.eu.",
 			"area": "page",
-			"useWhen": "In the single product template below the add to cart form (it is placed there already), while Germanized is active and its notice on the legal guarantee is switched on.",
+			"useWhen": "The single product template below the add to cart form while Germanized is active (placed there already); never in product grids.",
 			"composition": {
 				"tone": "surface",
 				"density": "dense",
@@ -4960,9 +4893,9 @@
 		{
 			"slug": "leitvia/navigation-overlay-panel",
 			"title": "Menu panel from the right",
-			"description": "The open menu as a panel that slides in from the right edge over the dimmed page, up to 36rem wide and full width on phones, on surface-alt: a close button at the top right, the menu items large in capitals in the ui font, left-aligned, and at the bottom a small site logo with one contact link. The ground takes a surface-extra of the token set through backgroundColor. Use for the template part navigation-overlay of headers with a menu button, such as Header in grid cells or Header minimal.",
+			"description": "The open menu as a panel up to 36rem wide from the right over the dimmed page on surface-alt, with a close button, the menu items large in capitals and a small logo with one contact link.",
 			"area": "navigation",
-			"useWhen": "The menu of a header with a menu button, as a panel from the right over the dimmed page; the ground takes surface-alt or a surface-extra of the token set.",
+			"useWhen": "The part navigation-overlay of light sites with a menu button; dark brands and menus on the accent use navigation-overlay-dark.",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "regular",
@@ -4983,36 +4916,11 @@
 			}
 		},
 		{
-			"slug": "leitvia/navigation-overlay-fill",
-			"title": "Menu on the accent",
-			"description": "The open menu over the whole screen on the accent with on-accent text: a close button at the top right, the menu items large in capitals in the ui font, left-aligned, and at the bottom a small site logo with one contact link. Use for the template part navigation-overlay of headers with a menu button, such as Header in grid cells or Header minimal, on brands with a strong accent.",
-			"area": "navigation",
-			"useWhen": "The menu of a header with a menu button over the whole screen on the accent, for brands whose accent may fill a screen.",
-			"composition": {
-				"tone": "accent",
-				"density": "regular",
-				"layout": "list",
-				"weight": "light",
-				"role": "frame",
-				"width": "full"
-			},
-			"images": [],
-			"docs": {
-				"avoidWhen": "Token sets whose accent is a light tint; the menu would lose its weight. Use navigation-overlay-panel there.",
-				"a11y": "Opens as a modal dialog of core/navigation: focus moves into it and stays there, Escape and the close button close it and return focus to the menu button. Text on-accent on accent passes AA by contract.",
-				"contentLength": {
-					"heading": null,
-					"text": null
-				},
-				"replacedBy": null
-			}
-		},
-		{
 			"slug": "leitvia/navigation-overlay-dark",
 			"title": "Dark menu",
-			"description": "The open menu over the whole screen on ink with surface text: a close button at the top right, the menu items large in capitals in the ui font, left-aligned, and at the bottom a small site logo with one contact link. Use for the template part navigation-overlay of headers with a menu button, such as Header in two rows or Header minimal, on dark brands or when the header is dark.",
+			"description": "The open menu over the whole screen on ink with a close button, the menu items large in capitals and a small logo with one contact link at the bottom; with the ground set to accent and the text to on-accent it becomes the menu on the accent.",
 			"area": "navigation",
-			"useWhen": "The menu of a header with a menu button over the whole screen on ink, for dark brands, dark headers such as the bar of Header in two rows, and dark style variations.",
+			"useWhen": "The part navigation-overlay of headers with a menu button on dark brands, with a dark header or on a strong accent; light sites use navigation-overlay-panel.",
 			"composition": {
 				"tone": "ink",
 				"density": "regular",
@@ -5024,7 +4932,7 @@
 			"images": [],
 			"docs": {
 				"avoidWhen": "Light, airy sites with a light header; use navigation-overlay-panel there.",
-				"a11y": "Opens as a modal dialog of core/navigation: focus moves into it and stays there, Escape and the close button close it and return focus to the menu button. Text surface on ink passes AA by contract; links and focus rings take the band colors of ink.",
+				"a11y": "Opens as a modal dialog of core/navigation: focus moves into it and stays there, Escape and the close button close it and return focus to the menu button. Text surface on ink and on-accent on accent pass AA by contract; links and focus rings take the band colors of ink.",
 				"contentLength": {
 					"heading": null,
 					"text": null
@@ -5039,7 +4947,7 @@
 			"title": "Bento features",
 			"description": "Heading with a short introduction beside it and six feature tiles of different sizes in a bento grid. Use to show the strengths of a product or service at a glance.",
 			"area": "content",
-			"useWhen": "Product or service pages that list five to seven strengths of different weight at a glance.",
+			"useWhen": "Five to seven strengths of a product of unequal weight, one large with a short list; strengths of equal weight take leitvia-studio/content-scope-grid.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -5070,7 +4978,7 @@
 			"title": "Annotated image",
 			"description": "Heading with a short introduction beside it on a tinted band and a wide image with numbered points that each open a note. Use to explain the parts of a product, a room, a building or a page.",
 			"area": "content",
-			"useWhen": "A picture that needs explaining part by part, such as a product, a floor plan, a facade or a screenshot of a page, typically in the context step of a landing page.",
+			"useWhen": "One picture whose parts or products each need a name and a line; add a link to a note with add_link for shop the look, repeat a point for more (up to six).",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "regular",
@@ -5089,7 +4997,7 @@
 				}
 			],
 			"docs": {
-				"avoidWhen": "The picture explains itself or needs more than six points; then use a list or the feature grid. The points sit where the sample picture has its parts: with another image, move every point with leitvia/update-block, attributes x and y in percent of the image, or the points show at nothing. Needs Leitvia Studio for the spotlight block.",
+				"avoidWhen": "The picture explains itself or needs more than six points; then use a list or the feature grid. The points sit where the sample picture has its parts: with another image, move every point with leitvia/update-block, attributes x and y in percent of the image. Needs Leitvia Studio for the spotlight block.",
 				"a11y": "Each point is a disclosure with a visible number and a name that screen readers announce; on narrow screens the notes follow the image as a list in the same order. The image keeps a meaningful alt text, the notes add detail and never the only description.",
 				"contentLength": {
 					"heading": [
@@ -5107,9 +5015,9 @@
 		{
 			"slug": "leitvia-studio/content-story-highlight",
 			"title": "Story with highlight",
-			"description": "Heading with highlighted words beside three paragraphs that rise into view while scrolling, with one key sentence underlined. Use to make an argument where a few words must stand out.",
+			"description": "Heading with marked words beside three paragraphs that fade in together, one key sentence underlined. Use for an argument without pictures where a few words must stand out.",
 			"area": "content",
-			"useWhen": "An argument or story where a few words must stand out, typically in the context step of a landing page.",
+			"useWhen": "An argument in three paragraphs where one phrase of the heading and one sentence must stand out; plain text without marks takes leitvia/content-text.",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "airy",
@@ -5140,7 +5048,7 @@
 			"title": "Timeline with introduction",
 			"description": "Eyebrow, heading, short introduction and a link on the left, five dated entries of a timeline on the right. Use to tell how a project, a decision or a story developed over time.",
 			"area": "content",
-			"useWhen": "Background to a news story, the history of a project or an organization, any sequence of dated steps that a reader should follow in order.",
+			"useWhen": "Dated events a reader follows in order, such as the background of a news story or the course of a project; for steps without dates take leitvia-studio/content-process-icons.",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "regular",
@@ -5227,7 +5135,7 @@
 			"title": "Pricing plans with comparison",
 			"description": "Heading and introduction above three plans with a switch between monthly and yearly prices, the middle plan recommended, and a collapsible table that compares all plans. Use on a pricing page or as the offer section of a landing page.",
 			"area": "offer",
-			"useWhen": "The offer step of a landing or pricing page with two to four plans and a monthly and yearly price.",
+			"useWhen": "Two to four plans with a monthly and a yearly price and a table that compares them, on a pricing or landing page.",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "dense",
@@ -5256,9 +5164,9 @@
 		{
 			"slug": "leitvia-studio/content-features-catalog",
 			"title": "Feature catalog with filter",
-			"description": "Introduction beside a list of six features, each with the plan that includes it, and a filter by plan that works without JavaScript. Use on a product or pricing page to answer what each plan contains.",
+			"description": "Introduction beside one list of six features, each with the plan that includes it, and a filter by plan that works without JavaScript.",
 			"area": "content",
-			"useWhen": "Product or pricing pages that answer which plan includes which feature, after the plans have been introduced.",
+			"useWhen": "A pricing or product page where readers compare plans and should see only what their plans include, four to twelve features in one list; for groups with counts take leitvia/content-feature-catalog.",
 			"composition": {
 				"tone": "surface",
 				"density": "dense",
@@ -5287,9 +5195,9 @@
 		{
 			"slug": "leitvia-studio/content-stats-counter",
 			"title": "Counted key figures",
-			"description": "Heading and a short intro above four figures that count up as they scroll into view, four across on wide screens and two by two on narrower ones. Use to back up a claim with numbers where a little motion fits.",
+			"description": "Heading and a short intro above four figures of the block Counter that count up once they come into view, four across on wide screens and two by two on narrower ones. Use for plain numbers with a unit on a lively landing or company page; figures in words and calm pages take leitvia/content-stats.",
 			"area": "content",
-			"useWhen": "Backing up a claim with four figures on a landing or company page, where a little motion fits.",
+			"useWhen": "Four plain numbers with an optional unit, such as 14, 120+ or 87 %, as proof on a landing or company page of a lively brand.",
 			"composition": {
 				"tone": "surface",
 				"density": "airy",
@@ -5316,84 +5224,11 @@
 			}
 		},
 		{
-			"slug": "leitvia-studio/content-spotlight-scene",
-			"title": "Scene with points",
-			"description": "Heading and short introduction above a wide picture with four numbered points; each point opens a name, one line and a link. Use to show the products in a room, on a table or on a person, or the parts of a product in their place.",
-			"area": "content",
-			"useWhen": "A shop or product page where one photo shows several products or parts that each deserve a name and a link.",
-			"composition": {
-				"tone": "surface-alt",
-				"density": "regular",
-				"layout": "overlap",
-				"weight": "heavy",
-				"role": "detail",
-				"width": "wide"
-			},
-			"images": [
-				{
-					"aspectRatio": "intrinsic",
-					"displayWidth": "80rem",
-					"recommendedSize": "2560x1707",
-					"count": 1,
-					"source": "inline"
-				}
-			],
-			"docs": {
-				"avoidWhen": "Pictures without distinct objects, or more than six points; use an image with a caption or a product grid. The points sit on the objects of the sample picture: with another image, move every point with leitvia/update-block, attributes x and y in percent of the image. Needs Leitvia Studio for the spotlight block.",
-				"a11y": "Every point is a disclosure with its name as the accessible name; the number is hidden from assistive technology. Below 782 px the points follow the picture as a list in the same order, so nothing depends on the picture.",
-				"contentLength": {
-					"heading": [
-						30,
-						70
-					],
-					"text": [
-						60,
-						140
-					]
-				},
-				"replacedBy": null
-			}
-		},
-		{
-			"slug": "leitvia-studio/content-faq-schema",
-			"title": "FAQ with structured data",
-			"description": "Heading and short intro above five questions that open one at a time, with FAQ structured data for search engines. Use to answer the questions a site answers itself, on service, product, shop or contact pages.",
-			"area": "content",
-			"useWhen": "Questions that the site answers itself, such as about delivery and returns in a shop, setup in product documentation or the first steps of a service, where search engines may show the answers.",
-			"composition": {
-				"tone": "surface-alt",
-				"density": "dense",
-				"layout": "list",
-				"weight": "medium",
-				"role": "detail",
-				"width": "reading"
-			},
-			"images": [],
-			"docs": {
-				"avoidWhen": "Questions the site does not answer itself, such as answers quoted from others, or content everyone must read; then use headings and paragraphs. Fewer than three real questions. Needs Leitvia Studio for the FAQ block; leitvia/content-faq gives the same data from its questions while Studio is active.",
-				"a11y": "Each question is the summary of a native details element, so it works with keyboard and screen readers without scripting; opening one closes the others. Write questions as full sentences.",
-				"contentLength": {
-					"heading": [
-						15,
-						50
-					],
-					"text": [
-						60,
-						220
-					]
-				},
-				"replacedBy": null
-			},
-			"provides": [
-				"faq"
-			]
-		},
-		{
 			"slug": "leitvia-studio/content-icon-benefits",
 			"title": "Benefits with icons",
 			"description": "Heading and short intro beside a list of five benefits, each with its own icon. Use for what every order, membership or service includes, such as delivery, returns and support.",
 			"area": "content",
-			"useWhen": "Short promises that hold for everything a site offers, such as delivery, returns, payment and support in a shop, or what a membership or a service includes. Pick an icon per item with leitvia/update-block, attribute icon of the item.",
+			"useWhen": "Three to seven short promises in one line each, such as delivery, returns and support of a shop; points that need a sentence of their own take leitvia-studio/content-scope-grid.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -5483,7 +5318,7 @@
 			"title": "Areas with icons",
 			"description": "Section mark, heading and intro above four areas, each with its own icon in a framed field, a title, a short text and a link to its page, up to four across. Use on a home or overview page to show the areas of an offer, with a symbol instead of a number.",
 			"area": "teaser",
-			"useWhen": "Areas or services of an offer with a page each, where every entry has a symbol of its own: the recommended form of leitvia/teaser-services once icons are set. Four entries, repeat one with edits repeat for eight. Set the icon of each entry with leitvia/update-block, attribute icon of its leitvia/icon (names from leitvia/list-blocks), each entry a different icon, none the same as the icon of the section mark.",
+			"useWhen": "Four or eight areas of an offer with a page and a symbol each, the recommended form of leitvia/teaser-services; set a different icon per entry with leitvia/update-block (attribute icon), none the same as the section mark.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -5518,7 +5353,7 @@
 			"title": "Steps with icons",
 			"description": "Section mark and heading above three steps, each with its own icon in a filled field, a line to the next step, a step label, a title and a short text, and a closing line with a link. Use to show what happens after an order or an inquiry.",
 			"area": "content",
-			"useWhen": "What happens after an order, an inquiry or a booking, in three to four steps, each with a title. The icon of each step is filled in the accent color; the group style is-style-steps-line draws the line to the next step. Set the icon of each entry with leitvia/update-block, attribute icon of its leitvia/icon (names from leitvia/list-blocks), each entry a different icon, none the same as the icon of the section mark.",
+			"useWhen": "What happens after an order, an inquiry or a booking, in three to five steps with a title each; give every step its own icon, frame it with className is-style-field or is-style-field-accent, remove the closing line if there is no link; with a duration or price beside the heading take leitvia-studio/content-process-timeline.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -5529,7 +5364,7 @@
 			},
 			"images": [],
 			"docs": {
-				"avoidWhen": "More than five steps, or steps that need a paragraph each; use leitvia/content-steps. A project with a fixed course and a key figure; use leitvia-studio/content-process-timeline. Needs Leitvia Studio for the icon block.",
+				"avoidWhen": "More than five steps or steps that need a paragraph each; use an ordered list in the content. A project with a fixed course and a key figure; use leitvia-studio/content-process-timeline. Needs Leitvia Studio for the icon block.",
 				"a11y": "Each step is an h3 after its step label; the line and the icons are decorative. The step label names the order, so the order does not depend on the line.",
 				"contentLength": {
 					"heading": [
@@ -5552,7 +5387,7 @@
 			"title": "Timeline with key figure",
 			"description": "Section mark and heading with a key figure such as a price or a duration beside them, above four steps on a line, each with its own icon framed in the accent color, a step label, a title and a short text. Use for a project with a fixed course, such as a move, an onboarding or a launch.",
 			"area": "content",
-			"useWhen": "A project with a fixed course in four steps, such as a move, an onboarding or a launch, with one key figure beside the heading such as a price or a duration. Icons framed in accent on a line in the accent color. Set the icon of each entry with leitvia/update-block, attribute icon of its leitvia/icon (names from leitvia/list-blocks), each entry a different icon, none the same as the icon of the section mark. Without a key figure remove the group named Key figure.",
+			"useWhen": "A project with a fixed course, such as a move, an onboarding or a launch, when one real figure belongs next to the heading; without that figure take leitvia-studio/content-process-icons.",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "regular",
@@ -5620,7 +5455,7 @@
 			"title": "Scope grid with icons",
 			"description": "Section mark, heading and intro on the left, six items in a grid with fine lines on the right, each with its own icon, a title and a short text. Use for what a plan or a service includes, where a plain list would look lost.",
 			"area": "content",
-			"useWhen": "What a plan, a package or a service includes, six to twelve points with a short text each, in a grid with fine lines (is-style-grid-net) beside an intro. Without the intro remove the first column, the grid then takes the full width. Set the icon of each entry with leitvia/update-block, attribute icon of its leitvia/icon (names from leitvia/list-blocks), each entry a different icon, none the same as the icon of the section mark.",
+			"useWhen": "Six to twelve points a plan, package or service includes, each with an icon, a title and one sentence, without links; features that differ by plan take a feature catalog.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",

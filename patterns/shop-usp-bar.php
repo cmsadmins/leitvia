@@ -3,7 +3,7 @@
  * Title: Shop benefits bar
  * Slug: leitvia/shop-usp-bar
  * Categories: leitvia-shop
- * Description: A slim ink band with three short shop promises side by side: shipping, returns and payment, each a small heading with one line of detail; payment methods are named as text, never as logos. Use right below a shop hero or above a product grid.
+ * Description: A slim ink band with three shop promises side by side, each a short heading on shipping, returns or payment with one line of detail.
  * Keywords: shop, shipping, returns, payment, benefits, usp, woocommerce
  * Viewport Width: 1400
  *

@@ -3,8 +3,8 @@
  * Title: Video with transcript
  * Slug: leitvia/content-video
  * Categories: media, text
- * Description: Heading and short introduction above a video with a poster image and a caption, followed by a folded transcript with the text of every scene and a small note for a label or the source. Use to explain a process in a short video that stays accessible without sound.
- * Keywords: video, transcript, explainer, media, accessible
+ * Description: Heading and a short lead above a video in the wide width with poster and caption, then a folded transcript and a small note for a label or the source in the reading width. Use for a video that stays accessible without sound; set the video to the text width for a small screen recording.
+ * Keywords: video, wide, transcript, explainer, product tour, media, accessible
  * Viewport Width: 1400
  *
  * @package Leitvia
@@ -16,11 +16,11 @@
 	<!-- wp:heading {"fontSize":"heading-l"} -->
 	<h2 class="wp-block-heading has-heading-l-font-size"><?php esc_html_e( 'See how it works in under a minute', 'leitvia' ); ?></h2>
 	<!-- /wp:heading -->
-	<!-- wp:paragraph {"textColor":"ink-muted"} -->
-	<p class="has-ink-muted-color has-text-color"><?php esc_html_e( 'A short video walks through the steps one by one. It has no sound, and the transcript below holds the text of every scene.', 'leitvia' ); ?></p>
+	<!-- wp:paragraph {"textColor":"ink-muted","fontSize":"lead"} -->
+	<p class="has-ink-muted-color has-text-color has-lead-font-size"><?php esc_html_e( 'A short video walks through the steps one by one. It has no sound, and the transcript below holds the text of every scene.', 'leitvia' ); ?></p>
 	<!-- /wp:paragraph -->
-	<!-- wp:video -->
-	<figure class="wp-block-video"><figcaption class="wp-element-caption"><?php esc_html_e( 'The process in five steps. Upload the video file here and choose a still of it as the poster.', 'leitvia' ); ?></figcaption></figure>
+	<!-- wp:video {"align":"wide"} -->
+	<figure class="wp-block-video alignwide"><figcaption class="wp-element-caption"><?php esc_html_e( 'The process in five steps. Upload the video file here and choose a still of it as the poster.', 'leitvia' ); ?></figcaption></figure>
 	<!-- /wp:video -->
 	<!-- wp:details -->
 	<details class="wp-block-details"><summary><?php esc_html_e( 'Transcript of the video', 'leitvia' ); ?></summary><!-- wp:list {"ordered":true} -->

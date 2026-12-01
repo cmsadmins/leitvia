@@ -3,7 +3,7 @@
  * Title: Frequently asked questions
  * Slug: leitvia/content-faq
  * Categories: text, about
- * Description: Heading and short intro next to five expandable questions with answers, the first one open. Use to answer common questions before people get in touch.
+ * Description: Heading and short intro next to five expandable questions with answers, the first one open; with Leitvia Studio active the questions also give FAQ structured data. Use to answer common questions before people get in touch.
  * Keywords: faq, questions, answers, accordion, details, help
  * Viewport Width: 1400
  *
@@ -11,7 +11,7 @@
  */
 
 ?>
-<!-- wp:group {"metadata":{"name":"FAQ"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|l","bottom":"var:preset|spacing|l"}}},"backgroundColor":"surface","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":"FAQ"},"leitviaAnimation":"fade","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|l","bottom":"var:preset|spacing|l"}}},"backgroundColor":"surface","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-surface-background-color has-background" style="padding-top:var(--wp--preset--spacing--l);padding-bottom:var(--wp--preset--spacing--l)">
 	<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|l","left":"var:preset|spacing|xxl"}}}} -->
 	<div class="wp-block-columns alignwide">

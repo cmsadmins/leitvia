@@ -3,7 +3,7 @@
  * Title: Header masthead
  * Slug: leitvia/header-masthead
  * Categories: header
- * Description: Newspaper masthead with a large centered site logo and the tagline below it, then the main navigation and the search between a heavy and a fine rule. Use for news sites and daily publications with a wide logo.
+ * Description: A wide site logo centered with the tagline below, then the main navigation and the search between a heavy and a fine rule.
  * Keywords: header, masthead, newspaper, logo, navigation, search
  * Block Types: core/template-part/header
  * Viewport Width: 1400

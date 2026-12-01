@@ -3,7 +3,7 @@
  * Title: Header with service bar
  * Slug: leitvia/header-utility
  * Categories: header
- * Description: A slim dark bar above the header with opening hours, a phone number and one more link, right-aligned at the width of the header and underlined only on hover and focus (paragraph style Highlight marks one link, such as an emergency line), then site logo and title, the main navigation and one button for the main action. Below 1024 px the menu items collapse behind the menu button; the button stays in the header and moves into the menu below 600 px. Below 600 px the bar keeps one line with the first link on its right, the phone number; the whole bar repeats at the end of the menu. Use for practices, trades and services that people call before they visit.
+ * Description: A slim dark service bar with opening hours, a phone number and one link above the header with site logo, title, the main navigation and one button.
  * Keywords: header, top bar, service bar, opening hours, phone, contact, button
  * Block Types: core/template-part/header
  * Viewport Width: 1400

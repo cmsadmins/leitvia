@@ -21,7 +21,7 @@
 			<p class="is-style-eyebrow"><?php esc_html_e( 'Client story', 'leitvia' ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:image {"width":"4rem","height":"4rem","aspectRatio":"1","scale":"cover","sizeSlug":"full","linkDestination":"none","metadata":{"leitviaDecorative":true},"style":{"border":{"radius":"var:preset|border-radius|pill"}}} -->
-			<figure class="wp-block-image size-full is-resized has-custom-border"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/square.webp' ) ); ?>" alt="" style="border-radius:var(--wp--preset--border-radius--pill);aspect-ratio:1;object-fit:cover;width:4rem;height:4rem"/></figure>
+			<figure class="wp-block-image size-full is-resized has-custom-border"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/portrait.webp' ) ); ?>" alt="" style="border-radius:var(--wp--preset--border-radius--pill);aspect-ratio:1;object-fit:cover;width:4rem;height:4rem"/></figure>
 			<!-- /wp:image -->
 		</div>
 		<!-- /wp:column -->

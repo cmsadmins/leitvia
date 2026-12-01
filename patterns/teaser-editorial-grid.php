@@ -24,7 +24,7 @@
 			<!-- wp:query {"queryId":102,"query":{"perPage":1,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"exclude","inherit":false}} -->
 			<div class="wp-block-query">
 				<!-- wp:post-template -->
-					<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|s"}}} -->
+					<!-- wp:group {"leitviaHover":"zoom","style":{"spacing":{"blockGap":"var:preset|spacing|s"}}} -->
 					<div class="wp-block-group">
 						<!-- wp:post-featured-image {"aspectRatio":"3/2","sizeSlug":"large","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|xs"}}}} /-->
 						<!-- wp:post-terms {"term":"category","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.1em","fontWeight":"500","fontSize":"0.75rem"}},"textColor":"accent"} /-->
@@ -35,6 +35,11 @@
 					</div>
 					<!-- /wp:group -->
 				<!-- /wp:post-template -->
+				<!-- wp:query-no-results -->
+					<!-- wp:paragraph {"textColor":"ink-muted"} -->
+					<p class="has-ink-muted-color has-text-color"><?php esc_html_e( 'There are no posts here at the moment.', 'leitvia' ); ?></p>
+					<!-- /wp:paragraph -->
+				<!-- /wp:query-no-results -->
 			</div>
 			<!-- /wp:query -->
 		</div>

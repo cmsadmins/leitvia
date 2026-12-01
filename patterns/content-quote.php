@@ -18,7 +18,7 @@
 		<!-- wp:paragraph -->
 		<p><?php esc_html_e( 'They asked better questions about our readers than we had asked ourselves in ten years. The new site is calmer, faster and, for the first time, easy for the whole newsroom to use.', 'leitvia' ); ?></p>
 		<!-- /wp:paragraph -->
-		<cite><?php esc_html_e( 'Miriam Achterberg, Managing Editor, The Harbour Review', 'leitvia' ); ?></cite>
+		<cite><strong><?php esc_html_e( 'Miriam Achterberg', 'leitvia' ); ?></strong><br><?php esc_html_e( 'Managing Editor, The Harbour Review', 'leitvia' ); ?></cite>
 	</blockquote>
 	<!-- /wp:quote -->
 </div>

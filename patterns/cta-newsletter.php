@@ -3,7 +3,7 @@
  * Title: Newsletter invitation
  * Slug: leitvia/cta-newsletter
  * Categories: call-to-action
- * Description: Framed letter card on a tinted band with an italic heading, a short promise and a subscribe button; connect a newsletter or form plugin in place of the note. Use at the end of articles or on a blog index.
+ * Description: Framed letter card on a tinted band with an italic heading, a short promise, a note on how the address is used and a subscribe button. Use at the end of articles or on a blog index.
  * Keywords: newsletter, subscribe, email, signup, updates
  * Viewport Width: 1400
  *
@@ -25,7 +25,7 @@
 		<p class="has-text-align-center has-ink-muted-color has-text-color"><?php esc_html_e( 'Notes on writing for the web, one project we learned from and a single link worth your evening. Leave with one click whenever you like.', 'leitvia' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}},"textColor":"ink-muted","fontSize":"meta"} -->
-		<p class="has-text-align-center has-ink-muted-color has-text-color has-meta-font-size"><?php esc_html_e( 'Connect your newsletter or form plugin here.', 'leitvia' ); ?></p>
+		<p class="has-text-align-center has-ink-muted-color has-text-color has-meta-font-size"><?php esc_html_e( 'We use your address only to send the letter.', 'leitvia' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|m"}}},"layout":{"type":"flex","justifyContent":"center"}} -->
 		<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--m)">

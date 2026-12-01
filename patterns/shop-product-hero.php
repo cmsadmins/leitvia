@@ -3,7 +3,7 @@
  * Title: Shop hero with product
  * Slug: leitvia/shop-product-hero
  * Categories: leitvia-shop, banner
- * Description: Two-column shop intro: eyebrow, heading, lead text and two buttons on the left, the newest product of the shop on the right with its image, name, price and add to cart button. Use as the first section of a shop home page.
+ * Description: Shop intro with eyebrow, h1, lead and two buttons on the left and the newest product with image, name, price and add to cart button on the right.
  * Keywords: shop, hero, intro, product, featured, new, woocommerce
  * Viewport Width: 1400
  *

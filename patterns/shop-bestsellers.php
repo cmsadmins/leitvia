@@ -3,7 +3,7 @@
  * Title: Bestsellers
  * Slug: leitvia/shop-bestsellers
  * Categories: leitvia-shop
- * Description: Heading, a short line and a link to the shop above the four products that sell best, in a grid with image, name, price and add to cart button. Use on a shop home page to show what other customers choose.
+ * Description: Heading, a short line and a link to the shop above the four best selling products with image, name, price and add to cart button.
  * Keywords: shop, products, bestsellers, popular, top sellers, grid, woocommerce
  * Viewport Width: 1400
  *

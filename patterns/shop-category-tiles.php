@@ -3,7 +3,7 @@
  * Title: Shop category tiles
  * Slug: leitvia/shop-category-tiles
  * Categories: leitvia-shop
- * Description: Heading above one tile per product category of the shop, three across on wide screens, each with the image of the category when it has one, the linked category name and its description. The tiles follow the categories of the shop on their own. Use on a shop home page to lead visitors into the range.
+ * Description: Heading above one tile per product category with its image, linked name and description, three across and filled from the categories of the shop.
  * Keywords: shop, categories, product categories, tiles, range, woocommerce
  * Viewport Width: 1400
  *

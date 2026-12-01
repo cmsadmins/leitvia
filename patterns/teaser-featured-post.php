@@ -15,7 +15,7 @@
 <!-- wp:query {"queryId":104,"query":{"perPage":1,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"only","inherit":false},"metadata":{"name":"Featured post"},"align":"full","layout":{"type":"default"}} -->
 <div class="wp-block-query alignfull">
 	<!-- wp:post-template {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"}}},"backgroundColor":"surface-alt"} -->
-		<!-- wp:group {"align":"full","layout":{"type":"constrained"}} -->
+		<!-- wp:group {"leitviaHover":"zoom","align":"full","layout":{"type":"constrained"}} -->
 		<div class="wp-block-group alignfull">
 			<!-- wp:columns {"verticalAlignment":"center","align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|m","left":"var:preset|spacing|xl"}}}} -->
 			<div class="wp-block-columns alignwide are-vertically-aligned-center">

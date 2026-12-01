@@ -512,13 +512,13 @@ html {
 		transition: translate 200ms ease-out, box-shadow 200ms ease-out;
 	}
 	:root:not(.leitvia-motion-off) body:not(.leitvia-motion-off) :is(.is-layout-grid, .wp-block-column) > .wp-block-group:is(.has-background, .has-border-color):has(a:focus-visible) {
-		translate: 0 -2px;
+		translate: 0 var(--wp--custom--motion--hover-lift);
 		box-shadow: var(--wp--preset--shadow--raised);
 	}
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
 	:root:not(.leitvia-motion-off) body:not(.leitvia-motion-off) :is(.is-layout-grid, .wp-block-column) > .wp-block-group:is(.has-background, .has-border-color):has(a[href]):hover {
-		translate: 0 -2px;
+		translate: 0 var(--wp--custom--motion--hover-lift);
 		box-shadow: var(--wp--preset--shadow--raised);
 	}
 }

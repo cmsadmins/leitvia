@@ -3,7 +3,7 @@
  * Title: Header default
  * Slug: leitvia/header-default
  * Categories: header
- * Description: Site logo and title on the left, main navigation on the right and a fine line below; collapses into a menu button on small screens. Use as the standard header on most sites.
+ * Description: Site logo and title on the left and the main navigation on the right above a fine line, collapsing into a menu button on small screens.
  * Keywords: header, navigation, menu, logo, site title
  * Block Types: core/template-part/header
  * Viewport Width: 1400

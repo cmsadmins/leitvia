@@ -3,7 +3,7 @@
  * Title: Header in grid cells
  * Slug: leitvia/header-grid
  * Categories: header
- * Description: The header as a table of cells with 1 px lines in the text color: a slim light service row with two groups of links on the left and right, then one link on the left, site logo and title in the wide middle cell and a menu button labelled Menu on the right that opens the navigation overlay at every width. Below 600 px the service row stays on top, link and menu button share the next row and the logo takes a row of its own. Use for agencies, studios and portfolios with a graphic, grid based look.
+ * Description: The header as cells with 1 px lines: a service row of links, then one link, site logo and title in the middle and a menu button labelled Menu that opens the navigation at every width.
  * Keywords: header, grid, cells, lines, service row, centered logo, menu button, overlay
  * Block Types: core/template-part/header
  * Viewport Width: 1400

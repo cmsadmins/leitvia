@@ -32,8 +32,8 @@
 		<!-- /wp:column -->
 		<!-- wp:column {"width":"40%","style":{"spacing":{"blockGap":"var:preset|spacing|xs"}}} -->
 		<div class="wp-block-column" style="flex-basis:40%">
-			<!-- wp:paragraph {"textColor":"ink-muted","fontSize":"meta"} -->
-			<p class="has-ink-muted-color has-text-color has-meta-font-size"><?php esc_html_e( 'Read most often', 'leitvia' ); ?></p>
+			<!-- wp:paragraph {"className":"is-style-label","textColor":"ink-muted","fontSize":"meta"} -->
+			<p class="is-style-label has-ink-muted-color has-text-color has-meta-font-size"><?php esc_html_e( 'Read most often', 'leitvia' ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:buttons -->
 			<div class="wp-block-buttons">

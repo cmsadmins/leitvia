@@ -3,7 +3,7 @@
  * Title: Dark menu
  * Slug: leitvia/navigation-overlay-dark
  * Categories: navigation
- * Description: The open menu over the whole screen on ink with surface text: a close button at the top right, the menu items large in capitals in the ui font, left-aligned, and at the bottom a small site logo with one contact link. Use for the template part navigation-overlay of headers with a menu button, such as Header in two rows or Header minimal, on dark brands or when the header is dark.
+ * Description: The open menu over the whole screen on ink with a close button, the menu items large in capitals and a small logo with one contact link at the bottom; with the ground set to accent and the text to on-accent it becomes the menu on the accent.
  * Keywords: menu, overlay, full screen, dark, navigation, contact
  * Block Types: core/template-part/navigation-overlay
  * Viewport Width: 1400

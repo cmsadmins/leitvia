@@ -3,7 +3,7 @@
  * Title: Shop trust badges
  * Slug: leitvia/shop-trust-badges
  * Categories: leitvia-shop
- * Description: Heading above four trust facts with a fine line on top, four across on wide screens: secure checkout, the payment methods as plain text, where orders ship from and how fast support answers. No logos of payment providers or seal issuers. Use on shop pages near the product grid or before the footer.
+ * Description: Heading above four trust facts with a fine line on top each: secure checkout, payment methods as text, shipping and support.
  * Keywords: shop, trust, secure checkout, payment methods, support, guarantee, woocommerce
  * Viewport Width: 1400
  *

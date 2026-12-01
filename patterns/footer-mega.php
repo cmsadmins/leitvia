@@ -3,7 +3,7 @@
  * Title: Footer mega
  * Slug: leitvia/footer-mega
  * Categories: footer
- * Description: Large dark footer with a brand block of short pitch, trust facts and contact details, four link columns (four across or two by two, never three and one), legal navigation, social links, an empty Language switcher group for the language switcher block of a translation plugin and a back to top link. Use on product and company sites with many pages.
+ * Description: Dark footer with a brand column of pitch, trust facts and contact details, four link columns, legal links, social links, a slot for a language switcher and a back to top link.
  * Keywords: footer, mega footer, sitemap, contact, legal, social
  * Block Types: core/template-part/footer
  * Viewport Width: 1400

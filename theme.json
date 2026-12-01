@@ -6,6 +6,19 @@
 		"useRootPaddingAwareAlignments": true,
 		"layout": { "contentSize": "37rem", "wideSize": "80rem" },
 		"viewport": { "mobile": "480px", "tablet": "782px" },
+		"custom": {
+			"motion": {
+				"duration": "800ms",
+				"durationBold": "1200ms",
+				"distance": "2.5rem",
+				"distanceBold": "5rem",
+				"step": "100ms",
+				"stepBold": "140ms",
+				"hoverDuration": "200ms",
+				"hoverLift": "-2px",
+				"hoverScale": "1.03"
+			}
+		},
 		"color": {
 			"defaultPalette": false,
 			"defaultGradients": false,

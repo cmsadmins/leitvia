@@ -3,7 +3,7 @@
  * Title: Feature catalog
  * Slug: leitvia/content-feature-catalog
  * Categories: text, services
- * Description: A legend of plan badges above two feature groups, each with a large count, a short intro and a grid of items marked with the plan that includes them. Use on product pages to show the full scope of an offer.
+ * Description: A legend of plan badges above two feature groups, each with a large count, a short intro and a grid of items marked with their plan, static and without a filter.
  * Keywords: features, catalog, plans, product, checklist, overview
  * Viewport Width: 1400
  *

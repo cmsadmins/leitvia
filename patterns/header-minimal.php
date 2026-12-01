@@ -3,7 +3,7 @@
  * Title: Header minimal
  * Slug: leitvia/header-minimal
  * Categories: header
- * Description: Site title on the left and a menu button on the right that always opens the navigation as a full-screen overlay. Use on landing pages where the content should own the first screen.
+ * Description: Site title on the left and a menu button on the right that opens the navigation over the whole screen at every width.
  * Keywords: header, minimal, landing page, overlay menu, menu button
  * Block Types: core/template-part/header
  * Viewport Width: 1400

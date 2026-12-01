@@ -3,7 +3,7 @@
  * Title: Footer in grid cells
  * Slug: leitvia/footer-grid
  * Categories: footer
- * Description: One row of equal cells with 1 px lines in the text color, each a link in small capitals (contact, work, privacy policy, imprint and the cookie settings when a consent tool is active), and the copyright line below. Below 600 px the cells form two columns. Use with Header in grid cells for agencies, studios and portfolios with a graphic, grid based look.
+ * Description: One row of equal cells with 1 px lines, each a link in small capitals such as contact, work and the legal pages, with the copyright line below.
  * Keywords: footer, grid, cells, lines, legal links, imprint, privacy
  * Block Types: core/template-part/footer
  * Viewport Width: 1400

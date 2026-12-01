@@ -3,7 +3,7 @@
  * Title: Footer with newsletter
  * Slug: leitvia/footer-newsletter
  * Categories: footer, call-to-action
- * Description: Accent footer that opens with a newsletter row of heading, short promise and subscribe button, then closes with the site title, copyright and a short navigation. Use on blogs and publications that live from subscribers.
+ * Description: Accent footer with a newsletter row of heading, short promise and subscribe button above the site title, the copyright line and a short navigation.
  * Keywords: footer, newsletter, subscribe, call to action, copyright
  * Block Types: core/template-part/footer
  * Viewport Width: 1400

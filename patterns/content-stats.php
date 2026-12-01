@@ -3,7 +3,7 @@
  * Title: Key figures
  * Slug: leitvia/content-stats
  * Categories: text, featured
- * Description: Heading and a short intro above four large figures with labels, four across on wide screens and two by two on narrower ones, never three and one. Use to back up a claim with numbers, for example on an about or company page.
+ * Description: Heading and a short intro above four large static figures with labels on fine lines, four across on wide screens and two by two on narrower ones. Use for figures in words such as 2 days or since 1998, on calm pages and on sites without Leitvia Studio; plain numbers that should count up take content-stats-counter.
  * Keywords: stats, numbers, figures, facts, results
  * Viewport Width: 1400
  *
