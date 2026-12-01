@@ -2005,6 +2005,19 @@ function lightbox_button_text( array $context, array $block, $parent_block = nul
 add_filter( 'render_block_context', __NAMESPACE__ . '\lightbox_button_text', 10, 3 );
 
 /**
+ * The trigger button of core's lightbox gets its name ("Enlarge") only from the Interactivity API in the browser; the
+ * server drops an aria-label written into the markup, because it cannot resolve the binding. Until hydration, without
+ * JavaScript and in an accessibility check that runs on load, it was a button without a name (axe button-name, WCAG
+ * 4.1.2). A visually hidden text gives it that name; once hydrated, the aria-label of core takes over with the same words.
+ *
+ * @param string $content Rendered block HTML, after core added the lightbox (priority 15).
+ */
+function lightbox_trigger_label( string $content ): string {
+	return (string) preg_replace( '/<button\s+class="lightbox-trigger"[^>]*>/', '$0<span class="screen-reader-text">' . esc_html__( 'Enlarge', 'leitvia' ) . '</span>', $content, 1 );
+}
+add_filter( 'render_block_core/image', __NAMESPACE__ . '\lightbox_trigger_label', 20 );
+
+/**
  * Pinch zoom in the lightbox of core images (WCAG 1.4.4, 1.4.10), for every lightbox of the site, the scroll gallery
  * of Leitvia Pro included. Core cancels every touchmove on the open overlay (actions.handleTouchMove calls
  * preventDefault), which also cancels the pinch of two fingers, so an enlarged image could not be zoomed on a phone.
@@ -2371,6 +2384,10 @@ function footer_end( string $html, array $block ): string {
 		return $html;
 	}
 	ob_start();
+	/**
+	 * Fires at the end of every footer template part, inside the contentinfo landmark, so plugins can add legal notes
+	 * there. Echo the markup.
+	 */
 	do_action( 'leitvia_footer_end' );
 	return substr_replace( $html, (string) ob_get_clean(), $end, 0 );
 }

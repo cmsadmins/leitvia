@@ -10,9 +10,11 @@
  * @package Leitvia
  */
 
-/*
- * A plugin can name a page on how the site works (editorial standards, corrections, sources) through the filter
- * leitvia_editorial_url; the box then links to it. Without such a plugin the link is left out.
+/**
+ * Filters the URL of a page on how the site works (editorial standards, corrections, sources); the author box then
+ * links to it. Without a plugin that names one the link is left out.
+ *
+ * @param string $url URL of the page, '' for none.
  */
 $leitvia_editorial_url = (string) apply_filters( 'leitvia_editorial_url', '' );
 

@@ -3,7 +3,7 @@ Contributors: contexlabs
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.2.68
+Stable tag: 1.2.69
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, news, e-commerce, one-column, block-patterns, block-styles, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-site-editing, full-width-template, sticky-post, style-variations, template-editing, translation-ready, threaded-comments, wide-blocks
@@ -151,6 +151,10 @@ In the Site Editor under Styles. Pick one of the 6 style variations, one of the 
 Yes. The theme ships its design contract for agents, and Leitvia Studio gives agents abilities over its own MCP server, the REST API of the Abilities API and the default server of the MCP Adapter. The section AI agents below lists the rules.
 
 == Changelog ==
+
+= 1.2.69 =
+* Fix: The button that enlarges an image in the lightbox has a name for screen readers before its script loads and without JavaScript (WCAG 4.1.2).
+* Change: The filters leitvia_post_aside, leitvia_post_aside_end, leitvia_post_end and leitvia_editorial_url and the action leitvia_footer_end are documented with their parameters, so the hook reference lists them.
 
 = 1.2.68 =
 * New: Motion tokens in settings.custom.motion of theme.json: duration, way and stagger step of the effects on scroll, lift and scale of the hover. A style variation or a child theme changes the motion of the whole site there.

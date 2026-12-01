@@ -32,7 +32,14 @@ $leitvia_aside_date_format = static function ( string $label ): string {
 ?>
 <!-- wp:group {"tagName":"aside","metadata":{"name":"Post sidebar"},"className":"leitvia-post-aside","style":{"spacing":{"blockGap":"var:preset|spacing|l"}},"layout":{"type":"default"},"ariaLabel":"<?php echo esc_attr__( 'About this post', 'leitvia' ); ?>"} -->
 <aside aria-label="<?php echo esc_attr__( 'About this post', 'leitvia' ); ?>" class="wp-block-group leitvia-post-aside">
-	<?php echo apply_filters( 'leitvia_post_aside', '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block markup of plugins, escaped by them. ?>
+	<?php
+	/**
+	 * Filters the block markup plugins add at the top of the post sidebar, such as a table of contents.
+	 *
+	 * @param string $html Block markup, '' by default.
+	 */
+	echo apply_filters( 'leitvia_post_aside', '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block markup of plugins, escaped by them.
+	?>
 	<!-- wp:group {"metadata":{"name":"Post details"},"className":"leitvia-wide-only","style":{"spacing":{"blockGap":"var:preset|spacing|xxs"}},"textColor":"ink-muted","fontSize":"meta","layout":{"type":"default"}} -->
 	<div class="wp-block-group leitvia-wide-only has-ink-muted-color has-text-color has-meta-font-size">
 		<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|xs"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
@@ -49,6 +56,13 @@ $leitvia_aside_date_format = static function ( string $label ): string {
 	</div>
 	<!-- /wp:group -->
 	<!-- wp:template-part {"slug":"post-aside"} /-->
-	<?php echo apply_filters( 'leitvia_post_aside_end', '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block markup of plugins, escaped by them. ?>
+	<?php
+	/**
+	 * Filters the block markup plugins add at the end of the post sidebar, such as the service the post is about.
+	 *
+	 * @param string $html Block markup, '' by default.
+	 */
+	echo apply_filters( 'leitvia_post_aside_end', '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block markup of plugins, escaped by them.
+	?>
 </aside>
 <!-- /wp:group -->
