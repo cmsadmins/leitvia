@@ -8,6 +8,26 @@
 }
 
 /*
+ * Row headers (first cell of a body row, th scope row, as Studio writes key and value tables) are labels: start aligned
+ * and on the first line of the value next to them. On a phone a fixed layout gave the label half the width and both columns broke into
+ * hyphenated fragments; there the table sizes to its content and the label only hyphenates at syllables (core breaks
+ * words of a fixed layout anywhere), so one long compound label cannot take the width of the value. Only tables with row headers
+ * change, the table semantics stay as they are.
+ */
+.wp-block-table th[scope=row] {
+	text-align: start;
+	vertical-align: top;
+}
+@media (width < 37.5rem) {
+	.wp-block-table table:has(th[scope=row]) {
+		table-layout: auto;
+	}
+	.wp-block-table tr > th[scope=row] {
+		word-break: normal;
+	}
+}
+
+/*
  * Comparison: hairlines between rows, meta caps in the head, tabular figures. Columns of figures and prices align to
  * the end so they line up, columns of words to the start: functions.php marks the cells of a column whose body holds
  * only figures with is-figure. Rows cannot carry classes, so the highlighted row is the table footer (core "Footer section").

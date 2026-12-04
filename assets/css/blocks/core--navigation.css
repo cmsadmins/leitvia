@@ -194,6 +194,10 @@
 	padding-block: var(--wp--preset--spacing--s);
 	background-color: var(--wp--preset--color--surface);
 }
+/* The button centred like the bar below it; the buttons block starts its row at the start edge. */
+.leitvia-overlay-action {
+	justify-content: center;
+}
 .leitvia-overlay-service {
 	margin-top: var(--wp--preset--spacing--m);
 	font-size: var(--wp--preset--font-size--body);
