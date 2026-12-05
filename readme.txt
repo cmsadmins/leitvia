@@ -3,7 +3,7 @@ Contributors: contexlabs
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.2.70
+Stable tag: 1.2.71
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, news, e-commerce, one-column, block-patterns, block-styles, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-site-editing, full-width-template, sticky-post, style-variations, template-editing, translation-ready, threaded-comments, wide-blocks
@@ -151,6 +151,9 @@ In the Site Editor under Styles. Pick one of the 6 style variations, one of the 
 Yes. The theme ships its design contract for agents, and Leitvia Studio gives agents abilities over its own MCP server, the REST API of the Abilities API and the default server of the MCP Adapter. The section AI agents below lists the rules.
 
 == Changelog ==
+
+= 1.2.71 =
+* New: A notice on the dashboard and the page Appearance > Getting started lead to the setup assistant of the free plugin Leitvia Studio. The notice can be hidden for good.
 
 = 1.2.70 =
 * Fix: Row headers of a table (th with scope row) sit left-aligned at the top of their value; below 600 px a table with row headers takes the automatic layout, so the header column is as narrow as its longest word and the value gets the rest. Long compound words in a row header hyphenate on a phone. Tables without row headers are unchanged.

@@ -12,6 +12,9 @@ namespace Leitvia;
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/inc/post-details.php';
+if ( is_admin() ) {
+	require_once __DIR__ . '/inc/getting-started.php';
+}
 
 /**
  * Translations of the release zip in languages/, for sites without a language pack of WordPress.org. A pack in
