@@ -1,0 +1,10 @@
+/* From core--group.css: loads only when a block carries the class is-style-tip (variant_styles() in inc/styles.php). */
+@media (width <= 480px) {
+	.wp-block-group.is-style-tip {
+		flex-direction: column;
+		text-align: center;
+	}
+	.wp-block-group.is-style-tip .is-layout-flex {
+		justify-content: center;
+	}
+}

@@ -1,0 +1,46 @@
+/* From core--navigation.css: loads only when a block carries the class leitvia-grid-footer (variant_styles() in inc/styles.php). */
+/* Footer in grid cells (pattern footer-grid): the links as one row of equal cells with 1 px lines, two columns below 600 px. */
+.wp-block-group.leitvia-grid-footer > * {
+	margin: 0;
+}
+/* The cells at the edges are as wide as those of header-grid, the others share the rest. */
+.leitvia-grid-footer .wp-block-navigation__container {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 0;
+	width: 100%;
+	border-block: 1px solid;
+}
+.leitvia-grid-footer .wp-block-navigation-item {
+	flex: 1 1 0;
+	min-width: 0;
+}
+.leitvia-grid-footer .wp-block-navigation-item:is(:first-child, :last-child) {
+	flex: 0 0 18%;
+}
+.leitvia-grid-footer .wp-block-navigation-item + .wp-block-navigation-item {
+	border-inline-start: 1px solid;
+}
+/* Side padding shrinks with the window, so five cells with a long word each still fit from 600 px. */
+.leitvia-grid-footer .wp-block-navigation-item__content {
+	flex: 1;
+}
+.leitvia-grid-footer .wp-block-navigation-item__content,
+.leitvia-grid-footer > p {
+	padding: var(--wp--preset--spacing--s) clamp(var(--wp--preset--spacing--s), 2vw, var(--wp--preset--spacing--l));
+}
+@media (max-width: 599px) {
+	.leitvia-grid-footer .wp-block-navigation__container {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+	.leitvia-grid-footer .wp-block-navigation-item:nth-child(odd) {
+		border-inline-start: 0;
+	}
+	.leitvia-grid-footer .wp-block-navigation-item:nth-child(n+3) {
+		border-top: 1px solid;
+	}
+	.leitvia-grid-footer .wp-block-navigation-item:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+}

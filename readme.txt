@@ -3,7 +3,7 @@ Contributors: contexlabs
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.2.72
+Stable tag: 1.2.73
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, news, e-commerce, one-column, block-patterns, block-styles, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-site-editing, full-width-template, sticky-post, style-variations, template-editing, translation-ready, threaded-comments, wide-blocks
@@ -152,6 +152,17 @@ Yes. The theme ships its design contract for agents, and Leitvia Studio gives ag
 
 == Changelog ==
 
+= 1.2.73 =
+* Change: functions.php is split into files under inc/ (blocks, integrations, performance, styles); hooks, priorities and output stay the same.
+* Change: Rules of group styles and theme classes load only when the class is on the page, about 9 KB less inline CSS per page. The limit for inline CSS stays at 160 KB, measured against 60 and 40 KB, which made the largest contentful paint slower.
+* Change: Block styles that only apply with cover, buttons or the page title load with that block, not with every group.
+* Change: The Getting started note closes for good, also with its close button, and names Leitvia Pro in one link only.
+* New: The footer credit is a paragraph named Theme credit; delete it in the Site Editor or return false from the filter `leitvia_theme_credit`.
+* Fix: A date format with `--` no longer breaks the block comments of byline and post aside; it is masked as core does.
+* Fix: Patterns address readers with du in German, and strings, patterns and translations carry no middle dot and no dashes as separators.
+* Change: Maker, support, account and product addresses come from inc/brand.php (filter `leitvia_brand`).
+* Fix: Rules of a style variation written in shorthand stay global, and template parts are searched after all filters.
+
 = 1.2.72 =
 * New: Patterns content-term-chips (the terms of a taxonomy as chips, also for taxonomies of own content types), proof-team-bio, proof-logos-tiers, content-price-list-services, content-feature-tabs-program, content-changelog-labels, hero-centered-soon, hero-cover-image-facts and hero-split-image-facts. Contract 1.13.22.
 * Change: The header never wraps: a navigation whose items no longer fit in one line shows the menu button instead. Panels of the mega menu share one structure, a card is as high as its content.
@@ -270,7 +281,7 @@ Yes. The theme ships its design contract for agents, and Leitvia Studio gives ag
 * New block style Larger on large screens for the site logo: the width of the block applies from 1024 px up, smaller screens show the logo at 70 %, so a logo with a line of small text stays readable on desktops and fits beside the menu button on phones.
 * New block styles for a sober company site: Card and Card with accent border on a group (tinted ground, fine border, square corners, buttons at the foot of a row), Capitals on the navigation (main menu in capitals, 13 px), and Header over the stage on the header group: over a full-width cover that opens the page the header is transparent in the text color of dark stages and takes its ground once the page moves.
 * The hover of the primary button takes the optional roles button-hover and on-button-hover of a token set, for sets whose button is accent; also the shop buttons. The eyebrow takes its weight from fontWeight.eyebrow of a token set (Leitvia Studio).
-* The copyright line of the footers shows a first year and a holder when a plugin hands them over (filter leitvia_copyright, with Leitvia Studio from the organization details): © 2009–2026 Holder.
+* The copyright line of the footers shows a first year and a holder when a plugin hands them over (filter leitvia_copyright, with Leitvia Studio from the organization details): © 2009-2026 Holder.
 * Every heading level follows the weights of a token set: heading for h1, h2, h4, h5 and h6, heading-s for h3.
 * New pattern Answer and key facts: a question, its answer in one or two sentences and four short facts with a date line, quotable for readers and search engines.
 * In narrow cards an icon beside the title goes above it, and the citation in a card keeps the size of the text.

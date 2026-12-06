@@ -1,0 +1,22 @@
+/* From core--navigation.css: loads only when a block carries the class is-style-uppercase (variant_styles() in inc/styles.php). */
+/* Capitals (uppercase): top-level items in capitals by CSS; submenus and the open menu keep their case. */
+.wp-block-navigation.is-style-uppercase .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+	font-family: var(--wp--preset--font-family--ui);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: var(--leitvia-caps-spacing, 0.08em);
+	text-transform: uppercase;
+}
+@media (max-width: 79.99rem) {
+	.is-style-uppercase {
+		--leitvia-caps-spacing: 0.04em;
+	}
+	.wp-block-navigation.is-style-uppercase .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container {
+		column-gap: max(var(--wp--preset--spacing--s), 1.125rem);
+	}
+}
+.wp-block-navigation.is-style-uppercase .is-menu-open .wp-block-navigation-item__content {
+	font-size: inherit;
+	letter-spacing: normal;
+	text-transform: none;
+}

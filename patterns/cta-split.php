@@ -27,7 +27,7 @@
 			<!-- wp:group {"layout":{"type":"constrained","contentSize":"30rem","justifyContent":"left"}} -->
 			<div class="wp-block-group">
 				<!-- wp:paragraph {"className":"is-style-eyebrow"} -->
-				<p class="is-style-eyebrow"><?php esc_html_e( 'Case study · The Harbour Review', 'leitvia' ); ?></p>
+				<p class="is-style-eyebrow"><?php esc_html_e( 'Case study: The Harbour Review', 'leitvia' ); ?></p>
 				<!-- /wp:paragraph -->
 				<!-- wp:heading {"fontSize":"heading-l"} -->
 				<h2 class="wp-block-heading has-heading-l-font-size"><?php esc_html_e( 'A smaller site, read twice as often.', 'leitvia' ); ?></h2>

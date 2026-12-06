@@ -1,0 +1,47 @@
+/* From core--group.css: loads only when a block carries the class leitvia-header-top (variant_styles() in inc/styles.php). */
+@media (width >= 64rem) {
+	html:not(:has(.leitvia-header-top :focus)):has(.wp-site-blocks > header > * > .leitvia-header-top:first-child) {
+		--leitvia-sticky-hidden: var(--leitvia-header-top-height, 0px);
+	}
+}
+.leitvia-header-top > .is-layout-flex > .wp-block-group:first-child {
+	flex: 1 1 0;
+}
+/*
+ * Below 1024 px both rows share one line, which sticks as a whole: logo, site title (below 600 px one step smaller,
+ * two lines at most for a long name), the search button and the menu button of the bar, without its dark ground; five
+ * and more menu items would break the bar into two rows there. Core shows its menu button below 600 px only, so from
+ * 600 px the bar shows it too. No agent sets classes for it, the structure of the pattern is enough. The search opens
+ * below the line (core--search.css).
+ */
+@media (width < 64rem) {
+	.wp-block-group:has(> .leitvia-header-top:first-child + .has-background) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		position: relative;
+		/* Core preset classes always win: the bar takes a clear ink, its menu the real one again. */
+		--leitvia-ink: var(--wp--preset--color--ink);
+
+		& > .leitvia-header-top {
+			position: static;
+			padding-right: 0;
+		}
+		& > .leitvia-header-top + .has-background {
+			--wp--preset--color--ink: transparent;
+			padding-left: var(--wp--preset--spacing--xs);
+			color: inherit;
+		}
+		& .wp-block-navigation__responsive-container-open:not(.always-shown) {
+			display: flex;
+		}
+		& .wp-block-navigation__responsive-container:not(.hidden-by-default, .is-menu-open) {
+			display: none;
+		}
+	}
+	/* The menu of the bar without the :has() of the group: the path says the same, and a :has() above * would restyle the
+	 * whole page on every change in it. Outweighs the extra surfaces of the dark page, as the rule with :has() did. */
+	.wp-block-group > .leitvia-header-top:first-child + .has-background > * {
+		--wp--preset--color--ink: var(--leitvia-ink);
+	}
+}

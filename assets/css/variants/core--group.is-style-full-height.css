@@ -1,0 +1,12 @@
+/* From core--group.css: loads only when a block carries the class is-style-full-height (variant_styles() in inc/styles.php). */
+/*
+ * Full height (hero groups): the group fills the first screen below the header, its content centred from top to bottom
+ * by align-content on the block container, so a constrained layout keeps its widths (no flex). svh is the small
+ * viewport, so the height does not jump with the address bar of a phone. The header height comes from Leitvia Studio
+ * (--leitvia-sticky-header-height), else 8rem; at least 24rem, so a short window still holds the content, and the
+ * content may always grow the group.
+ */
+.wp-block-group.is-style-full-height {
+	min-height: max(24rem, 100svh - var(--leitvia-sticky-header-height, 8rem));
+	align-content: center;
+}

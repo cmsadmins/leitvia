@@ -1,0 +1,14 @@
+/* From core--group.css: loads only when a block carries the class is-style-overlay-header (variant_styles() in inc/styles.php). */
+@media screen {
+	@supports (animation-timeline: scroll()) {
+		/* The children get the page colors back through a style query, not below the :has() of html: a :has() above *
+		 * would restyle the whole page on every change in it. :root body outweighs the rules of the dark page. */
+		@container style(--lv-stage: 1) {
+			:root body .wp-site-blocks > header > .is-style-overlay-header > * {
+				--wp--preset--color--surface: var(--leitvia-stage-surface);
+				--wp--preset--color--surface-alt: var(--leitvia-stage-surface-alt);
+				--wp--preset--color--stroke: var(--leitvia-stage-stroke);
+			}
+		}
+	}
+}

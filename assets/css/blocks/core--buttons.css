@@ -38,3 +38,11 @@
 	--wp--preset--font-size--display: min(var(--leitvia-stage-display), max(6.5svh, var(--wp--preset--font-size--heading-l)));
 	--leitvia-display-xl: var(--wp--preset--font-size--display);
 }
+
+/* The buttons of a split header sit at the end of their grid cell; in a vertical card they go to its foot. */
+.is-style-header-split > .wp-block-buttons {
+	justify-self: end;
+}
+.wp-block-group.is-vertical:is(.is-style-card, .is-style-card-accent) > .wp-block-buttons:last-child {
+	margin-block-start: auto;
+}

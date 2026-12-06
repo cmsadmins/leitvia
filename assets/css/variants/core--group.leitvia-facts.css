@@ -1,0 +1,8 @@
+/* From core--group.css: loads only when a block carries the class leitvia-facts (variant_styles() in inc/styles.php). */
+/*
+ * Key facts (content-answer-facts, class leitvia-facts): four across, but five or six facts go three across, so they
+ * break 3 + 2 or 2 x 3 instead of 4 + 1. Narrow screens keep fewer columns by the minimum width of 12rem.
+ */
+.wp-block-group.leitvia-facts.is-layout-grid:has(> :nth-child(5):nth-last-child(-n + 2)) {
+	grid-template-columns: repeat(auto-fill, minmax(max(12rem, (100% - 2 * var(--wp--preset--spacing--l)) / 3), 1fr));
+}

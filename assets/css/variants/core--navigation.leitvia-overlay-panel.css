@@ -1,0 +1,14 @@
+/* From core--navigation.css: loads only when a block carries the class leitvia-overlay-panel (variant_styles() in inc/styles.php). */
+.wp-block-navigation__responsive-container.is-menu-open:has(.leitvia-overlay-panel) {
+	background-color: color-mix(in srgb, var(--lv-ground, var(--wp--preset--color--ink)) 60%, transparent);
+}
+.leitvia-overlay-panel {
+	width: min(36rem, 100%);
+	margin-inline-start: auto;
+}
+.leitvia-overlay-panel:dir(rtl) {
+	--leitvia-panel-from: -100%;
+}
+.is-menu-open:has(.leitvia-overlay-panel) {
+	overflow-x: hidden;
+}

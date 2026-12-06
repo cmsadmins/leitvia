@@ -209,9 +209,6 @@
 .is-menu-open:has(.wp-block-navigation-overlay-close) {
 	scroll-padding-block-start: 3.25rem;
 }
-.is-menu-open:has(.leitvia-overlay-end) {
-	scroll-padding-block-end: calc(var(--leitvia-overlay-end-height, 14rem) + 0.5rem);
-}
 /* The row with the close button of an overlay part stays at the top while the list scrolls, on the ground of the part,
  * so it is always one tap away. */
 .is-menu-open :has(> .wp-block-navigation-overlay-close) {
@@ -222,14 +219,6 @@
 }
 /* In a low window (a phone across, 400 % zoom) a fixed foot would leave too little room for the list: it stands at its
  * end instead. */
-@media (max-height: 40rem) {
-	.is-menu-open .leitvia-overlay-end {
-		position: static;
-	}
-	.is-menu-open:has(.leitvia-overlay-end) {
-		scroll-padding-block-end: 0.5rem;
-	}
-}
 /* The button centred like the bar below it; the buttons block starts its row at the start edge. */
 .leitvia-overlay-action {
 	justify-content: center;
@@ -281,30 +270,6 @@
 	height: 1.5rem;
 }
 
-/* Capitals (uppercase): top-level items in capitals by CSS; submenus and the open menu keep their case. */
-.wp-block-navigation.is-style-uppercase .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
-	font-family: var(--wp--preset--font-family--ui);
-	font-size: 0.8125rem;
-	font-weight: 600;
-	letter-spacing: var(--leitvia-caps-spacing, 0.08em);
-	text-transform: uppercase;
-}
-/* Below 80rem a row of capitals tightens its spacing and the gaps between the items before it runs out of room; a gap of
- * 1.125rem keeps the 24 px target of a chevron of Studio free. */
-@media (max-width: 79.99rem) {
-	.is-style-uppercase {
-		--leitvia-caps-spacing: 0.04em;
-	}
-	.wp-block-navigation.is-style-uppercase .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container {
-		column-gap: max(var(--wp--preset--spacing--s), 1.125rem);
-	}
-}
-.wp-block-navigation.is-style-uppercase .is-menu-open .wp-block-navigation-item__content {
-	font-size: inherit;
-	letter-spacing: normal;
-	text-transform: none;
-}
-
 /*
  * Header in grid cells (pattern header-grid): service row and main row share one grid, narrow cells at the sides, and
  * every cell is framed by 1 px lines in the text color. Text keeps the inner space l from the lines (m below 600 px),
@@ -351,12 +316,6 @@
 .leitvia-grid-header__main .wp-block-navigation__responsive-container-open {
 	font-size: inherit;
 }
-.leitvia-grid-header a {
-	color: inherit;
-}
-.leitvia-grid-header a:not(:hover, :focus-visible) {
-	text-decoration: none;
-}
 /* Links of a service cell in one line, "Message | Phone"; the bar is not read out. */
 .leitvia-grid-header__links > * + *::before {
 	content: "|";
@@ -364,9 +323,6 @@
 	margin-inline-end: var(--wp--preset--spacing--xs);
 }
 @media (max-width: 599px) {
-	.leitvia-grid-header > * {
-		grid-template-columns: 1fr 1fr;
-	}
 	.leitvia-grid-header > * > *,
 	.leitvia-grid-footer .wp-block-navigation-item__content.wp-block-navigation-item__content,
 	.wp-block-group.leitvia-grid-footer > p {
@@ -383,100 +339,6 @@
 	}
 }
 
-/* Footer in grid cells (pattern footer-grid): the links as one row of equal cells with 1 px lines, two columns below 600 px. */
-.wp-block-group.leitvia-grid-footer > * {
-	margin: 0;
-}
-/* The cells at the edges are as wide as those of header-grid, the others share the rest. */
-.leitvia-grid-footer .wp-block-navigation__container {
-	display: flex;
-	flex-wrap: nowrap;
-	gap: 0;
-	width: 100%;
-	border-block: 1px solid;
-}
-.leitvia-grid-footer .wp-block-navigation-item {
-	flex: 1 1 0;
-	min-width: 0;
-}
-.leitvia-grid-footer .wp-block-navigation-item:is(:first-child, :last-child) {
-	flex: 0 0 18%;
-}
-.leitvia-grid-footer .wp-block-navigation-item + .wp-block-navigation-item {
-	border-inline-start: 1px solid;
-}
-/* Side padding shrinks with the window, so five cells with a long word each still fit from 600 px. */
-.leitvia-grid-footer .wp-block-navigation-item__content {
-	flex: 1;
-}
-.leitvia-grid-footer .wp-block-navigation-item__content,
-.leitvia-grid-footer > p {
-	padding: var(--wp--preset--spacing--s) clamp(var(--wp--preset--spacing--s), 2vw, var(--wp--preset--spacing--l));
-}
-@media (max-width: 599px) {
-	.leitvia-grid-footer .wp-block-navigation__container {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-	}
-	.leitvia-grid-footer .wp-block-navigation-item:nth-child(odd) {
-		border-inline-start: 0;
-	}
-	.leitvia-grid-footer .wp-block-navigation-item:nth-child(n+3) {
-		border-top: 1px solid;
-	}
-	.leitvia-grid-footer .wp-block-navigation-item:last-child:nth-child(odd) {
-		grid-column: 1 / -1;
-	}
-}
-
-/*
- * Menu patterns of the part navigation-overlay (navigation-overlay-panel, -fill, -dark): a column over the full height,
- * close button on top, the items left-aligned, large and in capitals in the font of the navigation (the style Normal
- * case on the navigation keeps them as typed), the menu footer at the bottom. The panel slides in from the end edge
- * over the dimmed page.
- */
-.leitvia-overlay {
-	display: flex;
-	flex-direction: column;
-	gap: var(--wp--preset--spacing--l);
-	min-height: 100dvh;
-	text-align: start;
-}
-.wp-block-group.leitvia-overlay > * {
-	margin: 0;
-}
-.wp-block-group.leitvia-overlay > :last-child {
-	margin-top: auto;
-}
-/* A word inserted before the close button, such as Menu in mono, stands at the start of its row. */
-.leitvia-overlay > .wp-block-group:first-child > p:first-child {
-	margin-inline-end: auto;
-}
-/* The theme centres the open menu (above); these patterns align items and submenus at the start. */
-.is-menu-open .leitvia-overlay :is(.wp-block-navigation__container, .wp-block-navigation-item, .wp-block-navigation__submenu-container) {
-	--navigation-layout-justification-setting: flex-start;
-	--navigation-layout-justify: flex-start;
-	--navigation-layout-align: flex-start;
-	align-items: flex-start;
-	font-family: inherit;
-	text-align: start;
-}
-/* The style Normal case in the open menu (is-style-normal-case on the navigation) keeps the items as typed. */
-.is-menu-open .leitvia-overlay .wp-block-navigation__container > .wp-block-navigation-item:not(.is-style-normal-case *) {
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-}
-.wp-block-navigation__responsive-container.is-menu-open:has(.leitvia-overlay-panel) {
-	background-color: color-mix(in srgb, var(--lv-ground, var(--wp--preset--color--ink)) 60%, transparent);
-}
-.leitvia-overlay-panel {
-	width: min(36rem, 100%);
-	margin-inline-start: auto;
-}
-.leitvia-overlay-panel:dir(rtl) {
-	--leitvia-panel-from: -100%;
-}
-
 /*
  * Opening of every overlay menu. Core fades and lifts the whole open menu in 0.1 s (opacity and transform); with the
  * panel that lift ran on top of the slide, and the dimmed ground came at once. Here the menu only fades in, on a soft
@@ -487,9 +349,6 @@
  */
 html.has-modal-open {
 	scrollbar-gutter: stable;
-}
-.is-menu-open:has(.leitvia-overlay-panel) {
-	overflow-x: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
 	.wp-block-navigation__responsive-container.is-menu-open {

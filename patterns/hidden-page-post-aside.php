@@ -26,7 +26,8 @@ $leitvia_aside_date_format = static function ( string $label ): string {
 		static fn( string $part ): string => addcslashes( $part, 'A..Za..z\\' ),
 		explode( '%s', $label )
 	);
-	return (string) wp_json_encode( implode( get_option( 'date_format' ), $parts ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+	// Encoded as core encodes block attributes, so a date format with -- or > cannot end the block comment.
+	return substr( serialize_block_attributes( array( implode( get_option( 'date_format' ), $parts ) ) ), 1, -1 );
 };
 
 ?>

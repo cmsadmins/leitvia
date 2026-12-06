@@ -1,0 +1,4 @@
+/* From core--group.css: loads only when a block carries the class is-style-card-accent (variant_styles() in inc/styles.php). */
+.wp-block-group.is-style-card-accent {
+	border-color: var(--wp--preset--color--accent);
+}

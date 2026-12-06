@@ -17,3 +17,36 @@
 .wp-block-cover:not(.alignfull) {
 	border-radius: var(--wp--preset--border-radius--media);
 }
+
+/*
+ * Overlay header over a full-width cover at the top of the page: the header moves onto the cover and takes the stage
+ * colors until the page scrolls by 4rem (keyframes leitvia-overlay-header and the style query in core--group.css).
+ */
+@media screen {
+	@supports (animation-timeline: scroll()) {
+		html[style*="-header-height"]:has(main > :is(.wp-block-post-content:first-child, .wp-block-breadcrumbs:first-child + .wp-block-post-content) > .wp-block-cover.alignfull:first-child) {
+			.wp-site-blocks > header:has(> .is-style-overlay-header) {
+				margin-block-end: calc(0px - var(--leitvia-sticky-header-height));
+				--leitvia-stage-surface: var(--wp--preset--color--surface);
+				--leitvia-stage-surface-alt: var(--wp--preset--color--surface-alt);
+				--leitvia-stage-stroke: var(--wp--preset--color--stroke);
+				--lv-stage: 1;
+			}
+			.wp-site-blocks > header > .is-style-overlay-header {
+				border-bottom-color: var(--leitvia-header-line);
+				background-color: var(--leitvia-header-ground);
+				color: var(--leitvia-header-text);
+				animation: leitvia-overlay-header linear both;
+				animation-timeline: scroll(root);
+				animation-range: 0 4rem;
+				--leitvia-header-text: var(--wp--custom--on-stage, var(--wp--preset--color--on-accent));
+				--wp--preset--color--surface: var(--leitvia-header-ground);
+				--wp--preset--color--surface-alt: var(--leitvia-header-ground);
+				--wp--preset--color--stroke: var(--leitvia-header-line);
+			}
+			&:has(.is-style-overlay-header) main > .wp-block-post-content > .wp-block-cover:first-child > .wp-block-cover__inner-container {
+				margin-block-start: calc(var(--leitvia-sticky-header-height) + var(--leitvia-trail-height, 0px));
+			}
+		}
+	}
+}

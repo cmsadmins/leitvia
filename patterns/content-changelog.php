@@ -23,7 +23,7 @@
 	<p class="has-ink-muted-color has-text-color"><?php esc_html_e( 'Every release is tested on the two latest WordPress versions before it ships. Updates install themselves unless you turn that off.', 'leitvia' ); ?></p>
 	<!-- /wp:paragraph -->
 	<!-- wp:details {"showContent":true,"style":{"border":{"top":{"color":"var:preset|color|stroke","width":"0.0625rem"}},"spacing":{"padding":{"top":"var:preset|spacing|m","bottom":"var:preset|spacing|m"},"blockGap":"var:preset|spacing|s"}},"fontSize":"body","fontFamily":"mono"} -->
-	<details class="wp-block-details has-mono-font-family has-body-font-size" style="border-top-color:var(--wp--preset--color--stroke);border-top-width:0.0625rem;padding-top:var(--wp--preset--spacing--m);padding-bottom:var(--wp--preset--spacing--m)" open><summary><?php esc_html_e( 'Version 2.4.0 · 8 October 2026', 'leitvia' ); ?></summary>
+	<details class="wp-block-details has-mono-font-family has-body-font-size" style="border-top-color:var(--wp--preset--color--stroke);border-top-width:0.0625rem;padding-top:var(--wp--preset--spacing--m);padding-bottom:var(--wp--preset--spacing--m)" open><summary><?php esc_html_e( 'Version 2.4.0, 8 October 2026', 'leitvia' ); ?></summary>
 		<!-- wp:list {"fontSize":"body","fontFamily":"body"} -->
 		<ul class="wp-block-list has-body-font-family has-body-font-size">
 			<!-- wp:list-item -->
@@ -40,7 +40,7 @@
 	</details>
 	<!-- /wp:details -->
 	<!-- wp:details {"style":{"border":{"top":{"color":"var:preset|color|stroke","width":"0.0625rem"}},"spacing":{"padding":{"top":"var:preset|spacing|m","bottom":"var:preset|spacing|m"},"blockGap":"var:preset|spacing|s"}},"fontSize":"body","fontFamily":"mono"} -->
-	<details class="wp-block-details has-mono-font-family has-body-font-size" style="border-top-color:var(--wp--preset--color--stroke);border-top-width:0.0625rem;padding-top:var(--wp--preset--spacing--m);padding-bottom:var(--wp--preset--spacing--m)"><summary><?php esc_html_e( 'Version 2.3.2 · 17 September 2026', 'leitvia' ); ?></summary>
+	<details class="wp-block-details has-mono-font-family has-body-font-size" style="border-top-color:var(--wp--preset--color--stroke);border-top-width:0.0625rem;padding-top:var(--wp--preset--spacing--m);padding-bottom:var(--wp--preset--spacing--m)"><summary><?php esc_html_e( 'Version 2.3.2, 17 September 2026', 'leitvia' ); ?></summary>
 		<!-- wp:list {"fontSize":"body","fontFamily":"body"} -->
 		<ul class="wp-block-list has-body-font-family has-body-font-size">
 			<!-- wp:list-item -->
@@ -54,7 +54,7 @@
 	</details>
 	<!-- /wp:details -->
 	<!-- wp:details {"style":{"border":{"top":{"color":"var:preset|color|stroke","width":"0.0625rem"}},"spacing":{"padding":{"top":"var:preset|spacing|m","bottom":"var:preset|spacing|m"},"blockGap":"var:preset|spacing|s"}},"fontSize":"body","fontFamily":"mono"} -->
-	<details class="wp-block-details has-mono-font-family has-body-font-size" style="border-top-color:var(--wp--preset--color--stroke);border-top-width:0.0625rem;padding-top:var(--wp--preset--spacing--m);padding-bottom:var(--wp--preset--spacing--m)"><summary><?php esc_html_e( 'Version 2.3.0 · 2 September 2026', 'leitvia' ); ?></summary>
+	<details class="wp-block-details has-mono-font-family has-body-font-size" style="border-top-color:var(--wp--preset--color--stroke);border-top-width:0.0625rem;padding-top:var(--wp--preset--spacing--m);padding-bottom:var(--wp--preset--spacing--m)"><summary><?php esc_html_e( 'Version 2.3.0, 2 September 2026', 'leitvia' ); ?></summary>
 		<!-- wp:list {"fontSize":"body","fontFamily":"body"} -->
 		<ul class="wp-block-list has-body-font-family has-body-font-size">
 			<!-- wp:list-item -->

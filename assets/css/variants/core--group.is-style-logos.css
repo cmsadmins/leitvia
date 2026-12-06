@@ -1,0 +1,18 @@
+/* From core--group.css: loads only when a block carries the class is-style-logos (variant_styles() in inc/styles.php). */
+/*
+ * Block style Logo row: the images in the group share one height instead of a width each, 2em of the font size of the
+ * group, down to 1.5em on phones. The font size of the group is the step (meta for small logos, lead or heading-s for
+ * large ones). Leitvia Studio sets --leitvia-logo-scale from the aspect ratio of each logo, so a wide word mark gets
+ * lower and a square sign higher and all come close to one area; no logo grows wider than 12em. On an inverse or ink
+ * band and on dark pages a logo is drawn in white from its alpha channel, like the site logo On dark band, so it needs
+ * a transparent background.
+ */
+.is-style-logos .wp-block-image img {
+	width: auto;
+	height: calc(clamp(1.5em, 1em + 2.5vw, 2em) * var(--leitvia-logo-scale, 1));
+	max-inline-size: min(100%, 12em);
+	object-fit: contain;
+}
+:is(.is-style-inverse, .has-ink-background-color, .leitvia-dark-page) .is-style-logos img {
+	filter: brightness(0) invert(1);
+}

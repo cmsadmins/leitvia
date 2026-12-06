@@ -1,0 +1,10 @@
+/* The site title of a dark header is a name, not a link in running text: underlined on hover and focus only. */
+header .has-ink-background-color.has-background .wp-block-site-title a:not(:hover, :focus-visible) {
+	text-decoration: none;
+}
+/* Below 600 px the site title of a header with a top bar over a colored row takes the lead size. */
+@media (width < 37.5rem) {
+	.wp-block-group:has(> .leitvia-header-top:first-child + .has-background) .wp-block-site-title {
+		--wp--preset--font-size--heading-s: var(--wp--preset--font-size--lead);
+	}
+}

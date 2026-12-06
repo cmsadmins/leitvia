@@ -66,9 +66,12 @@ function getting_started_notice(): void {
 		<p><strong><?php esc_html_e( 'Set up your site in five steps, with a live preview.', 'leitvia' ); ?></strong>
 		<?php esc_html_e( 'Pick a starting point, colors, fonts and your logo. You see every change on the real theme, and nothing is saved until you finish. The setup assistant comes with the free Leitvia Studio plugin.', 'leitvia' ); ?></p>
 		<p><a class="button button-primary" href="<?php echo esc_url( $step['url'] ); ?>"><?php echo esc_html( $step['label'] ); ?></a>
-		<a href="<?php echo esc_url( $hide ); ?>"><?php esc_html_e( 'Hide this notice', 'leitvia' ); ?></a></p>
+		<a class="leitvia-hide-notice" href="<?php echo esc_url( $hide ); ?>"><?php esc_html_e( 'Hide this notice', 'leitvia' ); ?></a></p>
 	</div>
 	<?php
+	// The close button of core (common.js) only hides the notice on this screen; it calls the link above in the
+	// background, so the notice stays hidden for good like after the link.
+	wp_print_inline_script_tag( "document.addEventListener('click',function(e){var b=e.target.closest('.leitvia-getting-started .notice-dismiss');if(b){fetch(b.closest('.notice').querySelector('.leitvia-hide-notice').href,{credentials:'same-origin',redirect:'manual',keepalive:true}).catch(function(){});}});" );
 }
 add_action( 'admin_notices', __NAMESPACE__ . '\getting_started_notice' );
 
@@ -97,12 +100,13 @@ add_action( 'admin_menu', __NAMESPACE__ . '\add_getting_started_page' );
 
 /**
  * The page Getting started, the funnel from theme to Studio to Pro: the starting points of the assistant with an
- * image and the step towards it, the second way with an AI agent, links to the Site Editor and the guide, and a short
- * section on Leitvia Pro.
+ * image and the step towards it, the second way with an AI agent, links to the Site Editor and the guide, and one link
+ * to Leitvia Pro.
  */
 function render_getting_started_page(): void {
 	$step   = studio_step();
 	$german = str_starts_with( get_user_locale(), 'de' );
+	$site   = brand()['product_url'];
 	?>
 	<div class="wrap" style="max-width:860px">
 		<h1><?php esc_html_e( 'Start from a finished website', 'leitvia' ); ?></h1>
@@ -113,16 +117,14 @@ function render_getting_started_page(): void {
 		<p><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/setup-preview.webp' ) ); ?>" width="1200" height="750" style="max-width:100%;height:auto;border:1px solid #dcdcde" alt="<?php esc_attr_e( 'The setup assistant: questions on the left, a live preview of the site on the right.', 'leitvia' ); ?>"></p>
 		<h2><?php esc_html_e( 'Or let your AI agent build it', 'leitvia' ); ?></h2>
 		<p><?php esc_html_e( 'Leitvia Studio connects Claude Code, Codex or another AI tool to your site. The AI agent runs the same starting points and builds from the theme\'s patterns, so its pages keep your colors and fonts. Changes it may not publish on its own wait for your approval.', 'leitvia' ); ?>
-		<a href="<?php echo esc_url( $german ? 'https://leitvia.com/de/doku/ki-agenten/agent-verbinden/' : 'https://leitvia.com/docs/agents/connect/' ); ?>"><?php esc_html_e( 'Connect an AI agent', 'leitvia' ); ?></a></p>
+		<a href="<?php echo esc_url( $site . ( $german ? 'de/doku/ki-agenten/agent-verbinden/' : 'docs/agents/connect/' ) ); ?>"><?php esc_html_e( 'Connect an AI agent', 'leitvia' ); ?></a></p>
 		<h2><?php esc_html_e( 'Shape it yourself', 'leitvia' ); ?></h2>
 		<ul>
 			<li><a href="<?php echo esc_url( admin_url( 'site-editor.php' ) ); ?>"><?php esc_html_e( 'Open the Site Editor', 'leitvia' ); ?></a></li>
 			<li><a href="<?php echo esc_url( admin_url( 'site-editor.php?p=%2Fstyles' ) ); ?>"><?php esc_html_e( 'Choose a style variation', 'leitvia' ); ?></a></li>
-			<li><a href="<?php echo esc_url( $german ? 'https://leitvia.com/de/doku/erste-schritte/' : 'https://leitvia.com/docs/getting-started/' ); ?>"><?php esc_html_e( 'Read the getting started guide', 'leitvia' ); ?></a></li>
+			<li><a href="<?php echo esc_url( $site . ( $german ? 'de/doku/erste-schritte/' : 'docs/getting-started/' ) ); ?>"><?php esc_html_e( 'Read the getting started guide', 'leitvia' ); ?></a></li>
 		</ul>
-		<h2><?php esc_html_e( 'Building for a client in a specific trade?', 'leitvia' ); ?></h2>
-		<p><?php esc_html_e( 'Leitvia Pro adds twelve industry kits with their own texts and images: medical practice, trades, law firm, restaurant, association, public authority, publisher, software, salon, events, real estate and portfolio.', 'leitvia' ); ?>
-		<a href="<?php echo esc_url( $german ? 'https://leitvia.com/de/preise/' : 'https://leitvia.com/pricing/' ); ?>"><?php esc_html_e( 'See Leitvia Pro', 'leitvia' ); ?></a></p>
+		<p><a href="<?php echo esc_url( $site . ( $german ? 'de/preise/' : 'pricing/' ) ); ?>"><?php esc_html_e( 'See Leitvia Pro', 'leitvia' ); ?></a></p>
 	</div>
 	<?php
 }

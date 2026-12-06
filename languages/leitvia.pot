@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Leitvia 1.2.72\n"
+"Project-Id-Version: Leitvia 1.2.73\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/leitvia\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -13,269 +13,37 @@ msgstr ""
 "X-Generator: Leitvia check-i18n\n"
 "X-Domain: leitvia\n"
 
-#: functions.php
-msgid "(Untitled)"
-msgstr ""
-
-#: functions.php
-msgid "Media right"
-msgstr ""
-
-#: functions.php
-msgid "Overlap"
-msgstr ""
-
-#: functions.php
-msgid "Image fills the cell"
-msgstr ""
-
-#: functions.php
-msgid "Header action"
-msgstr ""
-
-#: functions.php
-msgid "Badge"
-msgstr ""
-
-#: functions.php
-msgid "Eyebrow"
-msgstr ""
-
-#: functions.php
-msgid "Label"
-msgstr ""
-
-#: functions.php
-msgid "Claim"
-msgstr ""
-
-#: functions.php
-msgid "Highlight"
-msgstr ""
-
-#: functions.php
-msgid "Compact"
-msgstr ""
-
-#: functions.php
-msgid "Display extra large"
-msgstr ""
-
-#: functions.php
-msgid "On dark band"
-msgstr ""
-
-#: functions.php
-msgid "Larger on large screens"
-msgstr ""
-
-#: functions.php
-msgid "Note"
-msgstr ""
-
-#: functions.php
-msgid "Success"
-msgstr ""
-
-#: functions.php
-msgid "Warning"
-msgstr ""
-
-#: functions.php
-msgid "Tip"
-msgstr ""
-
-#: functions.php
-msgid "Tile"
-msgstr ""
-
-#: functions.php
-msgid "Card"
-msgstr ""
-
-#: functions.php
-msgid "Card with accent border"
-msgstr ""
-
-#: functions.php
-msgid "Inverse"
-msgstr ""
-
-#: functions.php
-msgid "Header split"
-msgstr ""
-
-#: functions.php
-msgid "Header scrolls with the page"
-msgstr ""
-
-#: functions.php
-msgid "Sticky header"
-msgstr ""
-
-#: functions.php
-msgid "Sticky header on large screens"
-msgstr ""
-
-#: functions.php
-msgid "Sticky header on small screens"
-msgstr ""
-
-#: functions.php
-msgid "Header over the stage"
-msgstr ""
-
-#: functions.php
-msgid "Full height"
-msgstr ""
-
-#: functions.php
-msgid "Logo row"
-msgstr ""
-
-#: functions.php
-msgid "Capitals"
-msgstr ""
-
-#: functions.php
-msgid "Normal case in the open menu"
-msgstr ""
-
-#: functions.php
-msgid "Illustration"
-msgstr ""
-
-#: functions.php
-msgid "Screen"
-msgstr ""
-
-#: functions.php
-msgid "Collage"
-msgstr ""
-
-#: functions.php
-msgid "Comparison"
-msgstr ""
-
-#: functions.php
-msgid "Terminal"
-msgstr ""
-
-#: functions.php
-msgid "Divided"
-msgstr ""
-
-#: functions.php
-msgid "Checklist"
-msgstr ""
-
-#: functions.php
-msgid "Checklist row"
-msgstr ""
-
-#: functions.php
-msgid "Download"
-msgstr ""
-
-#: functions.php
-msgid "Chips"
-msgstr ""
-
-#: functions.php style.css
-msgid "Leitvia"
-msgstr ""
-
-#: functions.php patterns/proof-logos-tiers.php patterns/proof-logos.php
-msgid "Tervane"
-msgstr ""
-
-#: functions.php patterns/proof-logos-tiers.php patterns/proof-logos.php
-msgid "Kolmar Works"
-msgstr ""
-
-#: functions.php
-msgid "Brinnel & Co"
-msgstr ""
-
-#: functions.php patterns/proof-logos-tiers.php patterns/proof-logos.php
-msgid "Halvera"
-msgstr ""
-
-#: functions.php patterns/proof-logos-tiers.php patterns/proof-logos.php
-msgid "Marlow Fenn"
-msgstr ""
-
-#: functions.php
-msgid "Heart"
-msgstr ""
-
-#: functions.php
+#: inc/bindings.php
 msgid "Site details"
 msgstr ""
 
-#: functions.php
+#: inc/bindings.php
 msgid "Term image"
 msgstr ""
 
-#: functions.php
+#: inc/bindings.php
 msgid "Archive of the query"
 msgstr ""
 
-#: functions.php patterns/header-masthead.php patterns/header-search-cta.php patterns/header-search.php patterns/header-shop.php patterns/header-two-rows.php patterns/hero-search.php patterns/hidden-page-404.php
-msgid "Search"
-msgstr ""
-
-#: functions.php
+#: inc/blocks/categories.php
 msgctxt "all post categories"
 msgid "All"
 msgstr ""
 
-#: functions.php
-msgid "Featured"
-msgstr ""
-
-#: functions.php
+#: inc/blocks/image.php
 msgid "Enlarge"
 msgstr ""
 
-#: functions.php
-msgid "Shop"
+#: inc/blocks/paragraph.php patterns/hidden-page-footer.php
+msgid "Theme: %s"
 msgstr ""
 
-#: functions.php
-msgid "Clear options"
+#: inc/blocks/post-terms.php
+msgid "Featured"
 msgstr ""
 
-#: functions.php
-msgid "Clear"
-msgstr ""
-
-#: functions.php
-msgid "Your legal guarantee rights"
-msgstr ""
-
-#: functions.php
-msgid "Your legal guarantee rights: Minimum two-year legal guarantee protection for goods sold in the European Union."
-msgstr ""
-
-#: functions.php
-msgid "The legal guarantee in the EU, explained on europa.eu"
-msgstr ""
-
-#: functions.php
-msgid "Part %d"
-msgstr ""
-
-#: functions.php
-msgid "Part %1$d of %2$d"
-msgstr ""
-
-#: functions.php
-msgid "Previous:"
-msgstr ""
-
-#: functions.php
-msgid "Next:"
+#: inc/blocks/search.php patterns/header-masthead.php patterns/header-search-cta.php patterns/header-search.php patterns/header-shop.php patterns/header-two-rows.php patterns/hero-search.php patterns/hidden-page-404.php
+msgid "Search"
 msgstr ""
 
 #: inc/getting-started.php
@@ -347,15 +115,31 @@ msgid "Read the getting started guide"
 msgstr ""
 
 #: inc/getting-started.php
-msgid "Building for a client in a specific trade?"
-msgstr ""
-
-#: inc/getting-started.php
-msgid "Leitvia Pro adds twelve industry kits with their own texts and images: medical practice, trades, law firm, restaurant, association, public authority, publisher, software, salon, events, real estate and portfolio."
-msgstr ""
-
-#: inc/getting-started.php
 msgid "See Leitvia Pro"
+msgstr ""
+
+#: inc/integrations/woocommerce.php
+msgid "Shop"
+msgstr ""
+
+#: inc/integrations/woocommerce.php
+msgid "Clear options"
+msgstr ""
+
+#: inc/integrations/woocommerce.php
+msgid "Clear"
+msgstr ""
+
+#: inc/integrations/woocommerce.php
+msgid "Your legal guarantee rights"
+msgstr ""
+
+#: inc/integrations/woocommerce.php
+msgid "Your legal guarantee rights: Minimum two-year legal guarantee protection for goods sold in the European Union."
+msgstr ""
+
+#: inc/integrations/woocommerce.php
+msgid "The legal guarantee in the EU, explained on europa.eu"
 msgstr ""
 
 #: inc/post-details.php
@@ -368,6 +152,218 @@ msgstr ""
 
 #: inc/post-details.php
 msgid "Related articles"
+msgstr ""
+
+#: inc/post-parts.php
+msgid "Part %d"
+msgstr ""
+
+#: inc/post-parts.php
+msgid "Part %1$d of %2$d"
+msgstr ""
+
+#: inc/post-parts.php
+msgid "Previous:"
+msgstr ""
+
+#: inc/post-parts.php
+msgid "Next:"
+msgstr ""
+
+#: inc/setup.php
+msgid "Media right"
+msgstr ""
+
+#: inc/setup.php
+msgid "Overlap"
+msgstr ""
+
+#: inc/setup.php
+msgid "Image fills the cell"
+msgstr ""
+
+#: inc/setup.php
+msgid "Header action"
+msgstr ""
+
+#: inc/setup.php
+msgid "Badge"
+msgstr ""
+
+#: inc/setup.php
+msgid "Eyebrow"
+msgstr ""
+
+#: inc/setup.php
+msgid "Label"
+msgstr ""
+
+#: inc/setup.php
+msgid "Claim"
+msgstr ""
+
+#: inc/setup.php
+msgid "Highlight"
+msgstr ""
+
+#: inc/setup.php
+msgid "Compact"
+msgstr ""
+
+#: inc/setup.php
+msgid "Display extra large"
+msgstr ""
+
+#: inc/setup.php
+msgid "On dark band"
+msgstr ""
+
+#: inc/setup.php
+msgid "Larger on large screens"
+msgstr ""
+
+#: inc/setup.php
+msgid "Note"
+msgstr ""
+
+#: inc/setup.php
+msgid "Success"
+msgstr ""
+
+#: inc/setup.php
+msgid "Warning"
+msgstr ""
+
+#: inc/setup.php
+msgid "Tip"
+msgstr ""
+
+#: inc/setup.php
+msgid "Tile"
+msgstr ""
+
+#: inc/setup.php
+msgid "Card"
+msgstr ""
+
+#: inc/setup.php
+msgid "Card with accent border"
+msgstr ""
+
+#: inc/setup.php
+msgid "Inverse"
+msgstr ""
+
+#: inc/setup.php
+msgid "Header split"
+msgstr ""
+
+#: inc/setup.php
+msgid "Header scrolls with the page"
+msgstr ""
+
+#: inc/setup.php
+msgid "Sticky header"
+msgstr ""
+
+#: inc/setup.php
+msgid "Sticky header on large screens"
+msgstr ""
+
+#: inc/setup.php
+msgid "Sticky header on small screens"
+msgstr ""
+
+#: inc/setup.php
+msgid "Header over the stage"
+msgstr ""
+
+#: inc/setup.php
+msgid "Full height"
+msgstr ""
+
+#: inc/setup.php
+msgid "Logo row"
+msgstr ""
+
+#: inc/setup.php
+msgid "Capitals"
+msgstr ""
+
+#: inc/setup.php
+msgid "Normal case in the open menu"
+msgstr ""
+
+#: inc/setup.php
+msgid "Illustration"
+msgstr ""
+
+#: inc/setup.php
+msgid "Screen"
+msgstr ""
+
+#: inc/setup.php
+msgid "Collage"
+msgstr ""
+
+#: inc/setup.php
+msgid "Comparison"
+msgstr ""
+
+#: inc/setup.php
+msgid "Terminal"
+msgstr ""
+
+#: inc/setup.php
+msgid "Divided"
+msgstr ""
+
+#: inc/setup.php
+msgid "Checklist"
+msgstr ""
+
+#: inc/setup.php
+msgid "Checklist row"
+msgstr ""
+
+#: inc/setup.php
+msgid "Download"
+msgstr ""
+
+#: inc/setup.php
+msgid "Chips"
+msgstr ""
+
+#: inc/setup.php style.css
+msgid "Leitvia"
+msgstr ""
+
+#: inc/setup.php patterns/proof-logos-tiers.php patterns/proof-logos.php
+msgid "Tervane"
+msgstr ""
+
+#: inc/setup.php patterns/proof-logos-tiers.php patterns/proof-logos.php
+msgid "Kolmar Works"
+msgstr ""
+
+#: inc/setup.php
+msgid "Brinnel & Co"
+msgstr ""
+
+#: inc/setup.php patterns/proof-logos-tiers.php patterns/proof-logos.php
+msgid "Halvera"
+msgstr ""
+
+#: inc/setup.php patterns/proof-logos-tiers.php patterns/proof-logos.php
+msgid "Marlow Fenn"
+msgstr ""
+
+#: inc/setup.php
+msgid "Heart"
+msgstr ""
+
+#: inc/titles.php
+msgid "(Untitled)"
 msgstr ""
 
 #: patterns/content-answer-facts.php
@@ -390,7 +386,7 @@ msgstr ""
 msgid "Duration"
 msgstr ""
 
-#: patterns/content-answer-facts.php
+#: patterns/content-answer-facts.php patterns/hero-teaser-trio.php
 msgid "Four to six weeks"
 msgstr ""
 
@@ -510,7 +506,7 @@ msgstr ""
 msgid "Every release is tested on the two latest WordPress versions before it ships. Updates install themselves unless you turn that off."
 msgstr ""
 
-#: patterns/content-changelog-labels.php
+#: patterns/content-changelog-labels.php patterns/content-changelog.php
 msgid "Version 2.4.0, 8 October 2026"
 msgstr ""
 
@@ -538,7 +534,7 @@ msgstr ""
 msgid "Certificate warnings for domains with an uppercase letter in the name."
 msgstr ""
 
-#: patterns/content-changelog-labels.php
+#: patterns/content-changelog-labels.php patterns/content-changelog.php
 msgid "Version 2.3.2, 17 September 2026"
 msgstr ""
 
@@ -550,7 +546,7 @@ msgstr ""
 msgid "Report links that opened the dashboard of the wrong site in multisite networks."
 msgstr ""
 
-#: patterns/content-changelog-labels.php
+#: patterns/content-changelog-labels.php patterns/content-changelog.php
 msgid "Version 2.3.0, 2 September 2026"
 msgstr ""
 
@@ -585,10 +581,6 @@ msgid "Changelog"
 msgstr ""
 
 #: patterns/content-changelog.php
-msgid "Version 2.4.0 · 8 October 2026"
-msgstr ""
-
-#: patterns/content-changelog.php
 msgid "Added:"
 msgstr ""
 
@@ -613,19 +605,11 @@ msgid "certificate warnings for domains with an uppercase letter in the name."
 msgstr ""
 
 #: patterns/content-changelog.php
-msgid "Version 2.3.2 · 17 September 2026"
-msgstr ""
-
-#: patterns/content-changelog.php
 msgid "uptime alerts sent twice when two regions failed in the same minute."
 msgstr ""
 
 #: patterns/content-changelog.php
 msgid "report links that opened the dashboard of the wrong site in multisite networks."
-msgstr ""
-
-#: patterns/content-changelog.php
-msgid "Version 2.3.0 · 2 September 2026"
 msgstr ""
 
 #: patterns/content-changelog.php
@@ -2293,7 +2277,7 @@ msgid "Framed letter card on a tinted band with an italic heading, a short promi
 msgstr ""
 
 #: patterns/cta-split.php
-msgid "Case study · The Harbour Review"
+msgid "Case study: The Harbour Review"
 msgstr ""
 
 #: patterns/cta-split.php
@@ -2795,7 +2779,7 @@ msgid "Centered page intro for something that is not open yet: the date as a lab
 msgstr ""
 
 #: patterns/hero-centered.php
-msgid "Issue 14 · Autumn"
+msgid "Issue 14, Autumn"
 msgstr ""
 
 #: patterns/hero-centered.php
@@ -2881,7 +2865,7 @@ msgid "Full-width background image with a dark overlay, heading, lead text and a
 msgstr ""
 
 #: patterns/hero-editorial.php
-msgid "Essay · October 14, 2026"
+msgid "Essay from October 14, 2026"
 msgstr ""
 
 #: patterns/hero-editorial.php
@@ -3039,6 +3023,10 @@ msgid "Learn more about brand and identity"
 msgstr ""
 
 #: patterns/hero-teaser-trio.php
+msgid "From eight weeks"
+msgstr ""
+
+#: patterns/hero-teaser-trio.php
 msgid "Websites"
 msgstr ""
 
@@ -3048,6 +3036,10 @@ msgstr ""
 
 #: patterns/hero-teaser-trio.php
 msgid "Learn more about our websites"
+msgstr ""
+
+#: patterns/hero-teaser-trio.php
+msgid "Monthly"
 msgstr ""
 
 #: patterns/hero-teaser-trio.php
@@ -3069,7 +3061,7 @@ msgstr ""
 
 #: patterns/hero-teaser-trio.php
 msgctxt "Pattern description"
-msgid "Page intro as three large picture teasers: heading and lead text in one row above three tall images, each with a number, a title, one sentence and a link below. Use on home pages that lead straight into three services, stories or offers instead of one big message."
+msgid "Page intro as three large picture teasers: heading and lead text in one row above three tall images, each with a short label such as the duration, a title, one sentence and a link below. Use on home pages that lead straight into three services, stories or offers instead of one big message."
 msgstr ""
 
 #: patterns/hero-text.php
@@ -3221,10 +3213,6 @@ msgid "Collapsible documentation menu with a labelled search field and the page 
 msgstr ""
 
 #: patterns/hidden-page-footer.php
-msgid "Theme: %s"
-msgstr ""
-
-#: patterns/hidden-page-footer.php
 msgctxt "Pattern title"
 msgid "Default footer"
 msgstr ""
@@ -3326,7 +3314,7 @@ msgstr ""
 
 #: patterns/hidden-page-post-byline.php
 msgctxt "Pattern description"
-msgid "Byline for single posts with linked author, labelled publish and update dates and reading time, on one line where it fits, the parts divided by middle dots."
+msgid "Byline for single posts with linked author, labelled publish and update dates and reading time, on one line where it fits, the parts set apart by space."
 msgstr ""
 
 #: patterns/hidden-page-post-card.php patterns/hidden-page-read-more.php patterns/hidden-page-related-posts.php
@@ -4454,7 +4442,7 @@ msgid "Four services that work on their own or together. Most clients start with
 msgstr ""
 
 #: patterns/teaser-services.php
-msgid "01"
+msgid "Two weeks"
 msgstr ""
 
 #: patterns/teaser-services.php
@@ -4470,7 +4458,7 @@ msgid "Learn more about content audits"
 msgstr ""
 
 #: patterns/teaser-services.php
-msgid "02"
+msgid "Three workshops"
 msgstr ""
 
 #: patterns/teaser-services.php
@@ -4486,7 +4474,7 @@ msgid "Learn more about site structure"
 msgstr ""
 
 #: patterns/teaser-services.php
-msgid "03"
+msgid "From six weeks"
 msgstr ""
 
 #: patterns/teaser-services.php
@@ -4502,7 +4490,7 @@ msgid "Learn more about theme development"
 msgstr ""
 
 #: patterns/teaser-services.php
-msgid "04"
+msgid "Half a day"
 msgstr ""
 
 #: patterns/teaser-services.php
@@ -4524,7 +4512,7 @@ msgstr ""
 
 #: patterns/teaser-services.php
 msgctxt "Pattern description"
-msgid "Heading and lead text above four numbered services, each with a short description and a link to its page, four across on wide screens and two by two on narrower ones, never three and one. Use on a home or company page to show what you offer."
+msgid "Heading and lead text above four services, each with a short label such as the duration, a short description and a link to its page, four across on wide screens and two by two on narrower ones, never three and one. Use on a home or company page to show what you offer."
 msgstr ""
 
 #: style.css

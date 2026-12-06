@@ -1,0 +1,8 @@
+/* From core--group.css: loads only when a block carries the class leitvia-byline (variant_styles() in inc/styles.php). */
+/*
+ * Byline (patterns/hidden-page-post-byline.php): its parts stand apart by space alone, as wide as the former middle
+ * dot with its margins, no separator character for screen readers to read.
+ */
+.wp-block-group.leitvia-byline {
+	column-gap: calc(var(--wp--preset--spacing--xs) + 0.75em);
+}

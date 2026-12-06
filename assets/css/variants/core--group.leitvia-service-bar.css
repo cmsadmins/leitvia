@@ -1,0 +1,27 @@
+/* From core--group.css: loads only when a block carries the class leitvia-service-bar (variant_styles() in inc/styles.php). */
+/*
+ * Service bar (class leitvia-service-bar, pattern header-utility): its links read as a row of links, underlined only on
+ * hover and focus (the focus ring stays, assets/css/focus.css); a highlighted one (paragraph style Highlight) keeps
+ * its accent line.
+ */
+.leitvia-service-bar.leitvia-service-bar a:not(:hover, :focus-visible, .is-style-highlight a) {
+	text-decoration: none;
+}
+/*
+ * Service bar below 600 px, in a header with a menu button, the bar
+ * keeps one line with the first entry of its right group, the phone number, centred. Opening hours, mail and the other
+ * links leave the bar but not the page: functions.php (header_action_in_overlay) copies the whole bar to the end of the
+ * menu. Without a menu button nothing is hidden and the bar wraps as before.
+ */
+@media (max-width: 599.98px) {
+	@container style(--lv-menu-button: 1) {
+		:root header .leitvia-service-bar > .wp-block-group {
+			justify-content: center;
+
+			& > :not(:last-child),
+			& > .wp-block-group:last-child > :not(:first-child) {
+				display: none;
+			}
+		}
+	}
+}

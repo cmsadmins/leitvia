@@ -3,7 +3,7 @@
  * Title: Hero with three teasers
  * Slug: leitvia/hero-teaser-trio
  * Categories: banner, featured
- * Description: Page intro as three large picture teasers: heading and lead text in one row above three tall images, each with a number, a title, one sentence and a link below. Use on home pages that lead straight into three services, stories or offers instead of one big message.
+ * Description: Page intro as three large picture teasers: heading and lead text in one row above three tall images, each with a short label such as the duration, a title, one sentence and a link below. Use on home pages that lead straight into three services, stories or offers instead of one big message.
  * Keywords: hero, teasers, three, services, stories, intro, entry points
  * Viewport Width: 1400
  *
@@ -39,7 +39,7 @@
 			<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/portrait.webp' ) ); ?>" alt="<?php esc_attr_e( 'Illustration of a green arched doorway beneath a terracotta sun', 'leitvia' ); ?>" style="aspect-ratio:3/4;object-fit:cover"/></figure>
 			<!-- /wp:image -->
 			<!-- wp:paragraph {"className":"is-style-eyebrow","style":{"spacing":{"margin":{"top":"var:preset|spacing|s"}}},"textColor":"accent"} -->
-			<p class="is-style-eyebrow has-accent-color has-text-color" style="margin-top:var(--wp--preset--spacing--s)">01</p>
+			<p class="is-style-eyebrow has-accent-color has-text-color" style="margin-top:var(--wp--preset--spacing--s)"><?php esc_html_e( 'Four to six weeks', 'leitvia' ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:heading {"fontSize":"heading-m"} -->
 			<h2 class="wp-block-heading has-heading-m-font-size"><?php esc_html_e( 'Brand and identity', 'leitvia' ); ?></h2>
@@ -58,7 +58,7 @@
 			<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/square.webp' ) ); ?>" alt="<?php esc_attr_e( 'Still life of a green block, a terracotta circle and a grey triangle on a shelf', 'leitvia' ); ?>" style="aspect-ratio:3/4;object-fit:cover"/></figure>
 			<!-- /wp:image -->
 			<!-- wp:paragraph {"className":"is-style-eyebrow","style":{"spacing":{"margin":{"top":"var:preset|spacing|s"}}},"textColor":"accent"} -->
-			<p class="is-style-eyebrow has-accent-color has-text-color" style="margin-top:var(--wp--preset--spacing--s)">02</p>
+			<p class="is-style-eyebrow has-accent-color has-text-color" style="margin-top:var(--wp--preset--spacing--s)"><?php esc_html_e( 'From eight weeks', 'leitvia' ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:heading {"fontSize":"heading-m"} -->
 			<h2 class="wp-block-heading has-heading-m-font-size"><?php esc_html_e( 'Websites', 'leitvia' ); ?></h2>
@@ -77,7 +77,7 @@
 			<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/detail.webp' ) ); ?>" alt="<?php esc_attr_e( 'Overlapping green, terracotta and grey rectangles on a fine paper grid', 'leitvia' ); ?>" style="aspect-ratio:3/4;object-fit:cover"/></figure>
 			<!-- /wp:image -->
 			<!-- wp:paragraph {"className":"is-style-eyebrow","style":{"spacing":{"margin":{"top":"var:preset|spacing|s"}}},"textColor":"accent"} -->
-			<p class="is-style-eyebrow has-accent-color has-text-color" style="margin-top:var(--wp--preset--spacing--s)">03</p>
+			<p class="is-style-eyebrow has-accent-color has-text-color" style="margin-top:var(--wp--preset--spacing--s)"><?php esc_html_e( 'Monthly', 'leitvia' ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:heading {"fontSize":"heading-m"} -->
 			<h2 class="wp-block-heading has-heading-m-font-size"><?php esc_html_e( 'Care and hosting', 'leitvia' ); ?></h2>

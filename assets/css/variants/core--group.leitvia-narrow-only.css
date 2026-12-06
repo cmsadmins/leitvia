@@ -1,0 +1,6 @@
+/* From core--group.css: loads only when a block carries the class leitvia-narrow-only (variant_styles() in inc/styles.php). */
+@media (width >= 64rem) {
+	:root .leitvia-narrow-only {
+		display: none;
+	}
+}

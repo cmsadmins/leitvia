@@ -3,7 +3,7 @@
  * Title: Services
  * Slug: leitvia/teaser-services
  * Categories: services
- * Description: Heading and lead text above four numbered services, each with a short description and a link to its page, four across on wide screens and two by two on narrower ones, never three and one. Use on a home or company page to show what you offer.
+ * Description: Heading and lead text above four services, each with a short label such as the duration, a short description and a link to its page, four across on wide screens and two by two on narrower ones, never three and one. Use on a home or company page to show what you offer.
  * Keywords: services, offer, capabilities, what we do, grid
  * Viewport Width: 1400
  *
@@ -29,8 +29,8 @@
 		<div class="wp-block-group">
 			<!-- wp:group {"style":{"border":{"top":{"color":"var:preset|color|stroke","width":"0.0625rem"}},"spacing":{"padding":{"top":"var:preset|spacing|m"},"blockGap":"var:preset|spacing|xs"}}} -->
 			<div class="wp-block-group" style="border-top-color:var(--wp--preset--color--stroke);border-top-width:0.0625rem;padding-top:var(--wp--preset--spacing--m)">
-				<!-- wp:paragraph {"textColor":"accent","fontSize":"heading-s","fontFamily":"heading"} -->
-				<p class="has-accent-color has-text-color has-heading-font-family has-heading-s-font-size"><?php esc_html_e( '01', 'leitvia' ); ?></p>
+				<!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"accent"} -->
+				<p class="is-style-eyebrow has-accent-color has-text-color"><?php esc_html_e( 'Two weeks', 'leitvia' ); ?></p>
 				<!-- /wp:paragraph -->
 				<!-- wp:heading {"level":3,"fontSize":"heading-s"} -->
 				<h3 class="wp-block-heading has-heading-s-font-size"><?php esc_html_e( 'Content audits', 'leitvia' ); ?></h3>
@@ -45,8 +45,8 @@
 			<!-- /wp:group -->
 			<!-- wp:group {"style":{"border":{"top":{"color":"var:preset|color|stroke","width":"0.0625rem"}},"spacing":{"padding":{"top":"var:preset|spacing|m"},"blockGap":"var:preset|spacing|xs"}}} -->
 			<div class="wp-block-group" style="border-top-color:var(--wp--preset--color--stroke);border-top-width:0.0625rem;padding-top:var(--wp--preset--spacing--m)">
-				<!-- wp:paragraph {"textColor":"accent","fontSize":"heading-s","fontFamily":"heading"} -->
-				<p class="has-accent-color has-text-color has-heading-font-family has-heading-s-font-size"><?php esc_html_e( '02', 'leitvia' ); ?></p>
+				<!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"accent"} -->
+				<p class="is-style-eyebrow has-accent-color has-text-color"><?php esc_html_e( 'Three workshops', 'leitvia' ); ?></p>
 				<!-- /wp:paragraph -->
 				<!-- wp:heading {"level":3,"fontSize":"heading-s"} -->
 				<h3 class="wp-block-heading has-heading-s-font-size"><?php esc_html_e( 'Site structure', 'leitvia' ); ?></h3>
@@ -65,8 +65,8 @@
 		<div class="wp-block-group">
 			<!-- wp:group {"style":{"border":{"top":{"color":"var:preset|color|stroke","width":"0.0625rem"}},"spacing":{"padding":{"top":"var:preset|spacing|m"},"blockGap":"var:preset|spacing|xs"}}} -->
 			<div class="wp-block-group" style="border-top-color:var(--wp--preset--color--stroke);border-top-width:0.0625rem;padding-top:var(--wp--preset--spacing--m)">
-				<!-- wp:paragraph {"textColor":"accent","fontSize":"heading-s","fontFamily":"heading"} -->
-				<p class="has-accent-color has-text-color has-heading-font-family has-heading-s-font-size"><?php esc_html_e( '03', 'leitvia' ); ?></p>
+				<!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"accent"} -->
+				<p class="is-style-eyebrow has-accent-color has-text-color"><?php esc_html_e( 'From six weeks', 'leitvia' ); ?></p>
 				<!-- /wp:paragraph -->
 				<!-- wp:heading {"level":3,"fontSize":"heading-s"} -->
 				<h3 class="wp-block-heading has-heading-s-font-size"><?php esc_html_e( 'Theme development', 'leitvia' ); ?></h3>
@@ -81,8 +81,8 @@
 			<!-- /wp:group -->
 			<!-- wp:group {"style":{"border":{"top":{"color":"var:preset|color|stroke","width":"0.0625rem"}},"spacing":{"padding":{"top":"var:preset|spacing|m"},"blockGap":"var:preset|spacing|xs"}}} -->
 			<div class="wp-block-group" style="border-top-color:var(--wp--preset--color--stroke);border-top-width:0.0625rem;padding-top:var(--wp--preset--spacing--m)">
-				<!-- wp:paragraph {"textColor":"accent","fontSize":"heading-s","fontFamily":"heading"} -->
-				<p class="has-accent-color has-text-color has-heading-font-family has-heading-s-font-size"><?php esc_html_e( '04', 'leitvia' ); ?></p>
+				<!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"accent"} -->
+				<p class="is-style-eyebrow has-accent-color has-text-color"><?php esc_html_e( 'Half a day', 'leitvia' ); ?></p>
 				<!-- /wp:paragraph -->
 				<!-- wp:heading {"level":3,"fontSize":"heading-s"} -->
 				<h3 class="wp-block-heading has-heading-s-font-size"><?php esc_html_e( 'Editor training', 'leitvia' ); ?></h3>

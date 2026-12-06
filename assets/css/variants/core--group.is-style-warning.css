@@ -1,0 +1,4 @@
+/* From core--group.css: loads only when a block carries the class is-style-warning (variant_styles() in inc/styles.php). */
+.wp-block-group.is-style-warning {
+	--leitvia-notice: var(--wp--preset--color--warning);
+}

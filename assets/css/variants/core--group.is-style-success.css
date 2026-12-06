@@ -1,0 +1,4 @@
+/* From core--group.css: loads only when a block carries the class is-style-success (variant_styles() in inc/styles.php). */
+.wp-block-group.is-style-success {
+	--leitvia-notice: var(--wp--preset--color--success);
+}

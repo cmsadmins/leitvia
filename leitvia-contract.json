@@ -609,7 +609,7 @@
 	"blocks": {
 		"styles": "Theme block styles are listed in blockStyles with purpose and allowed context. Pick a block style before adding a class, a color or custom CSS; set it as is-style-<name> in className.",
 		"search": "Every Search block is a search landmark named after its label. Give each search on a page its own label (theme patterns: Site search, Search products, Search documentation, Search this site); two searches with the same name cannot be told apart by screen reader users.",
-		"bindings": "The copyright line of the footer patterns binds its content to the source leitvia/site-meta (key copyright) and always shows the current year. Keep the binding; a typed year goes stale. The first year and the holder after the years (© 2009–2026 Holder) come from copyright_since and copyright_holder of leitvia/set-organization (Leitvia Studio, filter leitvia_copyright), never typed into the line. The image of a tile in leitvia/shop-category-tiles binds its url to leitvia/term-image, the image of the term; set the image on the category, not in the markup.",
+		"bindings": "The copyright line of the footer patterns binds its content to the source leitvia/site-meta (key copyright) and always shows the current year. Keep the binding; a typed year goes stale. The first year and the holder after the years (© 2009-2026 Holder) come from copyright_since and copyright_holder of leitvia/set-organization (Leitvia Studio, filter leitvia_copyright), never typed into the line. The image of a tile in leitvia/shop-category-tiles binds its url to leitvia/term-image, the image of the term; set the image on the category, not in the markup.",
 		"catalog": "Leitvia Studio, when active, publishes every block of Studio and its add-ons with attribute schema and usage rules at GET /wp-json/leitvia-studio/v1/blocks (users who can edit posts). Without Studio only core blocks and the theme block styles are available."
 	},
 	"blockStyles": [
@@ -3554,7 +3554,7 @@
 		{
 			"slug": "leitvia/hero-teaser-trio",
 			"title": "Hero with three teasers",
-			"description": "Page intro as three large picture teasers: heading and lead text in one row above three tall images, each with a number, a title, one sentence and a link below. Use on home pages that lead straight into three services, stories or offers instead of one big message.",
+			"description": "Page intro as three large picture teasers: heading and lead text in one row above three tall images, each with a short label such as the duration, a title, one sentence and a link below. Use on home pages that lead straight into three services, stories or offers instead of one big message.",
 			"area": "hero",
 			"useWhen": "Home pages that lead straight into three services, stories or offers of equal weight.",
 			"composition": {
@@ -3982,7 +3982,7 @@
 		{
 			"slug": "leitvia/hidden-page-post-byline",
 			"title": "Post byline",
-			"description": "Byline for single posts with linked author, labelled publish and update dates and reading time, on one line where it fits, the parts divided by middle dots.",
+			"description": "Byline for single posts with linked author, labelled publish and update dates and reading time, on one line where it fits, the parts set apart by space.",
 			"area": "page",
 			"useWhen": "Inserted by the single template below the post title.",
 			"composition": {
@@ -4884,9 +4884,9 @@
 		{
 			"slug": "leitvia/teaser-services",
 			"title": "Services",
-			"description": "Heading and lead text above four numbered services, each with a short description and a link to its page, four across on wide screens and two by two on narrower ones, never three and one. Use on a home or company page to show what you offer.",
+			"description": "Heading and lead text above four services, each with a short label such as the duration, a short description and a link to its page, four across on wide screens and two by two on narrower ones, never three and one. Use on a home or company page to show what you offer.",
 			"area": "teaser",
-			"useWhen": "Four services with a page each, numbered instead of a symbol, also on a site without Leitvia Studio; with an icon per service take the successor leitvia-studio/teaser-icon-areas.",
+			"useWhen": "Four services with a page each, a short label such as the duration instead of a symbol, also on a site without Leitvia Studio; with an icon per service take the successor leitvia-studio/teaser-icon-areas.",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "regular",
@@ -5739,9 +5739,9 @@
 		{
 			"slug": "leitvia-studio/teaser-icon-areas",
 			"title": "Areas with icons",
-			"description": "Section mark, heading and intro above four areas, each with its own icon in a framed field, a title, a short text and a link to its page, up to four across. Use on a home or overview page to show the areas of an offer, with a symbol instead of a number.",
+			"description": "Section mark, heading and intro above four areas, each with its own icon in a framed field, a title, a short text and a link to its page; the first area leads across the full width with a larger title and text, the other three side by side below. Use on a home or overview page to show the areas of an offer, with a symbol instead of a number.",
 			"area": "teaser",
-			"useWhen": "Four or eight areas of an offer with a page and a symbol each, the recommended form of leitvia/teaser-services; set a different icon per entry with leitvia/update-block (attribute icon), none the same as the section mark.",
+			"useWhen": "Four or seven areas of an offer with a page and a symbol each, the first one the main area, the recommended form of leitvia/teaser-services; set a different icon per entry with leitvia/update-block (attribute icon), none the same as the section mark.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",

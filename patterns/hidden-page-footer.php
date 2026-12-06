@@ -10,7 +10,8 @@
  * Only links that lead somewhere: the privacy policy page of the site, and an imprint and an accessibility statement
  * when a published page has one of their usual slugs. A fresh site shows none of them and no dead link; the Cookie
  * settings link only where a plugin answers the filter leitvia_consent_link (functions.php). The copyright line binds
- * to leitvia/site-meta, so it shows the current year also after the footer is saved in the Site Editor.
+ * to leitvia/site-meta, so it shows the current year also after the footer is saved in the Site Editor. The theme credit
+ * (block "Theme credit") can be deleted in the Site Editor or switched off with the filter leitvia_theme_credit.
  *
  * @package Leitvia
  */
@@ -54,8 +55,8 @@ $leitvia_theme = wp_get_theme( 'leitvia' );
 			<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Cookie settings', 'leitvia' ); ?>","url":"#leitvia-consent","kind":"custom","className":"leitvia-consent-link"} /-->
 		<!-- /wp:navigation -->
 		<?php endif; ?>
-		<!-- wp:paragraph {"textColor":"ink-muted","fontSize":"meta"} -->
-		<p class="has-ink-muted-color has-text-color has-meta-font-size"><?php /* translators: %s: name of the theme, linked to its website. */ printf( esc_html__( 'Theme: %s', 'leitvia' ), '<a href="' . esc_url( $leitvia_theme->get( 'ThemeURI' ) ) . '">' . esc_html( $leitvia_theme->get( 'Name' ) ) . '</a>' ); ?></p>
+		<!-- wp:paragraph {"metadata":{"name":"Theme credit"},"className":"leitvia-theme-credit","textColor":"ink-muted","fontSize":"meta"} -->
+		<p class="leitvia-theme-credit has-ink-muted-color has-text-color has-meta-font-size"><?php /* translators: %s: name of the theme, linked to its website. */ printf( esc_html__( 'Theme: %s', 'leitvia' ), '<a href="' . esc_url( $leitvia_theme->get( 'ThemeURI' ) ) . '">' . esc_html( $leitvia_theme->get( 'Name' ) ) . '</a>' ); ?></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

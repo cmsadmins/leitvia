@@ -14,7 +14,7 @@
 <!-- wp:group {"metadata":{"name":"Hero"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|xxl","bottom":"var:preset|spacing|xxl"}}},"backgroundColor":"surface","layout":{"type":"constrained","contentSize":"48rem","justifyContent":"center"}} -->
 <div class="wp-block-group alignfull has-surface-background-color has-background" style="padding-top:var(--wp--preset--spacing--xxl);padding-bottom:var(--wp--preset--spacing--xxl)">
 	<!-- wp:paragraph {"className":"is-style-label","style":{"typography":{"textAlign":"center"}},"textColor":"ink-muted","fontSize":"meta"} -->
-	<p class="has-text-align-center is-style-label has-ink-muted-color has-text-color has-meta-font-size"><?php esc_html_e( 'Issue 14 · Autumn', 'leitvia' ); ?></p>
+	<p class="has-text-align-center is-style-label has-ink-muted-color has-text-color has-meta-font-size"><?php esc_html_e( 'Issue 14, Autumn', 'leitvia' ); ?></p>
 	<!-- /wp:paragraph -->
 	<!-- wp:heading {"level":1,"style":{"typography":{"textAlign":"center"}},"fontSize":"display"} -->
 	<h1 class="wp-block-heading has-text-align-center has-display-font-size"><?php esc_html_e( 'Good work needs time and a clear form.', 'leitvia' ); ?></h1>

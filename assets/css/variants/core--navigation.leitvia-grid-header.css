@@ -1,0 +1,12 @@
+/* From core--navigation.css: loads only when a block carries the class leitvia-grid-header (variant_styles() in inc/styles.php). */
+.leitvia-grid-header a {
+	color: inherit;
+}
+.leitvia-grid-header a:not(:hover, :focus-visible) {
+	text-decoration: none;
+}
+@media (max-width: 599px) {
+	.leitvia-grid-header > * {
+		grid-template-columns: 1fr 1fr;
+	}
+}
