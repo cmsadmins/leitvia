@@ -11,7 +11,7 @@
  */
 
 // post_details(), also where the theme functions are not loaded.
-require_once get_template_directory() . '/inc/post-details.php';
+require_once dirname( __DIR__ ) . '/inc/post-details.php';
 
 /*
  * Plugins hand in block markup through two filters: leitvia_post_aside before the details of the post and

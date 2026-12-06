@@ -1,6 +1,6 @@
 {
 	"$comment": "Machine-readable design contract of the Leitvia theme. Agents read this instead of guessing. Semver: major = removed or renamed role/pattern, minor = added, patch = descriptions. Explained for humans in design.md. A reference checker for compositionRules lives in the Leitvia monorepo and is not shipped with the theme. pageFrames: slots are unordered and may repeat; a page fills them with any number of patterns whose role the slot allows. Patterns with role frame (header, footer, hidden page parts) carry placeholder composition metadata that checks ignore. sectionKinds: what a section does for a page (answer, facts, packages, tiles, steps, faq, related); a pattern names the kinds it fills in provides, a page frame names the kinds it needs in requires (a finding missingSection) and those it advises in recommends (a finding recommendedSection without points). A kind that is a composition role (hook, context, proof, detail, offer, close) is filled by any section of that role. The frame is checked only when the page names it (compose-page, check-composition with frame), so pages without a frame keep their score. A pattern may list in continues the patterns it continues as one section, such as price cards after a row of their parts: next to one of them it repeats no layout and tone.",
-	"contractVersion": "1.13.21",
+	"contractVersion": "1.13.22",
 	"theme": "leitvia",
 	"rules": [
 		"Use only role presets. Never hex, px, custom CSS or !important.",
@@ -1468,6 +1468,37 @@
 			}
 		},
 		{
+			"slug": "leitvia/content-changelog-labels",
+			"title": "Changelog with labels",
+			"description": "Heading and intro above three releases as expandable sections, each titled with version and date; every change starts with a label that says whether it is new, improved or fixed. The latest release is open. Use on product, download or documentation pages.",
+			"area": "content",
+			"useWhen": "Product, download or documentation pages that show what changed in the last few releases and sort each change as new, improved or fixed; without labels take content-changelog.",
+			"composition": {
+				"tone": "surface",
+				"density": "dense",
+				"layout": "list",
+				"weight": "medium",
+				"role": "detail",
+				"width": "reading"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "More than a handful of releases; link to a full changelog page instead of stacking dozens of sections.",
+				"a11y": "Each release is a native details element whose summary names version and date; each change starts with its label as a word in the block style Badge, so its kind never depends on color.",
+				"contentLength": {
+					"heading": [
+						20,
+						50
+					],
+					"text": [
+						80,
+						160
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
 			"slug": "leitvia/content-compare-two",
 			"title": "Compare two options",
 			"description": "Two cards side by side, each with a label, heading, check list and footnote, the right one on an ink background and marked as recommended. Use to explain two modes or editions of a product.",
@@ -1969,6 +2000,40 @@
 			]
 		},
 		{
+			"slug": "leitvia/content-price-list-services",
+			"title": "Price list of services",
+			"description": "Heading and short explanation above services in groups, each group a subheading and a table of service, duration and starting price, with a dated note below. Use for salons, practices, workshops or repair shops whose prices start at an amount and depend on the job.",
+			"area": "content",
+			"useWhen": "Services whose price starts at an amount and depends on the job, such as at a salon, a practice or a repair shop, in two to four groups; prices by volume take content-price-list, plans by features offer-pricing-3.",
+			"composition": {
+				"tone": "surface",
+				"density": "dense",
+				"layout": "list",
+				"weight": "medium",
+				"role": "offer",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "Prices or durations nobody confirmed; never invent them. More than about twenty services; split them over the pages of the services.",
+				"a11y": "Each group is an h3 followed by a table with a caption and a header row; tables scroll sideways as focusable named regions on small screens, so keep the captions. Write from as a word before the price.",
+				"contentLength": {
+					"heading": [
+						20,
+						60
+					],
+					"text": [
+						80,
+						160
+					]
+				},
+				"replacedBy": null
+			},
+			"provides": [
+				"packages"
+			]
+		},
+		{
 			"slug": "leitvia/content-quote",
 			"title": "Large quote",
 			"description": "A single large quotation with its source on a tinted background. Use to let a client, reader or author speak in their own words.",
@@ -2320,6 +2385,37 @@
 					"text": [
 						60,
 						200
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia/content-feature-tabs-program",
+			"title": "Programme as tabs",
+			"description": "Heading and a short lead above one tab per day; each tab lists the sessions of that day with time, title and the people who lead them. Use for the programme of a festival, a conference or a course week. Without JavaScript the days show one below the other.",
+			"area": "content",
+			"useWhen": "Programme of an event, a festival or a course week over two to five days, each day with its sessions, times and the people who lead them.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "list",
+				"weight": "medium",
+				"role": "detail",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "A single day or a handful of sessions, which a plain list shows better; dates that change often belong in entries of a content type.",
+				"a11y": "Each tab names its day; sessions are h3 with their time as text before them. Without JavaScript all days stay readable one below the other.",
+				"contentLength": {
+					"heading": [
+						20,
+						60
+					],
+					"text": [
+						40,
+						140
 					]
 				},
 				"replacedBy": null
@@ -3057,6 +3153,37 @@
 			}
 		},
 		{
+			"slug": "leitvia/hero-centered-soon",
+			"title": "Hero coming soon",
+			"description": "Centered page intro for something that is not open yet: the date as a label, large heading, lead text, a button to the waiting list and a short note on what people will receive. Use as the first section of a page before a launch or an opening.",
+			"area": "hero",
+			"useWhen": "Top of a page before a launch or an opening with a fixed date and a waiting list to link to; once it is open, switch to hero-centered.",
+			"composition": {
+				"tone": "surface",
+				"density": "airy",
+				"layout": "centered",
+				"weight": "heavy",
+				"role": "hook",
+				"width": "reading"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "There is no date yet or no place to collect names; a vague soon without a date loses trust.",
+				"a11y": "Holds the only h1; the date is written out as text, never only as a countdown, and the button names what happens.",
+				"contentLength": {
+					"heading": [
+						25,
+						60
+					],
+					"text": [
+						60,
+						180
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
 			"slug": "leitvia/hero-text",
 			"title": "Hero text",
 			"description": "Page intro without an image at the wide left edge: eyebrow, large heading, lead text and two buttons. Use at the top of a subpage, service or product page that has no photo of its own.",
@@ -3153,6 +3280,45 @@
 						37,
 						31,
 						501
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia/hero-cover-image-facts",
+			"title": "Hero cover image with facts",
+			"description": "Full-width background image with a dark overlay, heading and lead text, a row of three key facts below them and a button. Use for strong visual openings that need a few figures at first sight, such as an event, a destination or a project.",
+			"area": "hero",
+			"useWhen": "Event, destination, project or campaign pages where a calm photo sets the mood and two to four true figures belong in the first view; without figures take hero-cover-image.",
+			"composition": {
+				"tone": "image",
+				"density": "airy",
+				"layout": "full-bleed",
+				"weight": "heavy",
+				"role": "hook",
+				"width": "full"
+			},
+			"images": [
+				{
+					"aspectRatio": "3/2",
+					"displayWidth": "100vw",
+					"recommendedSize": "2400x1600",
+					"count": 1,
+					"source": "inline"
+				}
+			],
+			"docs": {
+				"avoidWhen": "Figures nobody can back up, or a busy photo where the text sits; text on images loses contrast fast.",
+				"a11y": "Holds the only h1; each fact is a value followed by its label in reading order. The ink overlay keeps text contrast, so never lower it; give the cover image empty alt unless it carries information.",
+				"contentLength": {
+					"heading": [
+						25,
+						60
+					],
+					"text": [
+						60,
+						140
 					]
 				},
 				"replacedBy": null
@@ -3286,6 +3452,45 @@
 						37,
 						31,
 						501
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia/hero-split-image-facts",
+			"title": "Hero split with image and facts",
+			"description": "Two-column page intro with heading, lead text, a row of three key facts and buttons next to a tall image. Use when a picture carries the first impression and a few figures back up the promise.",
+			"area": "hero",
+			"useWhen": "Home or service pages where a portrait or product photo stands beside the message and two to four true figures back it up; without figures take hero-split-image.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "split",
+				"weight": "heavy",
+				"role": "hook",
+				"width": "wide"
+			},
+			"images": [
+				{
+					"aspectRatio": "4/5",
+					"displayWidth": "36rem",
+					"recommendedSize": "1200x1500",
+					"count": 1,
+					"source": "inline"
+				}
+			],
+			"docs": {
+				"avoidWhen": "Figures nobody can back up, or the next section is also split on surface.",
+				"a11y": "Holds the only h1; each fact is a value followed by its label in reading order; the image needs alt text when it shows what the page offers, empty alt when it is mood only.",
+				"contentLength": {
+					"heading": [
+						25,
+						60
+					],
+					"text": [
+						80,
+						160
 					]
 				},
 				"replacedBy": null
@@ -3511,6 +3716,31 @@
 			"docs": {
 				"avoidWhen": "Never insert manually; it is hidden from the inserter and owned by a template.",
 				"a11y": "A navigation landmark named Categories around a list of links; the current category or, on the posts index, the link to all posts carries aria-current=\"page\" and is filled. Pills are at least 24 px high.",
+				"contentLength": {
+					"heading": null,
+					"text": null
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia/content-term-chips",
+			"title": "Term chips",
+			"description": "The terms of one taxonomy that have entries, as a row of pill links in a named navigation, led by a link to all entries; the current one is marked. Use above a list of posts or of entries of a content type to let visitors jump to one topic.",
+			"area": "content",
+			"useWhen": "Above a list of posts or of entries of a content type, to jump to one topic: categories by default, another taxonomy with the attribute taxonomy of the categories block, such as a level or a district. Archive and home templates bring their own chips.",
+			"composition": {
+				"tone": "surface",
+				"density": "dense",
+				"layout": "list",
+				"weight": "light",
+				"role": "context",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "Fewer than two terms with entries, or a list that leitvia/query-filter already filters; chips and a filter side by side confuse.",
+				"a11y": "A navigation landmark named Topics around a list of links; the current term or the link to all entries carries aria-current=\"page\" and is filled. Pills are at least 24 px high.",
 				"contentLength": {
 					"heading": null,
 					"text": null
@@ -4034,6 +4264,34 @@
 			}
 		},
 		{
+			"slug": "leitvia/proof-logos-tiers",
+			"title": "Logos in tiers",
+			"description": "Heading above two rows of logos, each led by its own subheading: main partners with larger logos, then partners with smaller ones. Use for sponsors, funders or partners of an event, a club or a project that differ in their level of support.",
+			"area": "proof",
+			"useWhen": "Sponsors, funders or partners of an event, a club or a project with two levels of support and real logos; with one level take proof-logos.",
+			"composition": {
+				"tone": "surface-alt",
+				"density": "regular",
+				"layout": "list",
+				"weight": "light",
+				"role": "proof",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "Invented names, or partners that all count the same; the levels and sizes must match the real agreements.",
+				"a11y": "Each logo is an Icon block that carries the company name as its label, or an Image block with the name as alt; each level is an h3 under the section h2, so the size of a logo is never the only sign of its level.",
+				"contentLength": {
+					"heading": [
+						20,
+						50
+					],
+					"text": null
+				},
+				"replacedBy": null
+			}
+		},
+		{
 			"slug": "leitvia/proof-team",
 			"title": "Team",
 			"description": "Heading and intro above four people with portrait, name and role on one line, four across on wide screens and two by two on narrower ones, never three and one, and a line with a link below them. Use on about or company pages to introduce the people behind the work.",
@@ -4067,6 +4325,45 @@
 					"text": [
 						100,
 						180
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia/proof-team-bio",
+			"title": "Team with bios",
+			"description": "Heading and intro above three people, each with portrait, name, role, two sentences about their work, a phone number and an email link. Use on about, contact or practice pages where visitors pick the person they want to talk to.",
+			"area": "proof",
+			"useWhen": "About, contact or practice pages where visitors choose the person to call or write to; each person needs a real portrait, a direct phone number and an email address. Without direct lines take proof-team.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "grid",
+				"weight": "medium",
+				"role": "proof",
+				"width": "wide"
+			},
+			"images": [
+				{
+					"aspectRatio": "1/1",
+					"displayWidth": "22rem",
+					"recommendedSize": "700x700",
+					"count": 3,
+					"source": "inline"
+				}
+			],
+			"docs": {
+				"avoidWhen": "There are no real portraits or no direct lines; a shared office number belongs in a contact section, not three times in the team.",
+				"a11y": "Names are h3 next to a decorative portrait with empty alt; the phone link shows the number as text and the email link names the person, so each link makes sense on its own.",
+				"contentLength": {
+					"heading": [
+						30,
+						60
+					],
+					"text": [
+						100,
+						200
 					]
 				},
 				"replacedBy": null
@@ -5103,6 +5400,96 @@
 			}
 		},
 		{
+			"slug": "leitvia-studio/content-entry-facts-property",
+			"title": "Property facts",
+			"description": "The facts of a property as a ruled list of label and value: living area, rooms, year built and the date it is available from, each value bound to a field of the content model. Use in the content of a listing page below the introduction.",
+			"area": "content",
+			"useWhen": "Listing page of a property, a flat, a holiday home or another place to rent or buy. Copy the markup into the content of the entry with leitvia/create-content: set each key to your field (number fields for area and rooms, a date for available from) and keep the suffix \" m²\" on the area. It renders as a description list.",
+			"composition": {
+				"tone": "surface",
+				"density": "dense",
+				"layout": "list",
+				"weight": "light",
+				"role": "detail",
+				"width": "reading"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "Pages without an entry of the content model as context; the bound values stay empty there. Energy figures, which need their own labels and units.",
+				"a11y": "Renders as a description list: each label a term, each value its description, in reading order. Keep exactly two paragraphs per row, the label first.",
+				"contentLength": {
+					"heading": null,
+					"text": [
+						1,
+						40
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia-studio/content-location-map",
+			"title": "Location with map",
+			"description": "Heading, address and two short paragraphs on how to get there next to a map of the place, which loads only after the visitor agrees; until then the address and a link to OpenStreetMap stand in its place. Use on contact, visit or about pages of a business with one address.",
+			"area": "content",
+			"useWhen": "Contact, visit or about pages of a business with one address that people come to; set lat, lng, zoom and markers of leitvia/map to the real place and describe the way there in the two paragraphs.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "split",
+				"weight": "medium",
+				"role": "context",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "Several places, which belong as markers in one leitvia/map, or a business without visitors at its address.",
+				"a11y": "Address and the way there are text before the map; the map block saves the place as a list with a link to OpenStreetMap, and the interactive map loads only after consent.",
+				"contentLength": {
+					"heading": [
+						15,
+						50
+					],
+					"text": [
+						80,
+						240
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia-studio/proof-rating-reviews",
+			"title": "Reviews with stars",
+			"description": "Heading and a note on where the reviews come from above three cards, each with stars, the rating as text, a short review and its author, marked up as reviews of one course or product for search engines. Use on the page of a course, product or book that has real reviews.",
+			"area": "proof",
+			"useWhen": "Page of a course, product or book with three real reviews from named people; set itemName and itemType of each leitvia/rating to what was reviewed.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "grid",
+				"weight": "medium",
+				"role": "proof",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "Reviews of the own business, which get no stars in search results, invented or anonymous reviews, or an average without its source.",
+				"a11y": "The stars are hidden from assistive technology and the value is text such as 4.5 out of 5 stars; each card holds review, author and label in reading order under the one h2 of the section.",
+				"contentLength": {
+					"heading": [
+						20,
+						60
+					],
+					"text": [
+						80,
+						200
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
 			"slug": "leitvia-studio/teaser-type-entries",
 			"title": "Entries of a type",
 			"description": "Heading above the latest entries of one post type as a ruled list, each with its linked title, excerpt and a read-more link. Use as the overview of courses, events or other entries of the content model, with their fields in each row.",
@@ -5120,6 +5507,42 @@
 			"docs": {
 				"avoidWhen": "Blog posts; use teaser-posts-list or teaser-posts-grid. Unchanged through compose-page it lists blog posts, not the entries of a type.",
 				"a11y": "Titles are h3 links under the section h2; field values follow their title in reading order. A value that is unclear on its own, such as a bare number, sits in a row with a label such as Free places.",
+				"contentLength": {
+					"heading": [
+						10,
+						40
+					],
+					"text": null
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia-studio/teaser-type-cards-filter",
+			"title": "Entries as cards with filter",
+			"description": "Heading above the entries of one post type as a grid of cards with image, linked title, excerpt and a read-more link, filter chips above the grid and a link to more entries below it. Use as the overview of courses, properties, projects or other entries that visitors narrow down by topic or by a range of values.",
+			"area": "teaser",
+			"useWhen": "Overview page of a post type with many entries that visitors narrow down, such as courses, properties or projects. Build it with leitvia/create-content from this markup: set query.postType to the type and the facets of leitvia/query-filter to its taxonomy (chips) or number fields (range); keep the queryId.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "grid",
+				"weight": "medium",
+				"role": "context",
+				"width": "wide"
+			},
+			"images": [
+				{
+					"aspectRatio": "3/2",
+					"displayWidth": "25rem",
+					"recommendedSize": "900x600",
+					"count": 6,
+					"source": "featured-image"
+				}
+			],
+			"docs": {
+				"avoidWhen": "Fewer than about nine entries, where a filter only hides them (use teaser-type-entries), or entries without featured images. Unchanged through compose-page it lists blog posts.",
+				"a11y": "Filters are links and form controls in the URL and work without JavaScript; the status region announces the count. Titles are h3 links under the section h2, each card ends in a read-more link that names its entry, and Load more moves focus to the first new card.",
 				"contentLength": {
 					"heading": [
 						10,

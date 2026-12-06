@@ -13,7 +13,7 @@
 ?>
 <!-- wp:details -->
 <details class="wp-block-details"><summary><?php esc_html_e( 'Documentation menu', 'leitvia' ); ?></summary>
-	<!-- wp:search {"label":"<?php echo esc_attr__( 'Search documentation', 'leitvia' ); ?>"} /-->
+	<!-- wp:search {"label":"<?php echo esc_attr__( 'Search documentation', 'leitvia' ); ?>","leitviaShortcut":true} /-->
 	<!-- wp:group {"tagName":"nav","fontSize":"meta","ariaLabel":"<?php echo esc_attr__( 'Documentation', 'leitvia' ); ?>"} -->
 	<nav aria-label="<?php echo esc_attr__( 'Documentation', 'leitvia' ); ?>" class="wp-block-group has-meta-font-size">
 		<!-- wp:page-list {"className":"leitvia-docs-pages"} /-->

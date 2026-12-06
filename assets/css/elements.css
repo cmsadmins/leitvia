@@ -19,12 +19,14 @@
  *   (display 7.5rem gives 10rem) for page titles and claims, under the same cap of 12.5vw on narrow windows. It sets
  *   the variable display reads, so a heading in display or without a size takes it; another size class wins. In the
  *   first screen of a page with a button it stays at the capped display (core--buttons.css).
- * - Display headings in columns: a heading in display or display-xl grows no larger than an eighth of its
+ * - Large headings in columns: a heading in display, display-xl or heading-l grows no larger than an eighth of its
  *   column (12.5cqi of a column block, a size container that passes its display size on), so a word of
- *   up to 11 letters ("Leistungen" in display-xl in half a row at 1440 px, "CONSULTING" in caps, about 7em) fits
- *   without breaking inside. Longer words hyphenate by the language of the page (core--group.css). Display headings
- *   never break anywhere for the minimum width of their box (break-word of core columns, anywhere of grids): only a
- *   word that fits no line even hyphenated breaks. Paragraphs in display (numbers) and heading-l keep their size.
+ *   up to 11 letters ("Leistungen" in display-xl in half a row at 1440 px, "CONSULTING" in caps, about 7em,
+ *   "appointment" in heading-l of a large token set in a column of 413 px) fits without breaking inside. Longer words
+ *   hyphenate by the language of the page (lang on html): in a column from 12 letters, 5 on each side, not only from 16
+ *   as h1 and h2 elsewhere (core--group.css), so "Öffnungszeiten" splits with a hyphen instead of inside the word. These headings never break anywhere for the minimum
+ *   width of their box (break-word of core columns, anywhere of grids): only a word that fits no line even hyphenated
+ *   breaks. Paragraphs in display (numbers) and heading-l keep their size.
  * - Addresses in links (an e-mail address or URL as link text, functions.php address_breaks()) break after @ and /
  *   and before a dot, never with a hyphen that would change the address. A paragraph or list item that holds the
  *   address link alone balances its lines, so "hello@" goes over the domain instead of ".de" under it.
@@ -60,16 +62,25 @@ body {
 	line-height: 1.04;
 	letter-spacing: -0.02em;
 }
-/* Only a column that holds a display heading is a container: containment makes a column its own layout, which would
+/* Only a column that holds a large heading is a container: containment makes a column its own layout, which would
    break subgrids (mega menu panels) and the row heights of grids that size by content. Every column around such a
    heading matches, so the size it passes on is always there. */
-.wp-block-column:has(:is(.wp-block-heading, .wp-block-post-title):is(.has-display-font-size, .is-style-display-xl)) {
+.wp-block-column:has(:is(.wp-block-heading, .wp-block-post-title):is(.has-display-font-size, .is-style-display-xl, .has-heading-l-font-size)) {
 	container-type: inline-size;
 	--leitvia-display-column: var(--wp--preset--font-size--display);
 }
-:is(.wp-block-heading, .wp-block-post-title):is(.has-display-font-size, .is-style-display-xl) {
+:is(.wp-block-heading, .wp-block-post-title):is(.has-display-font-size, .is-style-display-xl, .has-heading-l-font-size) {
 	word-break: normal;
 	overflow-wrap: break-word;
+}
+.wp-block-column :is(.wp-block-heading, .wp-block-post-title).has-heading-l-font-size {
+	--wp--preset--font-size--heading-l: min(var(--leitvia-heading-l), 12.5cqi);
+}
+.wp-block-column :is(.wp-block-heading, .wp-block-post-title):is(.has-display-font-size, .is-style-display-xl, .has-heading-l-font-size):not(.is-easy-language *) {
+	hyphens: auto;
+	hyphenate-limit-chars: 12 5 5;
+	-webkit-hyphenate-limit-before: 5;
+	-webkit-hyphenate-limit-after: 5;
 }
 .wp-block-column :is(.wp-block-heading, .wp-block-post-title):is(.has-display-font-size, .is-style-display-xl) {
 	--wp--preset--font-size--display: min(var(--leitvia-display-column), 12.5cqi);

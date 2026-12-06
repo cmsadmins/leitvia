@@ -559,6 +559,12 @@ html {
  * presets to its animated ground and line and its children get the colors of the page back (--leitvia-stage-*); the
  * cover makes room with its inner container, since its padding stands in its style attribute.
  */
+/* The header over the stage stays above it where it does not stick (up to 320 px, at a large zoom): without a position
+ * the cover after it would paint over logo and menu button (WCAG 1.4.10). Sticking wins through its weight. */
+:where(.wp-site-blocks > header:has(> .is-style-overlay-header)) {
+	position: relative;
+	z-index: 60;
+}
 @property --leitvia-header-ground {
 	syntax: "<color>";
 	inherits: false;

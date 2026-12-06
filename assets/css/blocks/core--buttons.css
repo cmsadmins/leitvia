@@ -12,6 +12,10 @@
 		display: none;
 	}
 }
+/* The button keeps one line; when the row gets tight, the menu items give way (Studio switches them to the menu button). */
+.is-style-header-action .wp-block-button__link {
+	white-space: nowrap;
+}
 @media (max-width: 599.98px) {
 	:has(> nav > .wp-block-navigation__responsive-container-open) > .is-style-header-action {
 		display: none;

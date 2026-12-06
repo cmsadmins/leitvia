@@ -11,7 +11,7 @@
  */
 
 // post_details(), also where the theme functions are not loaded.
-require_once get_template_directory() . '/inc/post-details.php';
+require_once dirname( __DIR__ ) . '/inc/post-details.php';
 
 /*
  * The post date block has no label attribute. A separate "Updated" paragraph would stay visible on posts that were

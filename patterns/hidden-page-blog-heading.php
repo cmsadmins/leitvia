@@ -17,7 +17,13 @@ $leitvia_posts_page = get_option( 'page_for_posts' ) ? get_post( (int) get_optio
 $leitvia_blog_title = $leitvia_posts_page ? get_the_title( $leitvia_posts_page ) : '';
 $leitvia_blog_lead  = $leitvia_posts_page && has_excerpt( $leitvia_posts_page ) ? get_the_excerpt( $leitvia_posts_page ) : '';
 $leitvia_blog_intro = '';
-if ( $leitvia_posts_page && 'publish' === $leitvia_posts_page->post_status && ! post_password_required( $leitvia_posts_page ) ) {
+// A list of one post type without an archive (?post_type=) is no blog: its name is the heading, no posts page speaks for it.
+// The theme's functions.php is missing where the patterns are read while another theme runs (Studio, tests).
+$leitvia_listed = function_exists( 'Leitvia\listed_post_type' ) ? \Leitvia\listed_post_type() : null;
+if ( $leitvia_listed ) {
+	$leitvia_blog_title = $leitvia_listed->labels->name;
+	$leitvia_blog_lead  = '';
+} elseif ( $leitvia_posts_page && 'publish' === $leitvia_posts_page->post_status && ! post_password_required( $leitvia_posts_page ) ) {
 	$leitvia_blog_image = (int) get_post_thumbnail_id( $leitvia_posts_page );
 	if ( $leitvia_blog_image ) {
 		$leitvia_blog_intro = sprintf(

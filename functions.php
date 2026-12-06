@@ -1233,12 +1233,22 @@ function category_chips_all( string $html, array $block ): string {
 	if ( ! in_array( 'is-style-chips', explode( ' ', $block['attrs']['className'] ?? '' ), true ) ) {
 		return $html;
 	}
-	$page = (int) get_option( 'page_for_posts' );
-	$url  = $page ? get_permalink( $page ) : ( 'posts' === get_option( 'show_on_front' ) ? home_url( '/' ) : '' );
+	// The block lists the terms of another taxonomy (patterns/content-term-chips.php): then "All" leads to the archive of
+	// its post type, if that type has one.
+	$taxonomy = (string) ( $block['attrs']['taxonomy'] ?? 'category' );
+	if ( 'category' === $taxonomy ) {
+		$page    = (int) get_option( 'page_for_posts' );
+		$url     = $page ? get_permalink( $page ) : ( 'posts' === get_option( 'show_on_front' ) ? home_url( '/' ) : '' );
+		$current = is_home();
+	} else {
+		$type    = (string) ( get_taxonomy( $taxonomy )->object_type[0] ?? '' );
+		$url     = '' === $type ? '' : (string) get_post_type_archive_link( $type );
+		$current = '' !== $type && is_post_type_archive( $type );
+	}
 	$item = ! $url ? '' : sprintf(
 		'<li class="cat-item"><a href="%1$s"%2$s>%3$s</a></li>',
 		esc_url( $url ),
-		is_home() ? ' aria-current="page"' : '',
+		$current ? ' aria-current="page"' : '',
 		esc_html_x( 'All', 'all post categories', 'leitvia' )
 	);
 	// A site with dozens of categories would fill the screen with chips before the first post: from thirteen on, the
@@ -1246,7 +1256,7 @@ function category_chips_all( string $html, array $block ): string {
 	if ( substr_count( $html, '<li' ) > 12 && ! str_contains( $html, 'class="children"' ) ) {
 		$terms = get_terms(
 			array(
-				'taxonomy' => 'category',
+				'taxonomy' => $taxonomy,
 				'orderby'  => 'count',
 				'order'    => 'DESC',
 				'number'   => 12,
@@ -1852,6 +1862,35 @@ function without_soft_hyphens( $text ) {
 }
 add_filter( 'document_title', __NAMESPACE__ . '\without_soft_hyphens' );
 add_filter( 'the_title_rss', __NAMESPACE__ . '\without_soft_hyphens' );
+
+/**
+ * The public post type whose entries a request lists without an archive of its own (has_archive off): WordPress shows
+ * such a list as the posts index, so heading and document title would read "Latest writing" or stay empty. Null on
+ * every other request.
+ */
+function listed_post_type(): ?\WP_Post_Type {
+	$type = is_home() ? get_query_var( 'post_type' ) : '';
+	if ( ! is_string( $type ) || '' === $type || 'post' === $type ) {
+		return null;
+	}
+	$object = get_post_type_object( $type );
+	return $object && $object->public && '' !== (string) $object->labels->name ? $object : null;
+}
+
+/**
+ * The title of the document of such a list is the name of the post type.
+ *
+ * @param array<string, string> $parts Parts of the title.
+ * @return array<string, string>
+ */
+function listed_post_type_title( array $parts ): array {
+	$object = listed_post_type();
+	if ( $object ) {
+		$parts['title'] = $object->labels->name;
+	}
+	return $parts;
+}
+add_filter( 'document_title_parts', __NAMESPACE__ . '\listed_post_type_title' );
 
 /**
  * Breadcrumb labels without soft hyphens, see without_soft_hyphens().

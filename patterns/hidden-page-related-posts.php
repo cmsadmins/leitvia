@@ -12,7 +12,7 @@
  */
 
 // post_details(), also where the theme functions are not loaded.
-require_once get_template_directory() . '/inc/post-details.php';
+require_once dirname( __DIR__ ) . '/inc/post-details.php';
 
 ?>
 <!-- wp:query {"queryId":101,"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"ignore","inherit":false,"excludeCurrent":true},"namespace":"leitvia/related-posts","metadata":{"name":"Related posts"},"align":"wide","layout":{"type":"default"}} -->

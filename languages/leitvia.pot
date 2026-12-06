@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Leitvia 1.2.71\n"
+"Project-Id-Version: Leitvia 1.2.72\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/leitvia\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -185,11 +185,11 @@ msgstr ""
 msgid "Leitvia"
 msgstr ""
 
-#: functions.php patterns/proof-logos.php
+#: functions.php patterns/proof-logos-tiers.php patterns/proof-logos.php
 msgid "Tervane"
 msgstr ""
 
-#: functions.php patterns/proof-logos.php
+#: functions.php patterns/proof-logos-tiers.php patterns/proof-logos.php
 msgid "Kolmar Works"
 msgstr ""
 
@@ -197,11 +197,11 @@ msgstr ""
 msgid "Brinnel & Co"
 msgstr ""
 
-#: functions.php patterns/proof-logos.php
+#: functions.php patterns/proof-logos-tiers.php patterns/proof-logos.php
 msgid "Halvera"
 msgstr ""
 
-#: functions.php patterns/proof-logos.php
+#: functions.php patterns/proof-logos-tiers.php patterns/proof-logos.php
 msgid "Marlow Fenn"
 msgstr ""
 
@@ -351,7 +351,7 @@ msgid "Building for a client in a specific trade?"
 msgstr ""
 
 #: inc/getting-started.php
-msgid "Leitvia Pro adds eight industry kits with their own texts and images: medical practice, trades, law firm, restaurant, association, public authority, publisher and software."
+msgid "Leitvia Pro adds twelve industry kits with their own texts and images: medical practice, trades, law firm, restaurant, association, public authority, publisher, software, salon, events, real estate and portfolio."
 msgstr ""
 
 #: inc/getting-started.php
@@ -378,7 +378,7 @@ msgstr ""
 msgid "A site of five to ten pages costs a fixed price that we name after a first call, and it goes live within four to six weeks."
 msgstr ""
 
-#: patterns/content-answer-facts.php patterns/hidden-page-shop-filters.php
+#: patterns/content-answer-facts.php patterns/content-price-list-services.php patterns/hidden-page-shop-filters.php
 msgid "Price"
 msgstr ""
 
@@ -386,7 +386,7 @@ msgstr ""
 msgid "Fixed price after the first call"
 msgstr ""
 
-#: patterns/content-answer-facts.php
+#: patterns/content-answer-facts.php patterns/content-price-list-services.php
 msgid "Duration"
 msgstr ""
 
@@ -444,7 +444,7 @@ msgstr ""
 msgid "The result is calmer to read and easier to keep up to date, because each part has a reason to be there."
 msgstr ""
 
-#: patterns/content-asymmetric.php patterns/content-gallery.php patterns/content-photo-collage.php patterns/content-steps-images.php patterns/content-text-figures.php patterns/hero-split-image.php patterns/hero-teaser-trio.php
+#: patterns/content-asymmetric.php patterns/content-gallery.php patterns/content-photo-collage.php patterns/content-steps-images.php patterns/content-text-figures.php patterns/hero-split-image-facts.php patterns/hero-split-image.php patterns/hero-teaser-trio.php
 msgid "Illustration of a green arched doorway beneath a terracotta sun"
 msgstr ""
 
@@ -502,16 +502,86 @@ msgctxt "Pattern description"
 msgid "Edge-to-edge image under a dark overlay with one short statement and a supporting line. Use as a pause between text-heavy sections; it counts as a break in the composition rules."
 msgstr ""
 
-#: patterns/content-changelog.php patterns/footer-mega.php
-msgid "Changelog"
-msgstr ""
-
-#: patterns/content-changelog.php
+#: patterns/content-changelog-labels.php patterns/content-changelog.php
 msgid "What changed in the last three releases"
 msgstr ""
 
-#: patterns/content-changelog.php
+#: patterns/content-changelog-labels.php patterns/content-changelog.php
 msgid "Every release is tested on the two latest WordPress versions before it ships. Updates install themselves unless you turn that off."
+msgstr ""
+
+#: patterns/content-changelog-labels.php
+msgid "Version 2.4.0, 8 October 2026"
+msgstr ""
+
+#: patterns/content-changelog-labels.php
+msgid "New"
+msgstr ""
+
+#: patterns/content-changelog-labels.php
+msgid "Database load check for sites with more than 50,000 posts."
+msgstr ""
+
+#: patterns/content-changelog-labels.php
+msgid "Improved"
+msgstr ""
+
+#: patterns/content-changelog-labels.php
+msgid "Weekly reports now group findings by page instead of by check."
+msgstr ""
+
+#: patterns/content-changelog-labels.php
+msgid "Fixed"
+msgstr ""
+
+#: patterns/content-changelog-labels.php
+msgid "Certificate warnings for domains with an uppercase letter in the name."
+msgstr ""
+
+#: patterns/content-changelog-labels.php
+msgid "Version 2.3.2, 17 September 2026"
+msgstr ""
+
+#: patterns/content-changelog-labels.php
+msgid "Uptime alerts sent twice when two regions failed in the same minute."
+msgstr ""
+
+#: patterns/content-changelog-labels.php
+msgid "Report links that opened the dashboard of the wrong site in multisite networks."
+msgstr ""
+
+#: patterns/content-changelog-labels.php
+msgid "Version 2.3.0, 2 September 2026"
+msgstr ""
+
+#: patterns/content-changelog-labels.php
+msgid "Reports with your own logo for the Agency plan."
+msgstr ""
+
+#: patterns/content-changelog-labels.php
+msgid "A filter to leave staging domains out of every check."
+msgstr ""
+
+#: patterns/content-changelog-labels.php
+msgid "The image weight check ignores images below 20 kilobytes."
+msgstr ""
+
+#: patterns/content-changelog-labels.php patterns/content-changelog.php
+msgid "Read the full changelog"
+msgstr ""
+
+#: patterns/content-changelog-labels.php
+msgctxt "Pattern title"
+msgid "Changelog with labels"
+msgstr ""
+
+#: patterns/content-changelog-labels.php
+msgctxt "Pattern description"
+msgid "Heading and intro above three releases as expandable sections, each titled with version and date; every change starts with a label that says whether it is new, improved or fixed. The latest release is open. Use on product, download or documentation pages."
+msgstr ""
+
+#: patterns/content-changelog.php patterns/footer-mega.php
+msgid "Changelog"
 msgstr ""
 
 #: patterns/content-changelog.php
@@ -568,10 +638,6 @@ msgstr ""
 
 #: patterns/content-changelog.php
 msgid "image weight check ignores images below 20 kilobytes."
-msgstr ""
-
-#: patterns/content-changelog.php
-msgid "Read the full changelog"
 msgstr ""
 
 #: patterns/content-changelog.php
@@ -1082,6 +1148,136 @@ msgctxt "Pattern description"
 msgid "Heading and lead text above six tiles, each with a short title and description. Use to list services, features or principles at a glance."
 msgstr ""
 
+#: patterns/content-feature-tabs-program.php
+msgid "Three days of talks, workshops and walks"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "All sessions take place in the old print hall unless the session says otherwise. Pick a day to see its programme."
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Thursday 4 June"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Friday 5 June"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Saturday 6 June"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "9:30"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Opening: what changed in a year of small newsrooms"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Mira Castell, festival director"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "11:00"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Workshop: fact-checking with public records"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Jonas Weidt, data reporter"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "14:30"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Panel: paying for local news without a paywall"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Ana Ribeiro, Tom Hale and Yusuf Demir"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Talk: newsletters that people open on Monday"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Clara Nyberg, editor"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Workshop: audio stories on a phone budget"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Felix Brandt, producer"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "16:00"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Readers ask, editors answer"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Open session with the editors of four local papers"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "10:00"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Walk: the river district with its reporters"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Meeting point at the main entrance"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "13:00"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Talk: covering the council without the jargon"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Priya Lal, political reporter"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "15:30"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Closing and awards"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgid "Mira Castell and the jury"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgctxt "Pattern title"
+msgid "Programme as tabs"
+msgstr ""
+
+#: patterns/content-feature-tabs-program.php
+msgctxt "Pattern description"
+msgid "Heading and a short lead above one tab per day; each tab lists the sessions of that day with time, title and the people who lead them. Use for the programme of a festival, a conference or a course week. Without JavaScript the days show one below the other."
+msgstr ""
+
 #: patterns/content-feature-tabs.php
 msgid "Everything your site needs, screen by screen."
 msgstr ""
@@ -1354,6 +1550,144 @@ msgctxt "Pattern description"
 msgid "Three to five photos set off against each other and overlapping a little next to an eyebrow, a heading, a short lead, a paragraph and a button. On phones the photos stand in two offset columns without overlap. Use for people, trips and groups with several photos; switch the columns to the block style Media right to put the photos on the right."
 msgstr ""
 
+#: patterns/content-price-list-services.php
+msgid "Prices and how long each service takes"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "Each price is where a service starts. Long or thick hair takes more time, and we tell you the final price before we begin."
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "Cuts"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "Service"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "Wash, cut and blow-dry"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "60 min"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "from €48"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "Dry cut"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "30 min"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "from €32"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "Children up to 12"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "from €22"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "Cuts, prices including VAT"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "Colour"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "Root colour"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "90 min"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "from €65"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "Full colour"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "120 min"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "from €85"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "Balayage with toner"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "180 min"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "from €140"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "Colour, prices including VAT"
+msgstr ""
+
+#: patterns/content-price-list-services.php patterns/offer-pricing-3.php patterns/teaser-pictogram-list.php
+msgid "Care"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "Gloss treatment"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "from €25"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "Scalp treatment with massage"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "45 min"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "from €38"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "Care, prices including VAT"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgid "Prices in euros including VAT, as of 1 November 2026. Appointments cancelled less than 24 hours ahead are charged at half the price."
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgctxt "Pattern title"
+msgid "Price list of services"
+msgstr ""
+
+#: patterns/content-price-list-services.php
+msgctxt "Pattern description"
+msgid "Heading and short explanation above services in groups, each group a subheading and a table of service, duration and starting price, with a dated note below. Use for salons, practices, workshops or repair shops whose prices start at an amount and depend on the job."
+msgstr ""
+
 #: patterns/content-price-list.php
 msgid "The more sites you add, the less each one costs."
 msgstr ""
@@ -1508,19 +1842,19 @@ msgstr ""
 msgid "Figures from our own project records, updated every January."
 msgstr ""
 
-#: patterns/content-stats.php
+#: patterns/content-stats.php patterns/hero-split-image-facts.php
 msgid "14"
 msgstr ""
 
-#: patterns/content-stats.php
+#: patterns/content-stats.php patterns/hero-split-image-facts.php
 msgid "Years in practice"
 msgstr ""
 
-#: patterns/content-stats.php
+#: patterns/content-stats.php patterns/hero-split-image-facts.php
 msgid "120+"
 msgstr ""
 
-#: patterns/content-stats.php
+#: patterns/content-stats.php patterns/hero-split-image-facts.php
 msgid "Sites launched"
 msgstr ""
 
@@ -1604,6 +1938,20 @@ msgstr ""
 #: patterns/content-steps.php
 msgctxt "Pattern description"
 msgid "Heading above four numbered steps, each with a title and a short description, four across on wide screens and two by two on narrower ones, never three and one. Use to explain a process, an onboarding path or how a service works."
+msgstr ""
+
+#: patterns/content-term-chips.php
+msgid "Topics"
+msgstr ""
+
+#: patterns/content-term-chips.php
+msgctxt "Pattern title"
+msgid "Term chips"
+msgstr ""
+
+#: patterns/content-term-chips.php
+msgctxt "Pattern description"
+msgid "The terms of one taxonomy that have entries, as a row of pill links in a named navigation, led by a link to all entries; the current one is marked. Use above a list of posts or of entries of a content type to let visitors jump to one topic."
 msgstr ""
 
 #: patterns/content-text-figures.php
@@ -2174,7 +2522,7 @@ msgstr ""
 msgid "Press"
 msgstr ""
 
-#: patterns/footer-mega.php
+#: patterns/footer-mega.php patterns/proof-logos-tiers.php
 msgid "Partners"
 msgstr ""
 
@@ -2286,7 +2634,7 @@ msgstr ""
 msgid "Message"
 msgstr ""
 
-#: patterns/header-grid.php
+#: patterns/header-grid.php patterns/proof-team-bio.php
 msgid "Phone"
 msgstr ""
 
@@ -2416,6 +2764,36 @@ msgctxt "Pattern description"
 msgid "A slim dark service bar with opening hours, a phone number and one link above the header with site logo, title, the main navigation and one button."
 msgstr ""
 
+#: patterns/hero-centered-soon.php
+msgid "Opening on 6 March 2027"
+msgstr ""
+
+#: patterns/hero-centered-soon.php
+msgid "Bread, coffee and a long table on Mill Street."
+msgstr ""
+
+#: patterns/hero-centered-soon.php
+msgid "The oven is being built right now. Put your name on the list and we will send you the opening hours and an invitation to the tasting the evening before."
+msgstr ""
+
+#: patterns/hero-centered-soon.php
+msgid "Join the waiting list"
+msgstr ""
+
+#: patterns/hero-centered-soon.php
+msgid "Two emails in total: one with the date of the tasting, one on opening day."
+msgstr ""
+
+#: patterns/hero-centered-soon.php
+msgctxt "Pattern title"
+msgid "Hero coming soon"
+msgstr ""
+
+#: patterns/hero-centered-soon.php
+msgctxt "Pattern description"
+msgid "Centered page intro for something that is not open yet: the date as a label, large heading, lead text, a button to the waiting list and a short note on what people will receive. Use as the first section of a page before a launch or an opening."
+msgstr ""
+
 #: patterns/hero-centered.php
 msgid "Issue 14 · Autumn"
 msgstr ""
@@ -2442,16 +2820,54 @@ msgctxt "Pattern description"
 msgid "Centered page intro with eyebrow, large heading, lead text and two buttons. Use at the top of landing pages."
 msgstr ""
 
-#: patterns/hero-cover-image.php
-msgid "Stories from the places between cities."
+#: patterns/hero-cover-image-facts.php
+msgid "Walking the old salt road, one town at a time."
 msgstr ""
 
-#: patterns/hero-cover-image.php
+#: patterns/hero-cover-image-facts.php patterns/hero-cover-image.php
 msgid "A travel journal about small towns, long walks and the people who keep them going."
 msgstr ""
 
-#: patterns/hero-cover-image.php
+#: patterns/hero-cover-image-facts.php
+msgid "38"
+msgstr ""
+
+#: patterns/hero-cover-image-facts.php
+msgid "Small towns visited"
+msgstr ""
+
+#: patterns/hero-cover-image-facts.php
+msgid "1,240 km"
+msgstr ""
+
+#: patterns/hero-cover-image-facts.php
+msgid "Walked between them"
+msgstr ""
+
+#: patterns/hero-cover-image-facts.php
+msgid "6"
+msgstr ""
+
+#: patterns/hero-cover-image-facts.php
+msgid "Countries so far"
+msgstr ""
+
+#: patterns/hero-cover-image-facts.php patterns/hero-cover-image.php
 msgid "Start reading the journal"
+msgstr ""
+
+#: patterns/hero-cover-image-facts.php
+msgctxt "Pattern title"
+msgid "Hero cover image with facts"
+msgstr ""
+
+#: patterns/hero-cover-image-facts.php
+msgctxt "Pattern description"
+msgid "Full-width background image with a dark overlay, heading and lead text, a row of three key facts below them and a button. Use for strong visual openings that need a few figures at first sight, such as an event, a destination or a project."
+msgstr ""
+
+#: patterns/hero-cover-image.php
+msgid "Stories from the places between cities."
 msgstr ""
 
 #: patterns/hero-cover-image.php
@@ -2498,11 +2914,11 @@ msgctxt "Pattern description"
 msgid "Magazine-style article opening with category and date, a wide headline, a lead paragraph and a byline. Use at the top of long reads and features."
 msgstr ""
 
-#: patterns/hero-overlap.php patterns/hero-split-image.php
+#: patterns/hero-overlap.php patterns/hero-split-image-facts.php patterns/hero-split-image.php
 msgid "Brand and digital studio"
 msgstr ""
 
-#: patterns/hero-overlap.php patterns/hero-split-image.php
+#: patterns/hero-overlap.php patterns/hero-split-image-facts.php patterns/hero-split-image.php
 msgid "Websites built to stay useful for years."
 msgstr ""
 
@@ -2510,7 +2926,7 @@ msgstr ""
 msgid "Strategy, design and development from one small team, for publishers, schools and independent companies."
 msgstr ""
 
-#: patterns/hero-overlap.php patterns/hero-split-image.php
+#: patterns/hero-overlap.php patterns/hero-split-image-facts.php patterns/hero-split-image.php
 msgid "See selected work"
 msgstr ""
 
@@ -2566,12 +2982,30 @@ msgctxt "Pattern description"
 msgid "Page intro that leads with search: a large heading, a wide search field with a visible label, a short lead and up to three buttons to the pages most people open first. Use at the top of documentation, help centers and knowledge bases."
 msgstr ""
 
-#: patterns/hero-split-image.php
+#: patterns/hero-split-image-facts.php patterns/hero-split-image.php
 msgid "Strategy, design and development from one small team. We work with publishers, schools and independent companies that care about the details."
 msgstr ""
 
-#: patterns/hero-split-image.php
+#: patterns/hero-split-image-facts.php
+msgid "9 of 10"
+msgstr ""
+
+#: patterns/hero-split-image-facts.php
+msgid "Clients still with us after three years"
+msgstr ""
+
+#: patterns/hero-split-image-facts.php patterns/hero-split-image.php
 msgid "Start a project with us"
+msgstr ""
+
+#: patterns/hero-split-image-facts.php
+msgctxt "Pattern title"
+msgid "Hero split with image and facts"
+msgstr ""
+
+#: patterns/hero-split-image-facts.php
+msgctxt "Pattern description"
+msgid "Two-column page intro with heading, lead text, a row of three key facts and buttons next to a tall image. Use when a picture carries the first impression and a few figures back up the promise."
 msgstr ""
 
 #: patterns/hero-split-image.php
@@ -3059,10 +3493,6 @@ msgstr ""
 msgid "For small teams"
 msgstr ""
 
-#: patterns/offer-pricing-3.php patterns/teaser-pictogram-list.php
-msgid "Care"
-msgstr ""
-
 #: patterns/offer-pricing-3.php
 msgid "€290"
 msgstr ""
@@ -3243,12 +3673,30 @@ msgctxt "Pattern description"
 msgid "Template for an accessibility statement with the details BITV 2.0 and the European Accessibility Act ask for: scope, compliance status, content that is not accessible, how the statement was prepared, feedback contact and enforcement procedure. Replace every text in square brackets before publishing."
 msgstr ""
 
-#: patterns/proof-logos.php
-msgid "Trusted by teams at"
+#: patterns/proof-logos-tiers.php
+msgid "This season is made possible by"
+msgstr ""
+
+#: patterns/proof-logos-tiers.php
+msgid "Main partners"
+msgstr ""
+
+#: patterns/proof-logos-tiers.php patterns/proof-logos.php
+msgid "Brinnel and Co"
+msgstr ""
+
+#: patterns/proof-logos-tiers.php
+msgctxt "Pattern title"
+msgid "Logos in tiers"
+msgstr ""
+
+#: patterns/proof-logos-tiers.php
+msgctxt "Pattern description"
+msgid "Heading above two rows of logos, each led by its own subheading: main partners with larger logos, then partners with smaller ones. Use for sponsors, funders or partners of an event, a club or a project that differ in their level of support."
 msgstr ""
 
 #: patterns/proof-logos.php
-msgid "Brinnel and Co"
+msgid "Trusted by teams at"
 msgstr ""
 
 #: patterns/proof-logos.php
@@ -3261,6 +3709,108 @@ msgctxt "Pattern description"
 msgid "A small label next to a row of five client logos on a tinted band. Use as a quiet pause between larger sections, for example right after the hero."
 msgstr ""
 
+#: patterns/proof-team-bio.php
+msgid "Talk to the person who does the work."
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgid "Each of us has a direct line. Call in the mornings, or write and expect an answer the same working day."
+msgstr ""
+
+#: patterns/proof-team-bio.php patterns/proof-team.php
+msgid "Lea Marwitz"
+msgstr ""
+
+#: patterns/proof-team-bio.php patterns/proof-team.php
+msgid "Founder and strategy lead"
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgid "Lea runs the first workshop of every project and keeps the scope honest. Before the studio she planned content for a public broadcaster for nine years."
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgid "+442079460321"
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgid "+44 20 7946 0321"
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgid "lea@example.com"
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgid "Write to Lea"
+msgstr ""
+
+#: patterns/proof-team-bio.php patterns/proof-team.php
+msgid "Daniel Okafor"
+msgstr ""
+
+#: patterns/proof-team-bio.php patterns/proof-team.php
+msgid "Lead engineer"
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgid "Daniel builds the sites and answers the calls when something breaks. He cares about pages that load fast on an old phone."
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgid "+442079460322"
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgid "+44 20 7946 0322"
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgid "daniel@example.com"
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgid "Write to Daniel"
+msgstr ""
+
+#: patterns/proof-team-bio.php patterns/proof-team.php
+msgid "Sofie Brandauer"
+msgstr ""
+
+#: patterns/proof-team-bio.php patterns/proof-team.php
+msgid "Editorial designer"
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgid "Sofie turns long texts into pages people finish reading. She also trains client teams to keep the layouts tidy after launch."
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgid "+442079460323"
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgid "+44 20 7946 0323"
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgid "sofie@example.com"
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgid "Write to Sofie"
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgctxt "Pattern title"
+msgid "Team with bios"
+msgstr ""
+
+#: patterns/proof-team-bio.php
+msgctxt "Pattern description"
+msgid "Heading and intro above three people, each with portrait, name, role, two sentences about their work, a phone number and an email link. Use on about, contact or practice pages where visitors pick the person they want to talk to."
+msgstr ""
+
 #: patterns/proof-team.php
 msgid "The studio"
 msgstr ""
@@ -3271,30 +3821,6 @@ msgstr ""
 
 #: patterns/proof-team.php
 msgid "The people in your first call are the people who build your site. Between us we cover strategy, editorial design, engineering and plain-language writing."
-msgstr ""
-
-#: patterns/proof-team.php
-msgid "Lea Marwitz"
-msgstr ""
-
-#: patterns/proof-team.php
-msgid "Founder and strategy lead"
-msgstr ""
-
-#: patterns/proof-team.php
-msgid "Daniel Okafor"
-msgstr ""
-
-#: patterns/proof-team.php
-msgid "Lead engineer"
-msgstr ""
-
-#: patterns/proof-team.php
-msgid "Sofie Brandauer"
-msgstr ""
-
-#: patterns/proof-team.php
-msgid "Editorial designer"
 msgstr ""
 
 #: patterns/proof-team.php
@@ -4006,7 +4532,7 @@ msgid "https://leitvia.com"
 msgstr ""
 
 #: style.css
-msgid "Leitvia is an accessible block theme for full site editing, built on semantic design tokens. 90 patterns, 21 templates and 6 style variations cover blogs, magazines, company sites and WooCommerce shops. Built to meet WCAG 2.2 AA, and it loads nothing from other servers: fonts and images ship with the theme. Patterns use roles instead of fixed values, so editors and AI agents can change the whole design without breaking layout or contrast."
+msgid "Leitvia is an accessible block theme for full site editing, built on semantic design tokens. 99 patterns, 21 templates and 6 style variations cover blogs, magazines, company sites and WooCommerce shops. Built to meet WCAG 2.2 AA, and it loads nothing from other servers: fonts and images ship with the theme. Patterns use roles instead of fixed values, so editors and AI agents can change the whole design without breaking layout or contrast."
 msgstr ""
 
 #: style.css

@@ -121,7 +121,7 @@ function render_getting_started_page(): void {
 			<li><a href="<?php echo esc_url( $german ? 'https://leitvia.com/de/doku/erste-schritte/' : 'https://leitvia.com/docs/getting-started/' ); ?>"><?php esc_html_e( 'Read the getting started guide', 'leitvia' ); ?></a></li>
 		</ul>
 		<h2><?php esc_html_e( 'Building for a client in a specific trade?', 'leitvia' ); ?></h2>
-		<p><?php esc_html_e( 'Leitvia Pro adds eight industry kits with their own texts and images: medical practice, trades, law firm, restaurant, association, public authority, publisher and software.', 'leitvia' ); ?>
+		<p><?php esc_html_e( 'Leitvia Pro adds twelve industry kits with their own texts and images: medical practice, trades, law firm, restaurant, association, public authority, publisher, software, salon, events, real estate and portfolio.', 'leitvia' ); ?>
 		<a href="<?php echo esc_url( $german ? 'https://leitvia.com/de/preise/' : 'https://leitvia.com/pricing/' ); ?>"><?php esc_html_e( 'See Leitvia Pro', 'leitvia' ); ?></a></p>
 	</div>
 	<?php

@@ -188,11 +188,47 @@
 	display: none;
 }
 /* Button, phone and the other links of the bar stay at the bottom of the open menu while a long menu scrolls. */
+/* Above the panels and submenus of the list (z-index 2 of core and Studio, which counts in a flex item), and its ground
+ * from edge to edge of the overlay (a shadow as wide as the window, cut to its own height), so no text of the list
+ * shows through or beside it while the list scrolls below. */
 .is-menu-open .leitvia-overlay-end {
 	position: sticky;
+	z-index: 3;
 	bottom: 0;
+	align-self: stretch;
 	padding-block: var(--wp--preset--spacing--s);
 	background-color: var(--wp--preset--color--surface);
+	box-shadow: 0 0 0 100vmax var(--wp--preset--color--surface);
+	clip-path: inset(0 -100vmax);
+}
+/* The focus scrolls into view whole, ring included: 0.5rem below the top or the close button and above the foot
+ * (WCAG 2.4.11); Studio measures the height of the foot, 14rem holds button and bar. */
+.is-menu-open {
+	scroll-padding-block: 0.5rem;
+}
+.is-menu-open:has(.wp-block-navigation-overlay-close) {
+	scroll-padding-block-start: 3.25rem;
+}
+.is-menu-open:has(.leitvia-overlay-end) {
+	scroll-padding-block-end: calc(var(--leitvia-overlay-end-height, 14rem) + 0.5rem);
+}
+/* The row with the close button of an overlay part stays at the top while the list scrolls, on the ground of the part,
+ * so it is always one tap away. */
+.is-menu-open :has(> .wp-block-navigation-overlay-close) {
+	position: sticky;
+	top: 0;
+	z-index: 3;
+	background-color: inherit;
+}
+/* In a low window (a phone across, 400 % zoom) a fixed foot would leave too little room for the list: it stands at its
+ * end instead. */
+@media (max-height: 40rem) {
+	.is-menu-open .leitvia-overlay-end {
+		position: static;
+	}
+	.is-menu-open:has(.leitvia-overlay-end) {
+		scroll-padding-block-end: 0.5rem;
+	}
 }
 /* The button centred like the bar below it; the buttons block starts its row at the start edge. */
 .leitvia-overlay-action {
@@ -250,8 +286,18 @@
 	font-family: var(--wp--preset--font-family--ui);
 	font-size: 0.8125rem;
 	font-weight: 600;
-	letter-spacing: 0.08em;
+	letter-spacing: var(--leitvia-caps-spacing, 0.08em);
 	text-transform: uppercase;
+}
+/* Below 80rem a row of capitals tightens its spacing and the gaps between the items before it runs out of room; a gap of
+ * 1.125rem keeps the 24 px target of a chevron of Studio free. */
+@media (max-width: 79.99rem) {
+	.is-style-uppercase {
+		--leitvia-caps-spacing: 0.04em;
+	}
+	.wp-block-navigation.is-style-uppercase .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container {
+		column-gap: max(var(--wp--preset--spacing--s), 1.125rem);
+	}
 }
 .wp-block-navigation.is-style-uppercase .is-menu-open .wp-block-navigation-item__content {
 	font-size: inherit;
