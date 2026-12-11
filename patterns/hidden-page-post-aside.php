@@ -19,7 +19,8 @@ require_once dirname( __DIR__ ) . '/inc/post-details.php';
  * an ad slot), empty by default. The template puts this sidebar before the text, so a table of contents in it renders
  * first; on large screens the stylesheet moves it to the right (core--group.css). The details repeat the byline under
  * the title, so they show on large screens only and the byline on small ones (leitvia-wide-only, leitvia-narrow-only).
- * The labels (post_details() of functions.php, filter leitvia_post_details) go into the date formats as in the byline.
+ * The labels (post_details() of functions.php, filter leitvia_post_details) go into the date formats as in the byline;
+ * the author shows unless post_details() hides it.
  */
 $leitvia_aside_date_format = static function ( string $label ): string {
 	$parts = array_map(
@@ -43,6 +44,7 @@ $leitvia_aside_date_format = static function ( string $label ): string {
 	?>
 	<!-- wp:group {"metadata":{"name":"Post details"},"className":"leitvia-wide-only","style":{"spacing":{"blockGap":"var:preset|spacing|xxs"}},"textColor":"ink-muted","fontSize":"meta","layout":{"type":"default"}} -->
 	<div class="wp-block-group leitvia-wide-only has-ink-muted-color has-text-color has-meta-font-size">
+		<?php if ( 'hidden' !== Leitvia\post_details()['author'] ) : ?>
 		<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|xs"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 		<div class="wp-block-group">
 			<!-- wp:paragraph -->
@@ -51,6 +53,7 @@ $leitvia_aside_date_format = static function ( string $label ): string {
 			<!-- wp:post-author-name {"isLink":true} /-->
 		</div>
 		<!-- /wp:group -->
+		<?php endif; ?>
 		<!-- wp:post-date {"format":<?php echo $leitvia_aside_date_format( Leitvia\post_details()['published_label'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for the block comment. ?>,"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}}} /-->
 		<!-- wp:post-date {"format":<?php echo $leitvia_aside_date_format( Leitvia\post_details()['updated_label'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for the block comment. ?>,"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"modified"}}}}} /-->
 		<!-- wp:post-terms {"term":"category","prefix":"<?php echo esc_attr__( 'Category:', 'leitvia' ); ?> "} /-->

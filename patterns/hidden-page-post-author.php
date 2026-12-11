@@ -10,6 +10,14 @@
  * @package Leitvia
  */
 
+// post_details(), also where the theme functions are not loaded.
+require_once dirname( __DIR__ ) . '/inc/post-details.php';
+
+// The author box shows unless post_details() hides it, such as on posts that are the dates of a shop.
+if ( 'hidden' === Leitvia\post_details()['author_box'] ) {
+	return;
+}
+
 /**
  * Filters the URL of a page on how the site works (editorial standards, corrections, sources); the author box then
  * links to it. Without a plugin that names one the link is left out.

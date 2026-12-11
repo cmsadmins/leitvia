@@ -97,6 +97,11 @@
 						{ "fontFamily": "Inter Tight", "fontStyle": "normal", "fontWeight": "100 900", "fontDisplay": "swap", "src": ["file:./assets/fonts/inter-tight/inter-tight-latin-ext-normal.woff2"], "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF" },
 						{ "fontFamily": "Inter Tight", "fontStyle": "normal", "fontWeight": "100 900", "fontDisplay": "swap", "src": ["file:./assets/fonts/inter-tight/inter-tight-latin-normal.woff2"], "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" }
 					]
+				},
+				{
+					"slug": "accent",
+					"name": "Accent",
+					"fontFamily": "var(--wp--preset--font-family--heading)"
 				}
 			]
 		},
@@ -364,6 +369,29 @@
 								"right": "1.5rem"
 							}
 						}
+					},
+					"chip": {
+						"border": {
+							"color": "var:preset|color|stroke",
+							"radius": "var:preset|border-radius|pill",
+							"style": "solid",
+							"width": "1px"
+						},
+						"color": {
+							"background": "transparent",
+							"text": "inherit"
+						},
+						"spacing": {
+							"padding": {
+								"top": "var:preset|spacing|xs",
+								"bottom": "var:preset|spacing|xs",
+								"left": "var:preset|spacing|s",
+								"right": "var:preset|spacing|s"
+							}
+						},
+						"typography": {
+							"fontSize": "var:preset|font-size|meta"
+						}
 					}
 				}
 			},
@@ -414,6 +442,16 @@
 							"radius": "0"
 						},
 						"shadow": "none"
+					},
+					"arch": {
+						"border": {
+							"radius": {
+								"topLeft": "var(--wp--preset--border-radius--pill)",
+								"topRight": "var(--wp--preset--border-radius--pill)",
+								"bottomLeft": "0",
+								"bottomRight": "0"
+							}
+						}
 					}
 				}
 			},
@@ -535,6 +573,7 @@
 		{ "name": "post-closing", "title": "Post closing", "area": "uncategorized" },
 		{ "name": "post-after-content", "title": "After the post", "area": "uncategorized" },
 		{ "name": "post-aside", "title": "Post sidebar", "area": "uncategorized" },
+		{ "name": "category-offer", "title": "Category offer", "area": "uncategorized" },
 		{ "name": "header-shop", "title": "Shop header", "area": "header" },
 		{ "name": "checkout-header", "title": "Checkout header", "area": "header" },
 		{ "name": "checkout-footer", "title": "Checkout footer", "area": "footer" },

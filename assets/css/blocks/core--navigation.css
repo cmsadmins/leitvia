@@ -189,7 +189,7 @@
 }
 /* Button, phone and the other links of the bar stay at the bottom of the open menu while a long menu scrolls. */
 /* Above the panels and submenus of the list (z-index 2 of core and Studio, which counts in a flex item), and its ground
- * from edge to edge of the overlay (a shadow as wide as the window, cut to its own height), so no text of the list
+ * (the ground of the open menu, --leitvia-overlay-ground from inc/blocks/template-part.php) from edge to edge of the overlay (a shadow as wide as the window, cut to its own height), so no text of the list
  * shows through or beside it while the list scrolls below. */
 .is-menu-open .leitvia-overlay-end {
 	position: sticky;
@@ -197,8 +197,8 @@
 	bottom: 0;
 	align-self: stretch;
 	padding-block: var(--wp--preset--spacing--s);
-	background-color: var(--wp--preset--color--surface);
-	box-shadow: 0 0 0 100vmax var(--wp--preset--color--surface);
+	background-color: var(--leitvia-overlay-ground, var(--wp--preset--color--surface));
+	box-shadow: 0 0 0 100vmax var(--leitvia-overlay-ground, var(--wp--preset--color--surface));
 	clip-path: inset(0 -100vmax);
 }
 /* The focus scrolls into view whole, ring included: 0.5rem below the top or the close button and above the foot

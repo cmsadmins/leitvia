@@ -44,6 +44,11 @@
 					"slug": "ui",
 					"name": "UI",
 					"fontFamily": "\"Inter Tight\", \"Helvetica Neue\", Arial, sans-serif"
+				},
+				{
+					"slug": "accent",
+					"name": "Accent",
+					"fontFamily": "var(--wp--preset--font-family--heading)"
 				}
 			]
 		}

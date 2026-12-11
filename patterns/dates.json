@@ -3,6 +3,10 @@
 		"added": "2026-11-24",
 		"updated": "2026-11-29"
 	},
+	"leitvia/content-answer-facts-cards": {
+		"added": "2026-12-09",
+		"updated": "2026-12-09"
+	},
 	"leitvia/content-asymmetric": {
 		"added": "2026-10-18",
 		"updated": "2026-12-01"
@@ -67,6 +71,10 @@
 		"added": "2026-10-18",
 		"updated": "2026-12-01"
 	},
+	"leitvia/content-media-pair-list": {
+		"added": "2026-10-18",
+		"updated": "2026-12-09"
+	},
 	"leitvia/content-notice": {
 		"added": "2026-11-28",
 		"updated": "2026-11-28"
@@ -85,7 +93,7 @@
 	},
 	"leitvia/content-photo-collage": {
 		"added": "2026-11-09",
-		"updated": "2026-11-24"
+		"updated": "2026-12-09"
 	},
 	"leitvia/content-price-list": {
 		"added": "2026-10-15",
@@ -133,7 +141,7 @@
 	},
 	"leitvia/content-text-media": {
 		"added": "2026-10-15",
-		"updated": "2026-11-24"
+		"updated": "2026-12-08"
 	},
 	"leitvia/content-two-columns": {
 		"added": "2026-10-15",
@@ -149,7 +157,7 @@
 	},
 	"leitvia/cta-banner": {
 		"added": "2026-10-15",
-		"updated": "2026-11-24"
+		"updated": "2026-12-08"
 	},
 	"leitvia/cta-contact": {
 		"added": "2026-10-15",
@@ -239,6 +247,10 @@
 		"added": "2026-10-15",
 		"updated": "2026-12-06"
 	},
+	"leitvia/hero-centered-image": {
+		"added": "2026-10-15",
+		"updated": "2026-12-09"
+	},
 	"leitvia/hero-centered-soon": {
 		"added": "2026-12-05",
 		"updated": "2026-12-05"
@@ -321,15 +333,15 @@
 	},
 	"leitvia/hidden-page-post-aside": {
 		"added": "2026-11-24",
-		"updated": "2026-12-06"
+		"updated": "2026-12-09"
 	},
 	"leitvia/hidden-page-post-author": {
 		"added": "2026-10-24",
-		"updated": "2026-12-01"
+		"updated": "2026-12-09"
 	},
 	"leitvia/hidden-page-post-byline": {
 		"added": "2026-10-15",
-		"updated": "2026-12-06"
+		"updated": "2026-12-09"
 	},
 	"leitvia/hidden-page-post-card": {
 		"added": "2026-11-02",
@@ -463,13 +475,17 @@
 		"added": "2026-11-22",
 		"updated": "2026-11-26"
 	},
+	"leitvia/teaser-pictogram-tiles": {
+		"added": "2026-12-09",
+		"updated": "2026-12-09"
+	},
 	"leitvia/teaser-posts-grid": {
 		"added": "2026-10-15",
-		"updated": "2026-12-01"
+		"updated": "2026-12-09"
 	},
 	"leitvia/teaser-posts-list": {
 		"added": "2026-10-15",
-		"updated": "2026-11-28"
+		"updated": "2026-12-09"
 	},
 	"leitvia/teaser-posts-row": {
 		"added": "2026-11-26",
@@ -477,11 +493,11 @@
 	},
 	"leitvia/teaser-posts-trio": {
 		"added": "2026-11-26",
-		"updated": "2026-12-01"
+		"updated": "2026-12-09"
 	},
 	"leitvia/teaser-related-news": {
 		"added": "2026-10-15",
-		"updated": "2026-12-01"
+		"updated": "2026-12-09"
 	},
 	"leitvia/teaser-services": {
 		"added": "2026-10-15",

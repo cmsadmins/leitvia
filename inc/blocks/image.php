@@ -79,6 +79,50 @@ function image_height_from_file( string $html, array $block ): string {
 add_filter( 'render_block_core/image', __NAMESPACE__ . '\image_height_from_file', 10, 2 );
 
 /**
+ * The image style arch draws a half circle over the top of the photo. A landscape ratio that suits a wide screen (16:9
+ * at the stage) leaves only a flat bow above a thin strip on a phone. The ratio of the block therefore moves from the
+ * inline style of the image into the custom property --leitvia-arch-ratio, which core--image.css uses from tablet
+ * width on, while phones show an arch up to 4:3 as a portrait (4:5). A wider one (the ratio of the block, else of the
+ * file) gets the class is-arch-wide and a square there, so a wide motif keeps more than its middle. Done on render,
+ * because a stylesheet cannot beat the inline aspect-ratio without !important; the saved markup stays as it is.
+ *
+ * @param string $html  Block HTML.
+ * @param array  $block Parsed block.
+ */
+function arch_ratio( string $html, array $block ): string {
+	if ( ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'is-style-arch' ) ) {
+		return $html;
+	}
+	$ratio = (string) ( $block['attrs']['aspectRatio'] ?? '' );
+	$tags  = new \WP_HTML_Tag_Processor( $html );
+	if ( ! $tags->next_tag( 'img' ) ) {
+		return $html;
+	}
+	if ( '' !== $ratio ) {
+		$style = (string) preg_replace( '/(^|;)\s*aspect-ratio\s*:/i', '$1--leitvia-arch-ratio:', (string) $tags->get_attribute( 'style' ), 1, $count );
+		if ( $count ) {
+			$tags->set_attribute( 'style', $style );
+		}
+		$parts = array_map( 'floatval', explode( '/', $ratio ) ) + array( 1 => 1.0 );
+		$width = $parts[0];
+		$high  = $parts[1];
+	} else {
+		$width = (float) $tags->get_attribute( 'width' );
+		$high  = (float) $tags->get_attribute( 'height' );
+	}
+	$html = $tags->get_updated_html();
+	// 0.01 above 4:3, so 4/3 itself stays a portrait.
+	if ( $width > 0 && $high > 0 && $width / $high > 4 / 3 + 0.01 ) {
+		$tags = new \WP_HTML_Tag_Processor( $html );
+		$tags->next_tag();
+		$tags->add_class( 'is-arch-wide' );
+		$html = $tags->get_updated_html();
+	}
+	return $html;
+}
+add_filter( 'render_block_core/image', __NAMESPACE__ . '\arch_ratio', 10, 2 );
+
+/**
  * The lightbox of core ("Enlarge on click", theme.json settings.blocks.core/image.lightbox) is on for every image
  * that links nowhere. Core brings the dialog, focus handling, Escape, arrow keys and the previous and next buttons
  * inside a gallery. The theme adjusts these things here, the button text below:

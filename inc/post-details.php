@@ -59,10 +59,11 @@ function featured_image_place( int $post_id ): string {
  * its primary category or else its first, tags: its tags), and the aspect ratio of the featured image above the text
  * (auto keeps the ratio of the image), and where the featured image of a post (featured_image) and of a page
  * (page_featured_image) stands: top (where the template has it), after_first (after the first block of the content,
- * such as the lead) or hidden. A plugin changes them through the filter leitvia_post_details, as Leitvia Studio does
+ * such as the lead) or hidden, and whether the author (byline and sidebar), the reading time (byline) and the author box
+ * show (shown or hidden), for posts that are no articles, such as the dates of a shop. A plugin changes them through the filter leitvia_post_details, as Leitvia Studio does
  * with its setting; a label without %s gets the date after it.
  *
- * @return array{published_label: string, updated_label: string, related_heading: string, related_by: string, image_ratio: string, featured_image: string, page_featured_image: string}
+ * @return array{published_label: string, updated_label: string, related_heading: string, related_by: string, image_ratio: string, featured_image: string, page_featured_image: string, author: string, reading_time: string, author_box: string}
  */
 function post_details(): array {
 	$defaults = array(
@@ -75,6 +76,9 @@ function post_details(): array {
 		'image_ratio'         => '16/9',
 		'featured_image'      => 'top',
 		'page_featured_image' => 'top',
+		'author'              => 'shown',
+		'reading_time'        => 'shown',
+		'author_box'          => 'shown',
 	);
 	/**
 	 * Filters the texts and choices of the single post, see post_details().
@@ -89,6 +93,9 @@ function post_details(): array {
 	$details['image_ratio'] = in_array( $details['image_ratio'], array( 'auto', '1', '4/3', '3/2', '16/9', '21/9' ), true ) ? $details['image_ratio'] : '16/9';
 	foreach ( array( 'featured_image', 'page_featured_image' ) as $key ) {
 		$details[ $key ] = in_array( $details[ $key ], FEATURED_IMAGE_PLACES, true ) ? $details[ $key ] : 'top';
+	}
+	foreach ( array( 'author', 'reading_time', 'author_box' ) as $key ) {
+		$details[ $key ] = 'hidden' === $details[ $key ] ? 'hidden' : 'shown';
 	}
 	return $details;
 }

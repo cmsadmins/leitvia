@@ -1,4 +1,9 @@
-/* From core--group.css: loads only when a block carries the class is-style-card-accent (variant_styles() in inc/styles.php). */
+/* From core--group.css: loads only when a block carries the class is-style-card-accent (variant_styles() in inc/styles.php).
+   The border is decoration, so it takes the optional role highlight (a brand color without text contrast) before accent. */
 .wp-block-group.is-style-card-accent {
-	border-color: var(--wp--preset--color--accent);
+	border-color: var(--wp--preset--color--highlight, var(--wp--preset--color--accent));
+}
+/* On an ink, accent or inverse band the border takes the band text color in full, the card a third (core--group.css). */
+:is(.has-ink-background-color, .has-accent-background-color, .is-style-inverse) .wp-block-group.is-style-card-accent:not(.has-background) {
+	border-color: currentcolor;
 }

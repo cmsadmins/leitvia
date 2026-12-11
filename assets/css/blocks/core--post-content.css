@@ -26,6 +26,16 @@ main:has(> .wp-block-post-content:last-child > .alignfull:last-child) {
 }
 
 /*
+ * A title of the template below display (h1 in heading-l: page, article) stands right above the content, where a
+ * section heading in heading-l would be as large as the title. Inside that content heading-l takes the size of
+ * heading-m, so the title stays the largest line and the subheadings of a text (imprint, privacy policy) follow it one
+ * step smaller.
+ */
+.wp-block-post-title:not([class*='display']) ~ .wp-block-post-content {
+	--wp--preset--font-size--heading-l: var(--wp--preset--font-size--heading-m);
+}
+
+/*
  * Pages in easy language (template page-easy-language): the template sets the lead font size, the narrower reading
  * width and the larger gap between blocks. Text stays left aligned, whatever alignment a block sets, and words are
  * never hyphenated, so every word is read whole, also in the title above the content (found by its own :has(): a :has()

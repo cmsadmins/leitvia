@@ -44,5 +44,6 @@ require_once __DIR__ . '/inc/blocks/navigation.php';
 require_once __DIR__ . '/inc/blocks/template-part.php';
 require_once __DIR__ . '/inc/blocks/breadcrumbs.php';
 require_once __DIR__ . '/inc/blocks/image.php';
+require_once __DIR__ . '/inc/blocks/columns.php';
 require_once __DIR__ . '/inc/integrations/woocommerce.php';
 require_once __DIR__ . '/inc/post-parts.php';

@@ -101,8 +101,33 @@ function header_action_in_overlay( string $html ): string {
 	if ( '' === $copy ) {
 		return $html;
 	}
-	// Both stay at the bottom of the open menu while it scrolls (leitvia-overlay-end, core--navigation.css).
-	$copy = '<div class="leitvia-overlay-end">' . $copy . '</div>';
-	return preg_replace_callback( '#^(.*</ul>)(?=(?:\s*</div>){4,}\s*</nav>)#s', fn( array $start ): string => $start[1] . $copy, $html, 1 ) ?? $html;
+	// Both stay at the bottom of the open menu while it scrolls (leitvia-overlay-end, core--navigation.css), on the
+	// ground of the open menu (overlay_ground()).
+	$end  = fn( array $start ): string => $start[1] . '<div class="leitvia-overlay-end"' . overlay_ground( $start[1] ) . '>' . $copy . '</div>';
+	$done = preg_replace_callback( '#^(.*</ul>)(?=(?:\s*</div>){4,}\s*</nav>)#s', $end, $html, 1, $count );
+	if ( $count ) {
+		return (string) $done;
+	}
+	// An overlay part with more below its menu (navigation-overlay-dark: logo and contact link): right after the last
+	// list of the part, so the copies follow the menu items there too.
+	return preg_replace_callback( '#^(.*wp-block-navigation__overlay-container.*</ul>)(?=(?:(?!<ul\b|</ul>).)*</nav>)#s', $end, $html, 1 ) ?? $html;
+}
+
+/**
+ * Ground of the open menu for the foot with the header copies: the first background color of the palette from the
+ * start of the responsive container on, which is the overlay color of the navigation or the ground of an overlay part
+ * (navigation-overlay-dark on ink). The foot takes it as --leitvia-overlay-ground, so the buttons stand on the ground
+ * of the menu and take their inverse colors there (core--button.css), instead of on a light band. Without such a
+ * color the foot keeps the surface of the page.
+ *
+ * @param string $before Markup up to the place of the foot.
+ * @return string Style attribute with a leading space, or ''.
+ */
+function overlay_ground( string $before ): string {
+	if ( ! preg_match_all( '#wp-block-navigation__responsive-container[\s"]#', $before, $open, PREG_OFFSET_CAPTURE ) ) {
+		return '';
+	}
+	$from = (int) end( $open[0] )[1];
+	return preg_match( '#\bhas-([a-z0-9-]+)-background-color\b#', $before, $ground, 0, $from ) ? ' style="--leitvia-overlay-ground:var(--wp--preset--color--' . $ground[1] . ')"' : '';
 }
 add_filter( 'render_block_core/template-part', __NAMESPACE__ . '\header_action_in_overlay' );

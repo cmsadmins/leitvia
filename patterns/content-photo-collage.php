@@ -3,7 +3,7 @@
  * Title: Photo collage
  * Slug: leitvia/content-photo-collage
  * Categories: media, gallery, text
- * Description: Three to five photos set off against each other and overlapping a little next to an eyebrow, a heading, a short lead, a paragraph and a button. On phones the photos stand in two offset columns without overlap. Use for people, trips and groups with several photos; switch the columns to the block style Media right to put the photos on the right.
+ * Description: Two to five photos set off against each other and overlapping a little next to an eyebrow, a heading, a short lead, a paragraph and a button. On phones the photos stand in two offset columns without overlap. Use for people, trips and groups with several photos; switch the columns to the block style Media right to put the photos on the right.
  * Keywords: collage, photos, gallery, overlap, team, travel, group, person, about
  * Viewport Width: 1400
  *

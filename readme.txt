@@ -1,22 +1,22 @@
 === Leitvia ===
 Contributors: contexlabs
 Requires at least: 7.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.2.73
+Stable tag: 1.2.76
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, news, e-commerce, one-column, block-patterns, block-styles, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-site-editing, full-width-template, sticky-post, style-variations, template-editing, translation-ready, threaded-comments, wide-blocks
 
-Accessible block theme for full site editing: 99 patterns, WooCommerce templates, WCAG 2.2 AA, no external requests.
+Accessible block theme for full site editing: 103 patterns, WooCommerce templates, WCAG 2.2 AA, no external requests.
 
 == Description ==
 
-Leitvia is an accessible block theme for full site editing, built on semantic design tokens. 99 patterns, 21 templates and 6 style variations cover blogs, magazines, company sites and WooCommerce shops. Built to meet WCAG 2.2 AA, and it loads nothing from other servers: fonts and images ship with the theme. Patterns use roles instead of fixed values, so editors and AI agents can change the whole design without breaking layout or contrast.
+Leitvia is an accessible block theme for full site editing, built on semantic design tokens. 103 patterns, 21 templates and 6 style variations cover blogs, magazines, company sites and WooCommerce shops. Built to meet WCAG 2.2 AA, and it loads nothing from other servers: fonts and images ship with the theme. Patterns use roles instead of fixed values, so editors and AI agents can change the whole design without breaking layout or contrast.
 
 What you get with the theme alone, without any plugin:
 
-* 91 block patterns in nine areas: hero, content, teaser, proof, call to action, offer, header, footer and page sections. Every pattern passes the same contrast and keyboard tests in every style variation.
+* 95 block patterns in nine areas: hero, content, teaser, proof, call to action, offer, header, footer and page sections. Every pattern passes the same contrast and keyboard tests in every style variation.
 * 21 templates, among them a landing page without title, a docs page, an article page, a page in easy language (Leichte Sprache) and the templates WooCommerce needs for shop, product, cart, checkout and order confirmation.
 * 6 style variations (Warm editorial, Swiss editorial and Corporate, each light and dark), 3 color palettes and 2 font pairings. Fonts ship with the theme as WOFF2 files.
 * Accessibility built in: skip link, landmarks, one h1 per page, submenus on click and keyboard, a focus ring that stays visible on every background, and a pattern for the accessibility statement.
@@ -151,6 +151,25 @@ In the Site Editor under Styles. Pick one of the 6 style variations, one of the 
 Yes. The theme ships its design contract for agents, and Leitvia Studio gives agents abilities over its own MCP server, the REST API of the Abilities API and the default server of the MCP Adapter. The section AI agents below lists the rules.
 
 == Changelog ==
+
+= 1.2.76 =
+* Fix: On the dark page templates a hero image in the style Inverse keeps light text on a dark ground.
+* Fix: A long site title in the header wraps on narrow screens.
+
+= 1.2.75 =
+* New: The font role accent sets short lines in the script of the brand; the block styles arch for images and chip for buttons.
+* New: Four patterns: centered hero image, pictogram tiles, a pair of media with a list, and answers with fact cards.
+* New: The gallery collage takes two photos, also as one large and one small; the styles stacked for columns and unframed for cells of a grid.
+* Change: A grid with lines and fewer than four cells fills the row, and an arch is upright on phones.
+* Change: In the menu overlay the header buttons stand on the ground of the menu, and legal pages start level with their table of contents.
+
+= 1.2.74 =
+* New: The category archive is a topic hub with an optional offer.
+* Fix: Tables no longer break words in the middle under WordPress 7.2.
+* Fix: Query loops carry no outer margin, which core/query does not support.
+* Fix: Cards and buttons follow the roles of the bands, and four cards fit in one row.
+* Fix: Images and links from agent edits stay under WordPress 7.2; the role highlight is part of the contract.
+* Change: Tested up to WordPress 7.2.
 
 = 1.2.73 =
 * Change: functions.php is split into files under inc/ (blocks, integrations, performance, styles); hooks, priorities and output stay the same.

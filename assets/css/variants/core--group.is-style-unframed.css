@@ -1,0 +1,9 @@
+/* From core--group.css: loads only when a block carries the class is-style-unframed (variant_styles() in inc/styles.php). */
+/*
+ * Cells without frame (group style unframed): on a grid whose cells carry a border (content-answer-facts-cards, the
+ * tiles of teaser-pictogram-tiles), the cells drop it and keep their padding, so the same content stands calmer, for
+ * example on a band of its own colour. The border width stays inline; border-style none hides it.
+ */
+.wp-block-group.is-style-unframed > .has-border-color {
+	border-style: none;
+}

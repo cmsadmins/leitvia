@@ -1,0 +1,26 @@
+/* From core--columns.css: loads only when a block carries the class is-style-stacked (variant_styles() in inc/styles.php). */
+/*
+ * Stacked (columns style stacked): the columns stand one below the other at every width, each over the whole width,
+ * such as a heading above a horizontal timeline. In a column the percentage flex-basis of a column has no height to
+ * refer to and falls back to its content, so the widths of the columns no longer count. The first column, the
+ * introduction, stands centred with its buttons in the width of the content; its width is set, because the auto
+ * margins would shrink it to its content, and a column with a large heading is a size container (elements.css) whose
+ * content counts as nothing, so the heading would get 0 width and size.
+ */
+.wp-block-columns.is-style-stacked {
+	flex-direction: column;
+
+	& > * {
+		align-self: stretch;
+	}
+	& > :first-child {
+		width: 100%;
+		max-width: var(--wp--style--global--content-size);
+		margin-inline: auto;
+		text-align: center;
+
+		& .wp-block-buttons {
+			justify-content: center;
+		}
+	}
+}

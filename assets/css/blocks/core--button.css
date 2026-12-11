@@ -6,31 +6,37 @@
 		transition: background-color .15s, color .15s, border-color .15s;
 	}
 }
-/* theme.json style variations have no pseudo states, so the outline hover lives here. */
-.wp-block-button.is-style-outline > .wp-block-button__link:hover {
+/* theme.json style variations have no pseudo states, so the hover of outline and chip lives here. */
+.wp-block-button:is(.is-style-outline, .is-style-chip) > .wp-block-button__link:hover {
 	background-color: var(--wp--preset--color--ink);
 	color: var(--wp--preset--color--surface);
 }
 /* The fill button takes the accent on ink and inverse bands (checked pair), or the optional roles band-button and
    on-band-button of a token set; on hover the rules below take over. */
-:is(.has-background.has-ink-background-color, .is-style-inverse) .wp-block-button:not(.is-style-outline) > .wp-block-button__link:not(.has-text-color, .has-background, :hover) {
+:is(.has-background.has-ink-background-color, .is-style-inverse) .wp-block-button:not(.is-style-outline, .is-style-chip) > .wp-block-button__link:not(.has-text-color, .has-background, :hover) {
 	border-color: var(--wp--preset--color--band-button, var(--wp--preset--color--accent));
 	background-color: var(--wp--preset--color--band-button, var(--wp--preset--color--accent));
 	color: var(--wp--preset--color--on-band-button, var(--wp--preset--color--on-accent));
 }
 /*
  * Hover on bands, for every button without a preset text color. On ink and accent bands the ink hover would vanish:
- * surface instead (first selector). A fill button in the accent color would vanish on an accent band, so there it
- * fills with surface (second selector, 0,6,0) and turns to the on-accent pair on hover and focus, since ink stays under
- * 3:1 on the accent of most palettes.
+ * surface instead. A fill button in the accent color would vanish on an accent band, so there it fills with
+ * band-button, else surface (0,6,0), and turns to the on-accent pair on hover and focus, since ink stays under 3:1 on
+ * the accent of most palettes.
  */
-.has-background:is(.has-ink-background-color, .has-accent-background-color) .wp-block-button__link:not(.has-text-color):hover,
-.has-background.has-accent-background-color .wp-block-button:not(.is-style-outline) > .wp-block-button__link:not(.has-text-color, .has-background) {
+.has-background:is(.has-ink-background-color, .has-accent-background-color) .wp-block-button__link:not(.has-text-color):hover {
 	border-color: var(--wp--preset--color--surface);
 	background-color: var(--wp--preset--color--surface);
 	color: var(--wp--preset--color--ink);
 }
-.has-background.has-accent-background-color .wp-block-button:not(.is-style-outline) > .wp-block-button__link:not(.has-text-color, .has-background):is(:hover, :focus-visible) {
+/* At rest the button roles of bands (on-band-button on band-button 4.5:1 by the contract), so the main call of a closing
+   band such as cta-banner reads like the buttons of every other band. */
+.has-background.has-accent-background-color .wp-block-button:not(.is-style-outline, .is-style-chip) > .wp-block-button__link:not(.has-text-color, .has-background) {
+	border-color: var(--wp--preset--color--band-button, var(--wp--preset--color--surface));
+	background-color: var(--wp--preset--color--band-button, var(--wp--preset--color--surface));
+	color: var(--wp--preset--color--on-band-button, var(--wp--preset--color--ink));
+}
+.has-background.has-accent-background-color .wp-block-button:not(.is-style-outline, .is-style-chip) > .wp-block-button__link:not(.has-text-color, .has-background):is(:hover, :focus-visible) {
 	border-color: var(--wp--preset--color--on-accent);
 	background-color: var(--wp--preset--color--on-accent);
 	color: var(--wp--preset--color--accent);

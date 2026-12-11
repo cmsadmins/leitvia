@@ -1,6 +1,6 @@
 {
 	"$comment": "Machine-readable design contract of the Leitvia theme. Agents read this instead of guessing. Semver: major = removed or renamed role/pattern, minor = added, patch = descriptions. Explained for humans in design.md. A reference checker for compositionRules lives in the Leitvia monorepo and is not shipped with the theme. pageFrames: slots are unordered and may repeat; a page fills them with any number of patterns whose role the slot allows. Patterns with role frame (header, footer, hidden page parts) carry placeholder composition metadata that checks ignore. sectionKinds: what a section does for a page (answer, facts, packages, tiles, steps, faq, related); a pattern names the kinds it fills in provides, a page frame names the kinds it needs in requires (a finding missingSection) and those it advises in recommends (a finding recommendedSection without points). A kind that is a composition role (hook, context, proof, detail, offer, close) is filled by any section of that role. The frame is checked only when the page names it (compose-page, check-composition with frame), so pages without a frame keep their score. A pattern may list in continues the patterns it continues as one section, such as price cards after a row of their parts: next to one of them it repeats no layout and tone.",
-	"contractVersion": "1.13.22",
+	"contractVersion": "1.13.23",
 	"theme": "leitvia",
 	"rules": [
 		"Use only role presets. Never hex, px, custom CSS or !important.",
@@ -122,6 +122,11 @@
 				"slug": "ui",
 				"purpose": "Buttons, navigation, eyebrows, badges, meta lines, form fields and shop controls; a sober sans. Token sets without it use body.",
 				"fallback": "body"
+			},
+			{
+				"slug": "accent",
+				"purpose": "A display face of the brand for short lines only: an eyebrow, a claim or a line such as Since 1975 in the footer, set as fontFamily accent on a paragraph or heading; never for running text, buttons or navigation. Token sets without it use heading.",
+				"fallback": "heading"
 			}
 		],
 		"spacing": [
@@ -364,7 +369,7 @@
 			{
 				"slug": "band-button",
 				"fallback": "accent",
-				"purpose": "Fill and border of primary buttons on Inverse and ink bands."
+				"purpose": "Fill and border of primary buttons on Inverse, ink and accent bands (on an accent band without it they fill with surface)."
 			},
 			{
 				"slug": "on-band-button",
@@ -375,6 +380,11 @@
 				"slug": "band-accent",
 				"fallback": "surface",
 				"purpose": "Accent text on Inverse and ink bands of a light set, and on the dark page templates (page-dark, page-landing-dark): numbers, marks and eyebrows, any text with textColor accent. For a brand color that passes on dark grounds only (a bright green on black) while accent stays dark for light grounds. Write textColor accent as usual; inside a band the theme shows band-accent. Without it accent text on a band takes the band text color."
+			},
+			{
+				"slug": "highlight",
+				"fallback": "accent",
+				"purpose": "Decorative brand color without a text contrast duty, such as a bright yellow that reads at 1.3:1 on paper and cannot be accent: the second color of two-tone icons (an icon ability of an add-on with colors roles), the border of the block style card-accent and the underline of the paragraph style highlight. It never carries text or a meaning of its own; the lines of an icon, the ground of a card and the bold text of a highlight stay readable without it. Without it these take accent. Never as textColor, backgroundColor or link color."
 			}
 		],
 		"fontWeight": [
@@ -473,6 +483,11 @@
 			"purpose": "Optional blocks at the end of the sidebar of every single post, right of the text from 64rem and sticky, above the text on smaller screens, empty by default: a fact box or an ad slot, written with content."
 		},
 		{
+			"name": "category-offer",
+			"area": "uncategorized",
+			"purpose": "Optional section between main and footer of the template category, empty by default: an offer card or a call to action under every topic hub, written with content from the markup of a pattern. A topic with an offer of its own gets the template category-<slug> through leitvia/update-template."
+		},
+		{
 			"name": "header-shop",
 			"area": "header",
 			"purpose": "Header of the shop templates: the default header plus product search, customer account and mini cart; default pattern header-shop.",
@@ -548,8 +563,12 @@
 			"purpose": "Custom template for a legal text (imprint, privacy policy, terms): breadcrumbs, the title large in display across the wide width, then on the left a column with the table of contents of the h2 as links between thin lines (filled by Leitvia Studio, empty without it) and on the right the content in a reading width of 46rem. Stacked on phones, contents first. Switch an imported or written legal page to it with template page-legal; the text stays as it is."
 		},
 		{
+			"slug": "category",
+			"purpose": "Category archive as a topic hub: breadcrumbs, title, category chips, the description of the category as intro in the size lead (leitvia/update-term), the posts as a grid of post cards, paginated, and the optional part category-offer before the footer. category-<slug> (leitvia/update-template) gives one topic a layout or an offer of its own."
+		},
+		{
 			"slug": "archive",
-			"purpose": "Category, tag and date archives with breadcrumbs, title, category chips with the current category marked, description and the posts as a grid of post cards with one link each, paginated (/page/2/)."
+			"purpose": "Tag and date archives (categories use category) with breadcrumbs, title, category chips with the current category marked, description and the posts as a grid of post cards with one link each, paginated (/page/2/)."
 		},
 		{
 			"slug": "author",
@@ -620,6 +639,12 @@
 			"context": "Inside a Buttons block, after one button in the default style; never as the only or the main call to action."
 		},
 		{
+			"block": "core/button",
+			"name": "chip",
+			"purpose": "Small round mark with a hairline in stroke, text in meta size: a row of jump links to the sections of a page or of short tags that are links; fills with ink on hover.",
+			"context": "Three to eight short links in one Buttons block, such as the jump links below a page intro; never as the main call to action of a section, never as a single button."
+		},
+		{
 			"block": "core/code",
 			"name": "terminal",
 			"purpose": "Command line snippets on a dark panel; scrolls sideways as a focusable region.",
@@ -628,7 +653,7 @@
 		{
 			"block": "core/columns",
 			"name": "media-right",
-			"purpose": "Swaps media and text on wide screens to alternate sides down a page.",
+			"purpose": "Swaps media and text on wide screens to alternate sides down a page. It belongs on the core/columns block inside a section, never on the outer group of the section.",
 			"context": "Columns of one image and one text column, alternating down a page with plain columns."
 		},
 		{
@@ -692,10 +717,22 @@
 			"context": "The group that holds the logos of clients, partners or seals, as in the pattern proof-logos: one Image block per logo with the name as alt and, where there is one, a link to the proof (href). Logo files need a transparent background; never for photos."
 		},
 		{
+			"block": "core/group",
+			"name": "unframed",
+			"purpose": "The framed cells of a grid without their frame: the border of each direct child goes, padding and content stay.",
+			"context": "On the grid of content-answer-facts-cards or teaser-pictogram-tiles next to leitvia-grid-lines (className leitvia-grid-lines is-style-unframed), for calmer cells such as on a band of their own colour; never on a single card."
+		},
+		{
 			"block": "core/gallery",
 			"name": "collage",
-			"purpose": "Three to five photos set off against each other on a grid of 6 by 6 cells, each reaching at most a sixth into its neighbour, media radius and the subtle shadow; on phones two offset columns without overlap.",
-			"context": "Galleries of three to five photos next to a short text about people, trips or a group (see content-photo-collage); never for product shots or illustrations."
+			"purpose": "Two to five photos set off against each other: three to five on a grid of 6 by 6 cells, each reaching at most a sixth into its neighbour, two as a pair of equal portraits over the whole column, the second one set lower; media radius and the subtle shadow; on phones two offset columns without overlap.",
+			"context": "Galleries of two to five photos next to a short text about people, trips or a group (see content-photo-collage); never for product shots or illustrations."
+		},
+		{
+			"block": "core/gallery",
+			"name": "collage-overlap",
+			"purpose": "Two photos as a large and a small one: the first over 82 % of the column (square unless the image sets its own aspectRatio, such as 4/3), the second over 42 % (portrait 4:5) at the lower right, overlapping it, with a ring in the ground of the section (surface, surface-alt, ink on an inverse or ink band, accent); media radius and the subtle shadow, the same on phones.",
+			"context": "A gallery of exactly two photos beside a short text, as in content-photo-collage with the images after the second removed, or in place of the image of hero-split-image (replace the core/image with a core/gallery of two core/image); the pair of equal portraits stays the style collage. Never for product shots or illustrations."
 		},
 		{
 			"block": "core/image",
@@ -708,6 +745,12 @@
 			"name": "screen",
 			"purpose": "Screenshot in the frame of a browser window: a bar with three dots above the image, hairline, media radius, raised shadow.",
 			"context": "Screenshots of a website, an admin screen or an app next to the text that explains them (see content-feature-tabs); never for photos or illustrations."
+		},
+		{
+			"block": "core/image",
+			"name": "arch",
+			"purpose": "Photo with a round arch at the top and straight at the bottom: the pill radius on the upper corners, a half circle on images taller than half their width. On phones an arch photo up to 4:3 is a portrait (4:5), a wider one (its `aspectRatio`, else the photo) a square; from tablet width the aspect ratio of the block applies.",
+			"context": "Portraits, rooms and stage photos in a warm, crafted look (hero-centered-image, content-text-media, hero-split-image, content-media-pair); one shape per page, never on illustrations, logos or screenshots."
 		},
 		{
 			"block": "core/list",
@@ -824,10 +867,22 @@
 			"context": "content-text-media (or any section of one columns block) with align full on its core/columns and one image alone in a column, such as a photo beside a short text that should touch the sections above and below; combines with media-right."
 		},
 		{
+			"block": "core/columns",
+			"name": "stacked",
+			"purpose": "The columns stand one below the other at every width, each over the whole width; the first one, the introduction, is centred with its buttons. The widths of the columns no longer count.",
+			"context": "A heading centred above the content of the other column, such as content-timeline with the timeline in the block style horizontal; never on columns of image and text that should stand side by side."
+		},
+		{
 			"block": "core/heading",
 			"name": "display-xl",
 			"purpose": "A third larger than display (7.5rem becomes 10rem), no larger than 12.5vw on narrow windows and an eighth of its column in a column; in the first screen of a page with a button it stays at the capped display size.",
 			"context": "The h1 of a title section without a button or a short claim of one to three words on a band; a heading in display or without a size. Once per page."
+		},
+		{
+			"block": "core/heading",
+			"name": "eyebrow",
+			"purpose": "The eyebrow of the paragraph on a heading: capitals by CSS, 12 px in the ui font, in accent, weight from fontWeight.eyebrow.",
+			"context": "A short label that heads a group of its own and belongs in the outline, such as the h2 of a footer column above its links. Above a section heading use the paragraph eyebrow, so the outline keeps one heading per section."
 		},
 		{
 			"block": "core/post-title",
@@ -1323,6 +1378,49 @@
 			]
 		},
 		{
+			"slug": "leitvia/content-answer-facts-cards",
+			"title": "Answer and key facts in framed cells",
+			"description": "A question as heading, the answer in one or two sentences and four facts in framed cells of a grid with lines between them, each with an image above its label and value, four across or two by two, with a line for the date the facts were checked. Use for fixed dates, partners or offers that are shown with a photo or a logo.",
+			"area": "content",
+			"useWhen": "A question with a short answer and three to four facts that each have a photo or a logo: fixed days of a cafe, partners, suppliers or offers. Without images take content-answer-facts.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "grid",
+				"weight": "medium",
+				"role": "context",
+				"width": "wide"
+			},
+			"images": [
+				{
+					"aspectRatio": "3/2",
+					"displayWidth": "18rem",
+					"recommendedSize": "720x480",
+					"count": 4,
+					"source": "inline"
+				}
+			],
+			"docs": {
+				"avoidWhen": "Facts without a picture of their own (use content-answer-facts, never stock photos to fill the cells), more than four facts, or facts that need a paragraph each (content-feature-grid).",
+				"a11y": "The question is the h2, the answer a paragraph right below it; each cell holds an image with alt text (a logo names the partner), then a label paragraph above its value in reading order, no table. Remove an image with remove where none fits, keep the date line current or remove it.",
+				"contentLength": {
+					"heading": [
+						20,
+						70
+					],
+					"text": [
+						60,
+						220
+					]
+				},
+				"replacedBy": null
+			},
+			"provides": [
+				"answer",
+				"facts"
+			]
+		},
+		{
 			"slug": "leitvia/content-asymmetric",
 			"title": "Asymmetric feature",
 			"description": "Two thirds of text with a large heading next to a portrait image that sits lower than the text, with a caption. Use to tell one idea at length with a picture that keeps the page from feeling boxed in.",
@@ -1799,6 +1897,52 @@
 			}
 		},
 		{
+			"slug": "leitvia/content-media-pair-list",
+			"title": "Offset image pair with list and button",
+			"description": "Eyebrow and heading next to a short introduction, a list of three points and a button, above two images of different size, the smaller one set lower, each with a caption. Use when the two images introduce an offer or a story that needs a few points and one next step.",
+			"area": "content",
+			"useWhen": "Two images that introduce an offer or a story, such as a family business or a catering service, with an eyebrow, a few points as a list and one next step as a button; without list and button take content-media-pair.",
+			"composition": {
+				"tone": "surface-alt",
+				"density": "airy",
+				"layout": "asymmetric",
+				"weight": "medium",
+				"role": "detail",
+				"width": "wide"
+			},
+			"images": [
+				{
+					"aspectRatio": "3/2",
+					"displayWidth": "46rem",
+					"recommendedSize": "1600x1067",
+					"count": 1,
+					"source": "inline"
+				},
+				{
+					"aspectRatio": "4/5",
+					"displayWidth": "30rem",
+					"recommendedSize": "960x1200",
+					"count": 1,
+					"source": "inline"
+				}
+			],
+			"docs": {
+				"avoidWhen": "The two images do not belong together, the text needs more than three points (use content-text-media), or there is no page to send readers to (use content-media-pair).",
+				"a11y": "Eyebrow before the h2, then the introduction, the list and one button that names its goal. Both images have alt text and a caption that adds context. The list is optional: remove it with remove when the paragraph says enough. The offset is a top margin, so the order stays the same for every reader.",
+				"contentLength": {
+					"heading": [
+						30,
+						70
+					],
+					"text": [
+						80,
+						200
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
 			"slug": "leitvia/content-notice",
 			"title": "Notice",
 			"description": "One short paragraph in a framed notice box in the content width, with the group style Note; Warning, Success or Tip set the tone. Use for a hint readers must not miss, such as changed opening hours, a closed entrance or a deadline; a link can go on a passage of the text.",
@@ -1929,9 +2073,9 @@
 		{
 			"slug": "leitvia/content-photo-collage",
 			"title": "Photo collage",
-			"description": "Three to five photos set off against each other and overlapping a little next to an eyebrow, a heading, a short lead, a paragraph and a button. On phones the photos stand in two offset columns without overlap. Use for people, trips and groups with several photos; switch the columns to the block style Media right to put the photos on the right.",
+			"description": "Two to five photos set off against each other and overlapping a little next to an eyebrow, a heading, a short lead, a paragraph and a button. On phones the photos stand in two offset columns without overlap. Use for people, trips and groups with several photos; switch the columns to the block style Media right to put the photos on the right.",
 			"area": "content",
-			"useWhen": "Sections about people, trips or a group with three to five photos of their own next to a short text. On long pages alternate the sides (block style Media right on the columns) and the background (surface, surface-alt, a surface-extra).",
+			"useWhen": "Sections about people, trips or a group with two to five photos of their own next to a short text. On long pages alternate the sides (block style Media right on the columns) and the background (surface, surface-alt, a surface-extra).",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -1950,7 +2094,7 @@
 				}
 			],
 			"docs": {
-				"avoidWhen": "Fewer than three or more than five photos, product shots or illustrations that need to be seen whole (the collage crops), or a plain grid of many pictures (use a gallery).",
+				"avoidWhen": "A single photo or more than five photos, product shots or illustrations that need to be seen whole (the collage crops), or a plain grid of many pictures (use a gallery).",
 				"a11y": "The order of the images in the document is the reading order, overlap only follows that order. Every photo needs an alt text that says what it shows; the lightbox opens each one in full like any gallery image.",
 				"contentLength": {
 					"heading": [
@@ -2315,7 +2459,7 @@
 		{
 			"slug": "leitvia/content-text-media",
 			"title": "Text and media",
-			"description": "Square image next to a heading, two short paragraphs and a link. Use to explain one idea with a picture; switch the block style to Media right to swap the sides.",
+			"description": "Square image next to a heading, two short paragraphs and a link. Use to explain one idea with a picture; for the image on the right give the core/columns block of the section (not its outer group) the block style Media right, className is-style-media-right.",
 			"area": "content",
 			"useWhen": "Explaining one idea with a picture; switch to Media right to alternate sides on long pages.",
 			"composition": {
@@ -2517,7 +2661,7 @@
 		{
 			"slug": "leitvia/cta-banner",
 			"title": "Call to action banner",
-			"description": "Full-width accent band with a large heading, a short note and one outline button. Use once near the end of a page to ask for the main action.",
+			"description": "Full-width accent band with a large heading, a short note and one button in the button colors of bands. Use once near the end of a page to ask for the main action.",
 			"area": "cta",
 			"useWhen": "Once near the end of a page to ask for the main action, with no other accent band within two sections; a call or email with one tap takes cta-contact-buttons.",
 			"composition": {
@@ -3147,6 +3291,45 @@
 						37,
 						31,
 						470
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia/hero-centered-image",
+			"title": "Hero centered with wide image",
+			"description": "Centered page intro with eyebrow, large heading, lead text and two buttons above one wide image. Use at the top of a landing page whose message lives in one photo, such as a shop, a place or a product.",
+			"area": "hero",
+			"useWhen": "Top of a landing page whose message needs one photo: a shop, a place, a room or a product seen whole below a centered heading. With the image beside the text take hero-split-image, with text over the photo hero-cover-image.",
+			"composition": {
+				"tone": "surface",
+				"density": "airy",
+				"layout": "centered",
+				"weight": "heavy",
+				"role": "hook",
+				"width": "wide"
+			},
+			"images": [
+				{
+					"aspectRatio": "16/9",
+					"displayWidth": "80rem",
+					"recommendedSize": "2400x1350",
+					"count": 1,
+					"source": "inline"
+				}
+			],
+			"docs": {
+				"avoidWhen": "The page opens with a title from the template, the photo is a portrait or a detail that does not carry a wide frame (use hero-split-image), or there is no photo of its own (use hero-centered).",
+				"a11y": "Holds the only h1 of the page; the image comes after the buttons in reading order and needs an alt text that says what it shows. Keep the eyebrow short because it is read before the heading. For a round top set the block style arch on the image.",
+				"contentLength": {
+					"heading": [
+						25,
+						60
+					],
+					"text": [
+						60,
+						160
 					]
 				},
 				"replacedBy": null
@@ -4864,6 +5047,49 @@
 			"docs": {
 				"avoidWhen": "The targets have photos (use teaser-cards-3), a title says enough (teaser-icon-tiles), or there is no page to link to (content-feature-grid).",
 				"a11y": "Titles are h3; the link below the sentence names its target (Learn more about planning), one link per card. The pictograms only decorate: empty alt and leitviaDecorative. A pictogram with a transparent ground needs lines with a contrast of 3:1 on surface-alt.",
+				"contentLength": {
+					"heading": [
+						10,
+						40
+					],
+					"text": [
+						40,
+						90
+					]
+				},
+				"replacedBy": null
+			},
+			"provides": [
+				"tiles",
+				"related"
+			]
+		},
+		{
+			"slug": "leitvia/teaser-pictogram-tiles",
+			"title": "Service tiles with drawing",
+			"description": "Heading and a short intro above four tiles in a grid with lines between them, each with a drawing or pictogram on top, shown whole, and a centered title, one sentence and a link below it. Four across on wide screens, two on tablets, one on phones. Use for services, ways or topics that have a drawing and a page each.",
+			"area": "teaser",
+			"useWhen": "Three or four services, ways or topics, each with its own drawing or pictogram as an image, one sentence and a page, shown as tiles of equal weight in one row; with a sentence beside each drawing take teaser-pictogram-list.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "grid",
+				"weight": "medium",
+				"role": "context",
+				"width": "wide"
+			},
+			"images": [
+				{
+					"aspectRatio": "1/1",
+					"displayWidth": "5rem",
+					"recommendedSize": "320x320",
+					"count": 4,
+					"source": "inline"
+				}
+			],
+			"docs": {
+				"avoidWhen": "The targets have photos (use teaser-cards-3), more than four tiles or texts longer than one sentence (use teaser-pictogram-list), or there is no page to link to (content-feature-grid).",
+				"a11y": "Titles are h3, centered below the drawing; the link below the sentence names its target (Learn more about planning), one link per tile. The drawings only decorate: empty alt and leitviaDecorative. The lines between the tiles are borders, they carry no meaning. Remove a tile with remove, the lines follow.",
 				"contentLength": {
 					"heading": [
 						10,

@@ -3,7 +3,7 @@
  * Title: Call to action banner
  * Slug: leitvia/cta-banner
  * Categories: call-to-action
- * Description: Full-width accent band with a large heading, a short note and one outline button. Use once near the end of a page to ask for the main action.
+ * Description: Full-width accent band with a large heading, a short note and one button in the button colors of bands. Use once near the end of a page to ask for the main action.
  * Keywords: call to action, banner, contact, enquiry, next step
  * Viewport Width: 1400
  *
@@ -32,8 +32,8 @@
 			<!-- /wp:paragraph -->
 			<!-- wp:buttons -->
 			<div class="wp-block-buttons">
-				<!-- wp:button {"textColor":"on-accent","className":"is-style-outline"} -->
-				<div class="wp-block-button is-style-outline"><a class="wp-block-button__link has-on-accent-color has-text-color wp-element-button"><?php esc_html_e( 'Book an introductory call', 'leitvia' ); ?></a></div>
+				<!-- wp:button -->
+				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Book an introductory call', 'leitvia' ); ?></a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->

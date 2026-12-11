@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Leitvia 1.2.73\n"
+"Project-Id-Version: Leitvia 1.2.76\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/leitvia\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -183,7 +183,15 @@ msgid "Image fills the cell"
 msgstr ""
 
 #: inc/setup.php
+msgid "Stacked"
+msgstr ""
+
+#: inc/setup.php
 msgid "Header action"
+msgstr ""
+
+#: inc/setup.php
+msgid "Chip"
 msgstr ""
 
 #: inc/setup.php
@@ -287,6 +295,10 @@ msgid "Logo row"
 msgstr ""
 
 #: inc/setup.php
+msgid "Cells without frame"
+msgstr ""
+
+#: inc/setup.php
 msgid "Capitals"
 msgstr ""
 
@@ -303,7 +315,15 @@ msgid "Screen"
 msgstr ""
 
 #: inc/setup.php
+msgid "Arch"
+msgstr ""
+
+#: inc/setup.php
 msgid "Collage"
+msgstr ""
+
+#: inc/setup.php
+msgid "Collage large and small"
 msgstr ""
 
 #: inc/setup.php
@@ -366,48 +386,74 @@ msgstr ""
 msgid "(Untitled)"
 msgstr ""
 
-#: patterns/content-answer-facts.php
+#: patterns/content-answer-facts-cards.php patterns/content-answer-facts.php
 msgid "What does a new website cost?"
 msgstr ""
 
-#: patterns/content-answer-facts.php
+#: patterns/content-answer-facts-cards.php patterns/content-answer-facts.php
 msgid "A site of five to ten pages costs a fixed price that we name after a first call, and it goes live within four to six weeks."
 msgstr ""
 
-#: patterns/content-answer-facts.php patterns/content-price-list-services.php patterns/hidden-page-shop-filters.php
+#: patterns/content-answer-facts-cards.php patterns/content-gallery.php patterns/content-overlap.php patterns/content-photo-collage.php patterns/content-steps-images.php patterns/content-text-figures.php patterns/cta-split.php patterns/hero-teaser-trio.php
+msgid "Overlapping green, terracotta and grey rectangles on a fine paper grid"
+msgstr ""
+
+#: patterns/content-answer-facts-cards.php patterns/content-answer-facts.php patterns/content-price-list-services.php patterns/hidden-page-shop-filters.php
 msgid "Price"
 msgstr ""
 
-#: patterns/content-answer-facts.php
+#: patterns/content-answer-facts-cards.php patterns/content-answer-facts.php
 msgid "Fixed price after the first call"
 msgstr ""
 
-#: patterns/content-answer-facts.php patterns/content-price-list-services.php
+#: patterns/content-answer-facts-cards.php patterns/content-gallery.php patterns/content-media-pair-list.php patterns/content-media-pair.php patterns/content-photo-collage.php patterns/content-steps-images.php patterns/content-text-figures.php patterns/hero-centered-image.php patterns/hero-overlap.php patterns/teaser-cards-3.php
+msgid "Illustration of layered green hills below a terracotta sun"
+msgstr ""
+
+#: patterns/content-answer-facts-cards.php patterns/content-answer-facts.php patterns/content-price-list-services.php
 msgid "Duration"
 msgstr ""
 
-#: patterns/content-answer-facts.php patterns/hero-teaser-trio.php
+#: patterns/content-answer-facts-cards.php patterns/content-answer-facts.php patterns/hero-teaser-trio.php
 msgid "Four to six weeks"
 msgstr ""
 
-#: patterns/content-answer-facts.php
+#: patterns/content-answer-facts-cards.php patterns/content-gallery.php patterns/content-media-pair-list.php patterns/content-media-pair.php patterns/content-photo-collage.php patterns/content-steps-images.php patterns/content-text-figures.php patterns/content-text-media.php patterns/hero-teaser-trio.php patterns/teaser-cards-3.php
+msgid "Still life of a green block, a terracotta circle and a grey triangle on a shelf"
+msgstr ""
+
+#: patterns/content-answer-facts-cards.php patterns/content-answer-facts.php
 msgid "Scope"
 msgstr ""
 
-#: patterns/content-answer-facts.php
+#: patterns/content-answer-facts-cards.php patterns/content-answer-facts.php
 msgid "Five to ten pages"
 msgstr ""
 
-#: patterns/content-answer-facts.php
+#: patterns/content-answer-facts-cards.php patterns/content-asymmetric.php patterns/content-gallery.php patterns/content-photo-collage.php patterns/content-steps-images.php patterns/content-text-figures.php patterns/hero-split-image-facts.php patterns/hero-split-image.php patterns/hero-teaser-trio.php
+msgid "Illustration of a green arched doorway beneath a terracotta sun"
+msgstr ""
+
+#: patterns/content-answer-facts-cards.php patterns/content-answer-facts.php
 msgid "Afterwards"
 msgstr ""
 
-#: patterns/content-answer-facts.php
+#: patterns/content-answer-facts-cards.php patterns/content-answer-facts.php
 msgid "Care and updates by the month"
 msgstr ""
 
-#: patterns/content-answer-facts.php
+#: patterns/content-answer-facts-cards.php patterns/content-answer-facts.php
 msgid "As of January 2026"
+msgstr ""
+
+#: patterns/content-answer-facts-cards.php
+msgctxt "Pattern title"
+msgid "Answer and key facts in framed cells"
+msgstr ""
+
+#: patterns/content-answer-facts-cards.php
+msgctxt "Pattern description"
+msgid "A question as heading, the answer in one or two sentences and four facts in framed cells of a grid with lines between them, each with an image above its label and value, four across or two by two, with a line for the date the facts were checked. Use for fixed dates, partners or offers that are shown with a photo or a logo."
 msgstr ""
 
 #: patterns/content-answer-facts.php
@@ -438,10 +484,6 @@ msgstr ""
 
 #: patterns/content-asymmetric.php
 msgid "The result is calmer to read and easier to keep up to date, because each part has a reason to be there."
-msgstr ""
-
-#: patterns/content-asymmetric.php patterns/content-gallery.php patterns/content-photo-collage.php patterns/content-steps-images.php patterns/content-text-figures.php patterns/hero-split-image-facts.php patterns/hero-split-image.php patterns/hero-teaser-trio.php
-msgid "Illustration of a green arched doorway beneath a terracotta sun"
 msgstr ""
 
 #: patterns/content-asymmetric.php
@@ -1368,18 +1410,6 @@ msgstr ""
 msgid "A selection of finished jobs, from the first sketch to the handover. Select a photo to see it whole."
 msgstr ""
 
-#: patterns/content-gallery.php patterns/content-media-pair.php patterns/content-photo-collage.php patterns/content-steps-images.php patterns/content-text-figures.php patterns/hero-overlap.php patterns/teaser-cards-3.php
-msgid "Illustration of layered green hills below a terracotta sun"
-msgstr ""
-
-#: patterns/content-gallery.php patterns/content-media-pair.php patterns/content-photo-collage.php patterns/content-steps-images.php patterns/content-text-figures.php patterns/content-text-media.php patterns/hero-teaser-trio.php patterns/teaser-cards-3.php
-msgid "Still life of a green block, a terracotta circle and a grey triangle on a shelf"
-msgstr ""
-
-#: patterns/content-gallery.php patterns/content-overlap.php patterns/content-photo-collage.php patterns/content-steps-images.php patterns/content-text-figures.php patterns/cta-split.php patterns/hero-teaser-trio.php
-msgid "Overlapping green, terracotta and grey rectangles on a fine paper grid"
-msgstr ""
-
 #: patterns/content-gallery.php
 msgctxt "Pattern title"
 msgid "Photo gallery"
@@ -1390,20 +1420,50 @@ msgctxt "Pattern description"
 msgid "Heading and a short lead above eight photos in an even grid, all in the same 4:3 frame, four across from tablet width and two on phones. Each photo opens whole in the lightbox. Use for many photos of one service or project; add images up to forty."
 msgstr ""
 
-#: patterns/content-media-pair.php
+#: patterns/content-media-pair-list.php
+msgid "Two views of one project"
+msgstr ""
+
+#: patterns/content-media-pair-list.php patterns/content-media-pair.php
 msgid "The whole picture and the detail that makes it work"
 msgstr ""
 
-#: patterns/content-media-pair.php
+#: patterns/content-media-pair-list.php patterns/content-media-pair.php
 msgid "A site is judged at two distances: the first glance at a page and the moment someone reads a single line. We design for both."
 msgstr ""
 
-#: patterns/content-media-pair.php
+#: patterns/content-media-pair-list.php
+msgid "A clear order of large shapes"
+msgstr ""
+
+#: patterns/content-media-pair-list.php
+msgid "Details that hold up close"
+msgstr ""
+
+#: patterns/content-media-pair-list.php
+msgid "One next step on every page"
+msgstr ""
+
+#: patterns/content-media-pair-list.php
+msgid "See the whole project"
+msgstr ""
+
+#: patterns/content-media-pair-list.php patterns/content-media-pair.php
 msgid "The whole: a page seen from a distance, with a clear order of large shapes."
 msgstr ""
 
-#: patterns/content-media-pair.php
+#: patterns/content-media-pair-list.php patterns/content-media-pair.php
 msgid "The detail: a few objects, placed with care."
+msgstr ""
+
+#: patterns/content-media-pair-list.php
+msgctxt "Pattern title"
+msgid "Offset image pair with list and button"
+msgstr ""
+
+#: patterns/content-media-pair-list.php
+msgctxt "Pattern description"
+msgid "Eyebrow and heading next to a short introduction, a list of three points and a button, above two images of different size, the smaller one set lower, each with a caption. Use when the two images introduce an offer or a story that needs a few points and one next step."
 msgstr ""
 
 #: patterns/content-media-pair.php
@@ -1531,7 +1591,7 @@ msgstr ""
 
 #: patterns/content-photo-collage.php
 msgctxt "Pattern description"
-msgid "Three to five photos set off against each other and overlapping a little next to an eyebrow, a heading, a short lead, a paragraph and a button. On phones the photos stand in two offset columns without overlap. Use for people, trips and groups with several photos; switch the columns to the block style Media right to put the photos on the right."
+msgid "Two to five photos set off against each other and overlapping a little next to an eyebrow, a heading, a short lead, a paragraph and a button. On phones the photos stand in two offset columns without overlap. Use for people, trips and groups with several photos; switch the columns to the block style Media right to put the photos on the right."
 msgstr ""
 
 #: patterns/content-price-list-services.php
@@ -1630,7 +1690,7 @@ msgstr ""
 msgid "Colour, prices including VAT"
 msgstr ""
 
-#: patterns/content-price-list-services.php patterns/offer-pricing-3.php patterns/teaser-pictogram-list.php
+#: patterns/content-price-list-services.php patterns/offer-pricing-3.php patterns/teaser-pictogram-list.php patterns/teaser-pictogram-tiles.php
 msgid "Care"
 msgstr ""
 
@@ -2029,7 +2089,7 @@ msgstr ""
 
 #: patterns/content-text-media.php
 msgctxt "Pattern description"
-msgid "Square image next to a heading, two short paragraphs and a link. Use to explain one idea with a picture; switch the block style to Media right to swap the sides."
+msgid "Square image next to a heading, two short paragraphs and a link. Use to explain one idea with a picture; for the image on the right give the core/columns block of the section (not its outer group) the block style Media right, className is-style-media-right."
 msgstr ""
 
 #: patterns/content-text.php
@@ -2167,7 +2227,7 @@ msgstr ""
 
 #: patterns/cta-banner.php
 msgctxt "Pattern description"
-msgid "Full-width accent band with a large heading, a short note and one outline button. Use once near the end of a page to ask for the main action."
+msgid "Full-width accent band with a large heading, a short note and one button in the button colors of bands. Use once near the end of a page to ask for the main action."
 msgstr ""
 
 #: patterns/cta-contact-buttons.php
@@ -2310,7 +2370,7 @@ msgstr ""
 msgid "Studio"
 msgstr ""
 
-#: patterns/footer-columns.php patterns/hero-centered.php
+#: patterns/footer-columns.php patterns/hero-centered-image.php patterns/hero-centered.php
 msgid "About the studio"
 msgstr ""
 
@@ -2748,6 +2808,32 @@ msgctxt "Pattern description"
 msgid "A slim dark service bar with opening hours, a phone number and one link above the header with site logo, title, the main navigation and one button."
 msgstr ""
 
+#: patterns/hero-centered-image.php patterns/hero-centered.php
+msgid "Issue 14, Autumn"
+msgstr ""
+
+#: patterns/hero-centered-image.php patterns/hero-centered.php
+msgid "Good work needs time and a clear form."
+msgstr ""
+
+#: patterns/hero-centered-image.php patterns/hero-centered.php
+msgid "Essays, projects and notes on building things that last. Published every month."
+msgstr ""
+
+#: patterns/hero-centered-image.php patterns/hero-centered.php
+msgid "Read the latest essay"
+msgstr ""
+
+#: patterns/hero-centered-image.php
+msgctxt "Pattern title"
+msgid "Hero centered with wide image"
+msgstr ""
+
+#: patterns/hero-centered-image.php
+msgctxt "Pattern description"
+msgid "Centered page intro with eyebrow, large heading, lead text and two buttons above one wide image. Use at the top of a landing page whose message lives in one photo, such as a shop, a place or a product."
+msgstr ""
+
 #: patterns/hero-centered-soon.php
 msgid "Opening on 6 March 2027"
 msgstr ""
@@ -2776,22 +2862,6 @@ msgstr ""
 #: patterns/hero-centered-soon.php
 msgctxt "Pattern description"
 msgid "Centered page intro for something that is not open yet: the date as a label, large heading, lead text, a button to the waiting list and a short note on what people will receive. Use as the first section of a page before a launch or an opening."
-msgstr ""
-
-#: patterns/hero-centered.php
-msgid "Issue 14, Autumn"
-msgstr ""
-
-#: patterns/hero-centered.php
-msgid "Good work needs time and a clear form."
-msgstr ""
-
-#: patterns/hero-centered.php
-msgid "Essays, projects and notes on building things that last. Published every month."
-msgstr ""
-
-#: patterns/hero-centered.php
-msgid "Read the latest essay"
 msgstr ""
 
 #: patterns/hero-centered.php
@@ -4293,55 +4363,55 @@ msgctxt "Pattern description"
 msgid "Heading and a short intro above four tiles, each with an icon, a title that links to its page and a Learn more hint at its foot; the whole tile is one link. Two across on phones, up to four across on wide screens. Use for a short menu of topics or services, such as the ways to plan a visit."
 msgstr ""
 
-#: patterns/teaser-pictogram-list.php
+#: patterns/teaser-pictogram-list.php patterns/teaser-pictogram-tiles.php
 msgid "What we do for you"
 msgstr ""
 
-#: patterns/teaser-pictogram-list.php
+#: patterns/teaser-pictogram-list.php patterns/teaser-pictogram-tiles.php
 msgid "Four services from one workshop, each with a page of its own."
 msgstr ""
 
-#: patterns/teaser-pictogram-list.php
+#: patterns/teaser-pictogram-list.php patterns/teaser-pictogram-tiles.php
 msgid "Planning"
 msgstr ""
 
-#: patterns/teaser-pictogram-list.php
+#: patterns/teaser-pictogram-list.php patterns/teaser-pictogram-tiles.php
 msgid "A plan with every measure and a fixed price before any work starts."
 msgstr ""
 
-#: patterns/teaser-pictogram-list.php
+#: patterns/teaser-pictogram-list.php patterns/teaser-pictogram-tiles.php
 msgid "Learn more about planning"
 msgstr ""
 
-#: patterns/teaser-pictogram-list.php
+#: patterns/teaser-pictogram-list.php patterns/teaser-pictogram-tiles.php
 msgid "Building"
 msgstr ""
 
-#: patterns/teaser-pictogram-list.php
+#: patterns/teaser-pictogram-list.php patterns/teaser-pictogram-tiles.php
 msgid "Made in our own workshop and fitted by the people who built it."
 msgstr ""
 
-#: patterns/teaser-pictogram-list.php
+#: patterns/teaser-pictogram-list.php patterns/teaser-pictogram-tiles.php
 msgid "Learn more about building"
 msgstr ""
 
-#: patterns/teaser-pictogram-list.php
+#: patterns/teaser-pictogram-list.php patterns/teaser-pictogram-tiles.php
 msgid "Repair"
 msgstr ""
 
-#: patterns/teaser-pictogram-list.php
+#: patterns/teaser-pictogram-list.php patterns/teaser-pictogram-tiles.php
 msgid "Worn or damaged parts restored, so the piece stays in use."
 msgstr ""
 
-#: patterns/teaser-pictogram-list.php
+#: patterns/teaser-pictogram-list.php patterns/teaser-pictogram-tiles.php
 msgid "Learn more about repairs"
 msgstr ""
 
-#: patterns/teaser-pictogram-list.php
+#: patterns/teaser-pictogram-list.php patterns/teaser-pictogram-tiles.php
 msgid "A yearly check that finds small faults before they grow."
 msgstr ""
 
-#: patterns/teaser-pictogram-list.php
+#: patterns/teaser-pictogram-list.php patterns/teaser-pictogram-tiles.php
 msgid "Learn more about care"
 msgstr ""
 
@@ -4353,6 +4423,16 @@ msgstr ""
 #: patterns/teaser-pictogram-list.php
 msgctxt "Pattern description"
 msgid "Heading and a short intro above four cards, each with a small pictogram or drawing on the left, shown whole, and a title, one sentence and a link on the right. Two across on wide screens, a compact list on phones. Use for services or topics that have a pictogram and a page each."
+msgstr ""
+
+#: patterns/teaser-pictogram-tiles.php
+msgctxt "Pattern title"
+msgid "Service tiles with drawing"
+msgstr ""
+
+#: patterns/teaser-pictogram-tiles.php
+msgctxt "Pattern description"
+msgid "Heading and a short intro above four tiles in a grid with lines between them, each with a drawing or pictogram on top, shown whole, and a centered title, one sentence and a link below it. Four across on wide screens, two on tablets, one on phones. Use for services, ways or topics that have a drawing and a page each."
 msgstr ""
 
 #: patterns/teaser-posts-grid.php
@@ -4520,7 +4600,7 @@ msgid "https://leitvia.com"
 msgstr ""
 
 #: style.css
-msgid "Leitvia is an accessible block theme for full site editing, built on semantic design tokens. 99 patterns, 21 templates and 6 style variations cover blogs, magazines, company sites and WooCommerce shops. Built to meet WCAG 2.2 AA, and it loads nothing from other servers: fonts and images ship with the theme. Patterns use roles instead of fixed values, so editors and AI agents can change the whole design without breaking layout or contrast."
+msgid "Leitvia is an accessible block theme for full site editing, built on semantic design tokens. 103 patterns, 21 templates and 6 style variations cover blogs, magazines, company sites and WooCommerce shops. Built to meet WCAG 2.2 AA, and it loads nothing from other servers: fonts and images ship with the theme. Patterns use roles instead of fixed values, so editors and AI agents can change the whole design without breaking layout or contrast."
 msgstr ""
 
 #: style.css
@@ -4644,6 +4724,11 @@ msgstr ""
 #: styles/corporate-dark.json styles/corporate-light.json styles/swiss-editorial-dark.json styles/swiss-editorial-light.json styles/typography/corporate.json styles/typography/swiss.json theme.json
 msgctxt "Font family name"
 msgid "UI"
+msgstr ""
+
+#: styles/corporate-dark.json styles/corporate-light.json styles/swiss-editorial-dark.json styles/swiss-editorial-light.json styles/typography/corporate.json styles/typography/swiss.json theme.json
+msgctxt "Font family name"
+msgid "Accent"
 msgstr ""
 
 #: styles/corporate-light.json
@@ -4884,6 +4969,11 @@ msgstr ""
 #: theme.json
 msgctxt "Template part name"
 msgid "Post sidebar"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Category offer"
 msgstr ""
 
 #: theme.json

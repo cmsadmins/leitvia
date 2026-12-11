@@ -24,6 +24,7 @@
 	}
 	.wp-block-table tr > th[scope=row] {
 		word-break: normal;
+		overflow-wrap: break-word;
 	}
 }
 
@@ -31,7 +32,8 @@
  * Comparison: hairlines between rows, meta caps in the head, tabular figures. Columns of figures and prices align to
  * the end so they line up, columns of words to the start: functions.php marks the cells of a column whose body holds
  * only figures with is-figure. Rows cannot carry classes, so the highlighted row is the table footer (core "Footer section").
- * Columns size to their content even with fixed layout on, so words never break mid-word. Tables wider than the
+ * Columns size to their content even with fixed layout on, so words never break mid-word (WordPress 7.2 sets
+ * overflow-wrap anywhere on fixed-layout cells, which would let a column shrink to one letter; break-word keeps the width). Tables wider than the
  * screen scroll inside the figure, which functions.php makes a focusable region so arrow keys scroll it. The first
  * column stays in place while the others scroll under it, so a table wider than the screen (or under text zoom) shows
  * that it scrolls and every row keeps its label. The fixed cells need an opaque ground: surface behind the ink text,
@@ -54,6 +56,7 @@
 	border-bottom: 0.0625rem solid var(--wp--preset--color--stroke);
 	vertical-align: baseline;
 	word-break: normal;
+	overflow-wrap: break-word;
 }
 /* Low specificity, so the column alignment set in the editor still wins. */
 :where(.wp-block-table.is-style-comparison) :is(th, td) {

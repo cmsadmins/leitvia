@@ -310,6 +310,19 @@ html {
 	border-radius: 0;
 	background-color: var(--wp--preset--color--surface-alt);
 }
+/*
+ * A card on an ink, accent or inverse band takes the roles of the band, as text, links and buttons there do: its text
+ * stays the band text color, its ground the band lifted by a tenth of that color (as surface-alt on the dark page),
+ * so the pair of the band keeps nearly its ratio (WCAG 1.4.3). On an accent band the ground stays the band: a lift
+ * of on-accent would cost the pair its margin. The line takes the band text color at a third (card-accent: its variant).
+ */
+:is(.has-ink-background-color, .has-accent-background-color, .is-style-inverse) :is(.is-style-card, .is-style-card-accent):not(.has-background) {
+	border-color: color-mix(in srgb, currentcolor 35%, transparent);
+	background-color: color-mix(in srgb, currentcolor 10%, transparent);
+}
+.has-accent-background-color :is(.is-style-card, .is-style-card-accent):not(.has-background) {
+	background-color: transparent;
+}
 /* A card in a grid measures its width: below 22rem an icon beside the title goes above it, so titles keep two lines. */
 :is(.is-layout-grid, .wp-block-column) > .wp-block-group:is(.is-style-card, .is-style-card-accent) {
 	container-type: inline-size;

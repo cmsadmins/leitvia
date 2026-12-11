@@ -63,6 +63,11 @@
 					"slug": "ui",
 					"name": "UI",
 					"fontFamily": "\"IBM Plex Sans\", \"Segoe UI\", Arial, sans-serif"
+				},
+				{
+					"slug": "accent",
+					"name": "Accent",
+					"fontFamily": "var(--wp--preset--font-family--heading)"
 				}
 			]
 		}

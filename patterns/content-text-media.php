@@ -3,7 +3,7 @@
  * Title: Text and media
  * Slug: leitvia/content-text-media
  * Categories: text, media
- * Description: Square image next to a heading, two short paragraphs and a link. Use to explain one idea with a picture; switch the block style to Media right to swap the sides.
+ * Description: Square image next to a heading, two short paragraphs and a link. Use to explain one idea with a picture; for the image on the right give the core/columns block of the section (not its outer group) the block style Media right, className is-style-media-right.
  * Keywords: media, image, text, columns, split, about
  * Viewport Width: 1400
  *

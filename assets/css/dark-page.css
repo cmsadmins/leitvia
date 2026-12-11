@@ -40,6 +40,17 @@ body.leitvia-dark-page {
 	--wp--preset--color--on-button: var(--wp--preset--color--on-band-button, var(--lv-on-accent));
 	--wp--preset--color--button-hover: var(--lv-surface);
 	--wp--preset--color--on-button-hover: var(--lv-ground);
+	/* An Inverse band of a set with the role band would keep the ground of the page under text of that color. */
+	--wp--preset--color--band: var(--lv-surface);
+	--wp--custom--on-stage: var(--lv-surface);
+}
+/* A dimmed photo stays a dark stage with light text, also under the header. */
+.leitvia-dark-page .wp-block-cover.is-style-inverse:not([class*=-background-color]) {
+	background-color: var(--lv-ground);
+	color: var(--lv-surface);
+}
+.leitvia-dark-page .wp-block-cover.is-style-inverse:not([class*=-background-color]) > .wp-block-cover__inner-container {
+	color: inherit;
 }
 .leitvia-dark-page [class*=has-surface-extra-][class*=-background-color] {
 	--wp--preset--color--surface: var(--lv-surface);

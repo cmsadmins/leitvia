@@ -1,0 +1,36 @@
+/* From core--gallery.css: loads only when a block carries the class is-style-collage-overlap (variant_styles() in inc/styles.php). */
+/*
+ * Collage large and small (gallery style collage-overlap): two photos, the first over 82 % of the column, the second
+ * over 42 % at the lower right, reaching a quarter of the column width up into the first, set off by a ring in the
+ * ground of the section. The order in the document is the order of the layers. The first photo is square and the
+ * second a 4:5 portrait unless the image sets its own aspectRatio (inline, it wins over :where). min-width and
+ * max-width: core sizes two gallery images to half the row with a stronger id selector; the first one fills its row,
+ * the second wraps below it and its auto margin puts it on the right.
+ */
+.wp-block-gallery.has-nested-images.is-style-collage-overlap {
+	row-gap: 0;
+
+	& > figure:not(#individual-image) {
+		min-width: 82%;
+		margin: 0;
+	}
+	& > figure + figure:not(#individual-image) {
+		min-width: 0;
+		max-width: 42%;
+		margin: -25% 0 0 auto;
+	}
+	& > :first-child :where(img) {
+		aspect-ratio: 1;
+	}
+	& > * + * :where(img) {
+		aspect-ratio: 4/5;
+		box-shadow: 0 0 0 var(--wp--preset--spacing--xs) var(--leitvia-ring, var(--wp--preset--color--surface));
+	}
+}
+/* The ring takes the ground of the band around the gallery. */
+.has-surface-alt-background-color .is-style-collage-overlap {
+	--leitvia-ring: var(--wp--preset--color--surface-alt);
+}
+:is(.is-style-inverse, .has-ink-background-color) .is-style-collage-overlap {
+	--leitvia-ring: var(--wp--preset--color--ink);
+}

@@ -1,0 +1,16 @@
+/* From core--group.css: loads only when a block carries the class leitvia-grid-lines (variant_styles() in inc/styles.php). */
+/*
+ * Grid with lines (teaser-pictogram-tiles, content-answer-facts-cards): the cells stand without a gap and each draws its
+ * own hairline (border of the block). Each one reaches over its neighbour on the right and below by that line, so a single
+ * line runs between two cells, at every number of columns.
+ */
+.leitvia-grid-lines.is-layout-grid > * {
+	margin: 0 -1px -1px 0;
+}
+/*
+ * Fewer than four cells: the grid keeps no empty column (core fills the row with auto-fill), the cells share the whole
+ * width, as many in a row as fit at 14rem. From four cells on the column count of the block applies.
+ */
+.leitvia-grid-lines.is-layout-grid:not(:has(> :nth-child(4))) {
+	grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+}

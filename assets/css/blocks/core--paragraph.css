@@ -80,12 +80,13 @@
 }
 
 /* Highlight: bold, its link underlined in the accent (on dark bands the accent of the contract for them), so the text
-   keeps the color of its band and its contrast; the line is decoration, bold and underline carry the mark. */
+   keeps the color of its band and its contrast; the line is decoration, bold and underline carry the mark. A token set
+   with the optional role highlight colors the line with it. */
 .is-style-highlight {
 	font-weight: 700;
 
 	& a {
-		text-decoration: underline var(--wp--custom--inverse-accent, var(--wp--preset--color--accent)) 0.125em;
+		text-decoration: underline var(--wp--custom--inverse-accent, var(--wp--preset--color--highlight, var(--wp--preset--color--accent))) 0.125em;
 	}
 }
 

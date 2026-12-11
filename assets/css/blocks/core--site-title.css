@@ -2,6 +2,10 @@
 header .has-ink-background-color.has-background .wp-block-site-title a:not(:hover, :focus-visible) {
 	text-decoration: none;
 }
+/* The name keeps its words whole; beside a wide logo it would shrink to single letters (core--paragraph.css). */
+.wp-block-site-title {
+	overflow-wrap: break-word;
+}
 /* Below 600 px the site title of a header with a top bar over a colored row takes the lead size. */
 @media (width < 37.5rem) {
 	.wp-block-group:has(> .leitvia-header-top:first-child + .has-background) .wp-block-site-title {

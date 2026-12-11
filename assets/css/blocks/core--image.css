@@ -122,3 +122,22 @@
 .wp-block-image.is-style-screen > a {
 	display: block;
 }
+
+/*
+ * Image style arch: from tablet width the ratio of the block (moved into --leitvia-arch-ratio on render, inc/blocks/
+ * image.php), on phones a portrait 4:5, so a landscape photo keeps a high arch there instead of a flat bow; a motif
+ * wider than 4:3 (is-arch-wide) a square, so it keeps more than its middle.
+ */
+.is-style-arch img {
+	aspect-ratio: var(--leitvia-arch-ratio, auto);
+}
+@media (max-width: 48.8125rem) {
+	.is-style-arch img {
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+	}
+	.is-arch-wide img {
+		aspect-ratio: 1;
+	}
+}

@@ -94,9 +94,15 @@ function register_block_style_variations(): void {
 			'overlap'    => __( 'Overlap', 'leitvia' ),
 			// Full-width columns whose image covers its cell from edge to edge, see core--columns.css.
 			'media-fill' => __( 'Image fills the cell', 'leitvia' ),
+			// One below the other at every width, the first column centred, see assets/css/variants/core--columns.is-style-stacked.css.
+			'stacked'    => __( 'Stacked', 'leitvia' ),
 		),
 		'core/buttons'    => array(
 			'header-action' => __( 'Header action', 'leitvia' ),
+		),
+		// Small round mark with a hairline for a row of jump links or tags, see core/button in theme.json and core--button.css.
+		'core/button'     => array(
+			'chip' => __( 'Chip', 'leitvia' ),
 		),
 		'core/paragraph'  => array(
 			'badge'     => __( 'Badge', 'leitvia' ),
@@ -108,9 +114,11 @@ function register_block_style_variations(): void {
 		'core/quote'      => array(
 			'compact' => __( 'Compact', 'leitvia' ),
 		),
-		// A third above display for page titles and claims, see elements.css.
+		// A third above display for page titles and claims, see elements.css. Eyebrow as on the paragraph, for a short label
+		// that is a heading of its own, such as the column heads of a footer (core--paragraph.css).
 		'core/heading'    => array(
 			'display-xl' => __( 'Display extra large', 'leitvia' ),
+			'eyebrow'    => __( 'Eyebrow', 'leitvia' ),
 		),
 		'core/post-title' => array(
 			'display-xl' => __( 'Display extra large', 'leitvia' ),
@@ -138,6 +146,8 @@ function register_block_style_variations(): void {
 			'full-height'           => __( 'Full height', 'leitvia' ),
 			// Logo images of one height, see "Logo row" in assets/css/variants/core--group.is-style-logos.css.
 			'logos'                 => __( 'Logo row', 'leitvia' ),
+			// The framed cells of a grid without their frame, see assets/css/variants/core--group.is-style-unframed.css.
+			'unframed'              => __( 'Cells without frame', 'leitvia' ),
 		),
 		'core/navigation' => array(
 			'uppercase'   => __( 'Capitals', 'leitvia' ),
@@ -151,10 +161,14 @@ function register_block_style_variations(): void {
 			'illustration' => __( 'Illustration', 'leitvia' ),
 			// A screenshot in the frame of a browser window, see core--image.css.
 			'screen'       => __( 'Screen', 'leitvia' ),
+			// Round arch at the top, straight at the bottom: the pill radius on the upper corners, see core/image in theme.json.
+			'arch'         => __( 'Arch', 'leitvia' ),
 		),
-		// Three to five photos set off and overlapping a little (pattern content-photo-collage), see core--gallery.css.
+		// Two to five photos set off and overlapping a little (pattern content-photo-collage), see core--gallery.css.
 		'core/gallery'    => array(
-			'collage' => __( 'Collage', 'leitvia' ),
+			'collage'         => __( 'Collage', 'leitvia' ),
+			// A large photo and a small one over its lower right corner, see assets/css/variants/core--gallery.is-style-collage-overlap.css.
+			'collage-overlap' => __( 'Collage large and small', 'leitvia' ),
 		),
 		'core/table'      => array(
 			'comparison' => __( 'Comparison', 'leitvia' ),

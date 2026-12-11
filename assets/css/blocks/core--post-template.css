@@ -8,6 +8,10 @@
 	--leitvia-post-m: var(--wp--preset--font-size--heading-m);
 	--leitvia-post-l: var(--wp--preset--font-size--heading-l);
 }
+/* In a query laid out as a row the list is as wide as its posts, and a size container reports no width of its own. */
+.wp-block-query.is-layout-flex > .wp-block-post-template > .wp-block-post {
+	container-type: normal;
+}
 .wp-block-post-template .wp-block-post-title {
 	--wp--preset--font-size--heading-s: clamp(1.125rem, 8cqi, var(--leitvia-post-s));
 	--wp--preset--font-size--heading-m: clamp(1.125rem, 8cqi, var(--leitvia-post-m));
