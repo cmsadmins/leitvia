@@ -75,3 +75,15 @@
 		}
 	}
 }
+
+/* A page with fewer than two headings has no table of contents: its empty column goes, the text starts under the title. */
+.wp-block-column.leitvia-toc:empty {
+	display: none;
+}
+
+/* Buttons at the right end of a row (cta-banner-row) line up with the text once the columns stack. */
+@media (max-width: 781px) {
+	.wp-block-column > .is-content-justification-right.wp-block-buttons {
+		justify-content: start;
+	}
+}

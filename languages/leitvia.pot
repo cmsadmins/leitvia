@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Leitvia 1.2.76\n"
+"Project-Id-Version: Leitvia 1.2.78\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/leitvia\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -231,6 +231,10 @@ msgid "Larger on large screens"
 msgstr ""
 
 #: inc/setup.php
+msgid "Only without a logo"
+msgstr ""
+
+#: inc/setup.php
 msgid "Note"
 msgstr ""
 
@@ -319,6 +323,10 @@ msgid "Arch"
 msgstr ""
 
 #: inc/setup.php
+msgid "Light version"
+msgstr ""
+
+#: inc/setup.php
 msgid "Collage"
 msgstr ""
 
@@ -328,6 +336,10 @@ msgstr ""
 
 #: inc/setup.php
 msgid "Comparison"
+msgstr ""
+
+#: inc/setup.php
+msgid "Log"
 msgstr ""
 
 #: inc/setup.php
@@ -351,6 +363,10 @@ msgid "Download"
 msgstr ""
 
 #: inc/setup.php
+msgid "Cards in line"
+msgstr ""
+
+#: inc/setup.php
 msgid "Chips"
 msgstr ""
 
@@ -358,11 +374,11 @@ msgstr ""
 msgid "Leitvia"
 msgstr ""
 
-#: inc/setup.php patterns/proof-logos-tiers.php patterns/proof-logos.php
+#: inc/setup.php patterns/footer-mega.php patterns/proof-logos-tiers.php patterns/proof-logos.php patterns/teaser-logo-cards.php
 msgid "Tervane"
 msgstr ""
 
-#: inc/setup.php patterns/proof-logos-tiers.php patterns/proof-logos.php
+#: inc/setup.php patterns/footer-mega.php patterns/proof-logos-tiers.php patterns/proof-logos.php patterns/teaser-logo-cards.php
 msgid "Kolmar Works"
 msgstr ""
 
@@ -370,11 +386,11 @@ msgstr ""
 msgid "Brinnel & Co"
 msgstr ""
 
-#: inc/setup.php patterns/proof-logos-tiers.php patterns/proof-logos.php
+#: inc/setup.php patterns/footer-mega.php patterns/proof-logos-tiers.php patterns/proof-logos.php patterns/teaser-logo-cards.php
 msgid "Halvera"
 msgstr ""
 
-#: inc/setup.php patterns/proof-logos-tiers.php patterns/proof-logos.php
+#: inc/setup.php patterns/proof-logos-tiers.php patterns/proof-logos.php patterns/teaser-logo-cards.php
 msgid "Marlow Fenn"
 msgstr ""
 
@@ -861,7 +877,7 @@ msgstr ""
 
 #: patterns/content-comparison.php
 msgctxt "Pattern description"
-msgid "Eyebrow, heading and short intro above a wide comparison table with a header row of options, one row per feature, a last row linking to each option and a caption with source and date. Use on product and comparison pages when three or four options differ feature by feature."
+msgid "Eyebrow, heading and short intro above a wide comparison table with a header row of options, one row per feature, a last row linking to each option and a caption with source and date. Use on product and comparison pages when two to four options or providers differ feature by feature."
 msgstr ""
 
 #: patterns/content-divider.php
@@ -1026,7 +1042,7 @@ msgstr ""
 msgid "Spots weak admin accounts and repeated failed logins from the same network."
 msgstr ""
 
-#: patterns/content-feature-catalog.php
+#: patterns/content-feature-catalog.php patterns/hero-split-panel-tiles.php
 msgid "File changes"
 msgstr ""
 
@@ -1594,6 +1610,56 @@ msgctxt "Pattern description"
 msgid "Two to five photos set off against each other and overlapping a little next to an eyebrow, a heading, a short lead, a paragraph and a button. On phones the photos stand in two offset columns without overlap. Use for people, trips and groups with several photos; switch the columns to the block style Media right to put the photos on the right."
 msgstr ""
 
+#: patterns/content-points-beside.php
+msgid "What every plan includes"
+msgstr ""
+
+#: patterns/content-points-beside.php
+msgid "The same care for a small site and a large one, with no extra charge for any of it."
+msgstr ""
+
+#: patterns/content-points-beside.php
+msgid "Nightly backups"
+msgstr ""
+
+#: patterns/content-points-beside.php
+msgid "A copy of the whole site every night, kept for thirty days."
+msgstr ""
+
+#: patterns/content-points-beside.php
+msgid "Updates tried first"
+msgstr ""
+
+#: patterns/content-points-beside.php
+msgid "Each update runs on a copy before it reaches the live site."
+msgstr ""
+
+#: patterns/content-points-beside.php
+msgid "Checks every minute"
+msgstr ""
+
+#: patterns/content-points-beside.php
+msgid "When the site stops answering, you hear it from us first."
+msgstr ""
+
+#: patterns/content-points-beside.php
+msgid "One contact"
+msgstr ""
+
+#: patterns/content-points-beside.php
+msgid "Questions go to the person who already knows your site."
+msgstr ""
+
+#: patterns/content-points-beside.php
+msgctxt "Pattern title"
+msgid "Points beside heading"
+msgstr ""
+
+#: patterns/content-points-beside.php
+msgctxt "Pattern description"
+msgid "Heading and a short lead on the left third, four points two by two on the right, each with a title and one sentence below a fine line. One below the other on phones. Use for what one feature or plan covers, when each point needs a sentence but no figure, icon or link."
+msgstr ""
+
 #: patterns/content-price-list-services.php
 msgid "Prices and how long each service takes"
 msgstr ""
@@ -1856,6 +1922,122 @@ msgctxt "Pattern description"
 msgid "A single large quotation with its source on a tinted background. Use to let a client, reader or author speak in their own words."
 msgstr ""
 
+#: patterns/content-row-list-badges.php
+msgid "What it solves on your site"
+msgstr ""
+
+#: patterns/content-row-list-badges.php
+msgid "Forms that fill up with spam"
+msgstr ""
+
+#: patterns/content-row-list-badges.php
+msgid "Every form checks that a person sent it and drops throwaway addresses before they reach your inbox."
+msgstr ""
+
+#: patterns/content-row-list-badges.php
+msgid "Included in Free"
+msgstr ""
+
+#: patterns/content-row-list-badges.php
+msgid "Backups nobody has tested"
+msgstr ""
+
+#: patterns/content-row-list-badges.php
+msgid "A restore runs every week on a copy of the site, and you get a note when one fails."
+msgstr ""
+
+#: patterns/content-row-list-badges.php
+msgid "From Pro"
+msgstr ""
+
+#: patterns/content-row-list-badges.php
+msgid "Updates that break the layout"
+msgstr ""
+
+#: patterns/content-row-list-badges.php
+msgid "Each update is tried on a copy first; the live site only changes when the copy looks the same."
+msgstr ""
+
+#: patterns/content-row-list-badges.php
+msgid "Slow pages at peak hours"
+msgstr ""
+
+#: patterns/content-row-list-badges.php
+msgid "Pages are cached at the edge for an hour and refresh as soon as you publish a change."
+msgstr ""
+
+#: patterns/content-row-list-badges.php
+msgctxt "Pattern title"
+msgid "Row list with badges"
+msgstr ""
+
+#: patterns/content-row-list-badges.php
+msgctxt "Pattern description"
+msgid "Heading above four rows over the full width, each with a title, one sentence and a small badge at its end that names the plan or status, fine lines between the rows. Use for the problems a product solves or the features of a plan, when each row needs a mark instead of a link."
+msgstr ""
+
+#: patterns/content-row-list.php
+msgid "Start where you are"
+msgstr ""
+
+#: patterns/content-row-list.php
+msgid "I run a small shop"
+msgstr ""
+
+#: patterns/content-row-list.php
+msgid "Set up the catalogue, payments and shipping in one afternoon, with help at every step."
+msgstr ""
+
+#: patterns/content-row-list.php
+msgid "See the shop setup"
+msgstr ""
+
+#: patterns/content-row-list.php
+msgid "I work in a team"
+msgstr ""
+
+#: patterns/content-row-list.php
+msgid "Shared projects, roles for every member and one bill for the whole team."
+msgstr ""
+
+#: patterns/content-row-list.php
+msgid "See the team plans"
+msgstr ""
+
+#: patterns/content-row-list.php
+msgid "I look after client sites"
+msgstr ""
+
+#: patterns/content-row-list.php
+msgid "One account for every client, with a report per site you can send as it is."
+msgstr ""
+
+#: patterns/content-row-list.php
+msgid "See the agency setup"
+msgstr ""
+
+#: patterns/content-row-list.php
+msgid "I only need the data"
+msgstr ""
+
+#: patterns/content-row-list.php
+msgid "The same figures as a feed and an export, updated every hour, free up to a fair limit."
+msgstr ""
+
+#: patterns/content-row-list.php
+msgid "Read the data guide"
+msgstr ""
+
+#: patterns/content-row-list.php
+msgctxt "Pattern title"
+msgid "Row list with icons"
+msgstr ""
+
+#: patterns/content-row-list.php
+msgctxt "Pattern description"
+msgid "Heading above four rows over the full width, each with an icon, a title, one sentence and a link at its end, fine lines between the rows. Use for the ways into an offer, such as where different visitors start, when each way has a page of its own."
+msgstr ""
+
 #: patterns/content-statement.php
 msgid "We would rather publish one honest page than ten that only fill space."
 msgstr ""
@@ -1876,6 +2058,56 @@ msgstr ""
 #: patterns/content-statement.php
 msgctxt "Pattern description"
 msgid "One sentence in display size across the full content width on the accent color, with a short explanation and a link below it. Use once per page to state a principle or a promise; it counts as a break in the composition rules."
+msgstr ""
+
+#: patterns/content-stats-beside.php
+msgid "Open figures, checked every month"
+msgstr ""
+
+#: patterns/content-stats-beside.php
+msgid "Counted from our own records on the first of each month."
+msgstr ""
+
+#: patterns/content-stats-beside.php
+msgid "12k"
+msgstr ""
+
+#: patterns/content-stats-beside.php
+msgid "Sites in use"
+msgstr ""
+
+#: patterns/content-stats-beside.php
+msgid "98%"
+msgstr ""
+
+#: patterns/content-stats-beside.php
+msgid "Renew after a year"
+msgstr ""
+
+#: patterns/content-stats-beside.php
+msgid "24"
+msgstr ""
+
+#: patterns/content-stats-beside.php
+msgid "Countries"
+msgstr ""
+
+#: patterns/content-stats-beside.php
+msgid "4 h"
+msgstr ""
+
+#: patterns/content-stats-beside.php
+msgid "Average reply time"
+msgstr ""
+
+#: patterns/content-stats-beside.php
+msgctxt "Pattern title"
+msgid "Key figures beside heading"
+msgstr ""
+
+#: patterns/content-stats-beside.php
+msgctxt "Pattern description"
+msgid "Heading and a short lead on the left third, or the lead alone, four large static figures in one row on the right, each with a label below a fine line. Two by two on narrower screens. Use for a few figures that back up a claim, right after the hero."
 msgstr ""
 
 #: patterns/content-stats.php
@@ -1972,6 +2204,56 @@ msgstr ""
 #: patterns/content-steps-images.php
 msgctxt "Pattern description"
 msgid "Heading above four numbered steps side by side, each with a small image, a large number in the heading font, a title and one or two sentences; on narrow screens they stack one below the other. Use to show how a job runs in three to five steps when each step has a photo or a drawing, without a long section per step."
+msgstr ""
+
+#: patterns/content-steps-labels.php
+msgid "How it works"
+msgstr ""
+
+#: patterns/content-steps-labels.php
+msgid "Step %d"
+msgstr ""
+
+#: patterns/content-steps-labels.php
+msgid "Sign up"
+msgstr ""
+
+#: patterns/content-steps-labels.php
+msgid "Create an account with your email address; no card needed for the free plan."
+msgstr ""
+
+#: patterns/content-steps-labels.php
+msgid "Connect"
+msgstr ""
+
+#: patterns/content-steps-labels.php
+msgid "Add your site with the plugin or one line of code, whichever suits you."
+msgstr ""
+
+#: patterns/content-steps-labels.php
+msgid "Choose"
+msgstr ""
+
+#: patterns/content-steps-labels.php
+msgid "Pick the checks you want and who gets a note when one finds something."
+msgstr ""
+
+#: patterns/content-steps-labels.php
+msgid "Relax"
+msgstr ""
+
+#: patterns/content-steps-labels.php
+msgid "Reports arrive once a week, and an alert only when something needs you."
+msgstr ""
+
+#: patterns/content-steps-labels.php
+msgctxt "Pattern title"
+msgid "Steps with labels"
+msgstr ""
+
+#: patterns/content-steps-labels.php
+msgctxt "Pattern description"
+msgid "Heading above four steps in one row, each with a small Step label in the accent color, a title and a short description under a fine line; the line of the first step is in the accent color. Two by two on narrower screens, never three and one. Use for a short setup or how a service works, when big numbers would be too loud."
 msgstr ""
 
 #: patterns/content-steps.php
@@ -2118,6 +2400,36 @@ msgctxt "Pattern description"
 msgid "Heading, paragraphs and a subheading in the reading width, without an image. Use for a longer explanation that needs nothing beside it, between sections with images."
 msgstr ""
 
+#: patterns/content-tool.php
+msgid "Work out your monthly cost in a minute"
+msgstr ""
+
+#: patterns/content-tool.php
+msgid "Enter the size of your team and how often you need us. The result updates as you type and stays on this page."
+msgstr ""
+
+#: patterns/content-tool.php
+msgid "[Shortcode or block of the plugin]"
+msgstr ""
+
+#: patterns/content-tool.php
+msgid "How the result comes about"
+msgstr ""
+
+#: patterns/content-tool.php
+msgid "The figures are an estimate from our current prices, without tax. Your offer may differ once we know the details; nothing you enter here is saved or sent."
+msgstr ""
+
+#: patterns/content-tool.php
+msgctxt "Pattern title"
+msgid "Tool or plugin output"
+msgstr ""
+
+#: patterns/content-tool.php
+msgctxt "Pattern description"
+msgid "Heading and short intro above the output of a plugin at wide width, such as a calculator, a form, a statistic or a map, and a short explanation of how to use it below. The placeholder in the middle gives way to the shortcode block or the block of the plugin."
+msgstr ""
+
 #: patterns/content-two-columns.php
 msgid "A small studio that prefers fewer, longer projects over many quick ones."
 msgstr ""
@@ -2204,20 +2516,90 @@ msgctxt "Pattern description"
 msgid "Heading and a short lead above a video in the wide width with poster and caption, then a folded transcript and a small note for a label or the source in the reading width. Use for a video that stays accessible without sound; set the video to the text width for a small screen recording."
 msgstr ""
 
-#: patterns/cta-banner.php
+#: patterns/cta-action-bar.php
+msgid "Quick contact"
+msgstr ""
+
+#: patterns/cta-action-bar.php patterns/cta-contact-buttons.php patterns/cta-contact.php patterns/footer-mega.php
+msgid "+442079460958"
+msgstr ""
+
+#: patterns/cta-action-bar.php patterns/cta-contact.php
+msgid "Call"
+msgstr ""
+
+#: patterns/cta-action-bar.php patterns/header-utility.php
+msgid "Directions"
+msgstr ""
+
+#: patterns/cta-action-bar.php patterns/cta-contact-buttons.php patterns/cta-contact.php patterns/footer-mega.php
+msgid "hello@example.com"
+msgstr ""
+
+#: patterns/cta-action-bar.php patterns/header-grid.php
+msgid "Message"
+msgstr ""
+
+#: patterns/cta-action-bar.php
+msgctxt "Pattern title"
+msgid "Mobile action bar"
+msgstr ""
+
+#: patterns/cta-action-bar.php
+msgctxt "Pattern description"
+msgid "A bar fixed to the bottom of phone screens with three links, each an icon above a word: call, directions and message. Wide screens and print do not show it."
+msgstr ""
+
+#: patterns/cta-banner-inverse.php patterns/cta-banner.php
 msgid "Taking on two projects for spring"
 msgstr ""
 
-#: patterns/cta-banner.php
+#: patterns/cta-banner-inverse.php patterns/cta-banner.php
 msgid "Make your next website the last big rebuild."
 msgstr ""
 
-#: patterns/cta-banner.php
+#: patterns/cta-banner-inverse.php patterns/cta-banner.php
 msgid "Tell us where things stand today. We reply within two working days with honest questions and a first rough plan."
 msgstr ""
 
-#: patterns/cta-banner.php
+#: patterns/cta-banner-inverse.php patterns/cta-banner.php
 msgid "Book an introductory call"
+msgstr ""
+
+#: patterns/cta-banner-inverse.php
+msgctxt "Pattern title"
+msgid "Call to action banner, dark"
+msgstr ""
+
+#: patterns/cta-banner-inverse.php
+msgctxt "Pattern description"
+msgid "Full-width dark band (block style Inverse) with a large heading, a short note and one button in the button colors of bands. Use once near the end of a page to ask for the main action when the accent color should not fill a whole band."
+msgstr ""
+
+#: patterns/cta-banner-row.php
+msgid "Start free, stay as long as you like"
+msgstr ""
+
+#: patterns/cta-banner-row.php
+msgid "Set up your first project in a few minutes. No card needed, and you can leave at any time."
+msgstr ""
+
+#: patterns/cta-banner-row.php patterns/header-cta-link.php
+msgid "Create a free account"
+msgstr ""
+
+#: patterns/cta-banner-row.php patterns/hero-text-facts.php
+msgid "See the plans"
+msgstr ""
+
+#: patterns/cta-banner-row.php
+msgctxt "Pattern title"
+msgid "Call to action in one row"
+msgstr ""
+
+#: patterns/cta-banner-row.php
+msgctxt "Pattern description"
+msgid "Full-width accent band in one row: heading and one sentence on the left, two buttons side by side on the right, with moderate space above and below. Use once near the end of a page when there are two ways to start, such as a free account and the plans."
 msgstr ""
 
 #: patterns/cta-banner.php
@@ -2238,16 +2620,8 @@ msgstr ""
 msgid "On the phone Monday to Thursday, 9:00 to 17:00. An email reaches us at any time."
 msgstr ""
 
-#: patterns/cta-contact-buttons.php patterns/cta-contact.php patterns/footer-mega.php
-msgid "+442079460958"
-msgstr ""
-
 #: patterns/cta-contact-buttons.php
 msgid "Call +44 20 7946 0958"
-msgstr ""
-
-#: patterns/cta-contact-buttons.php patterns/cta-contact.php patterns/footer-mega.php
-msgid "hello@example.com"
 msgstr ""
 
 #: patterns/cta-contact-buttons.php
@@ -2278,10 +2652,6 @@ msgstr ""
 
 #: patterns/cta-contact.php
 msgid "Write to"
-msgstr ""
-
-#: patterns/cta-contact.php
-msgid "Call"
 msgstr ""
 
 #: patterns/cta-contact.php patterns/footer-mega.php
@@ -2414,7 +2784,7 @@ msgstr ""
 msgid "Reading list"
 msgstr ""
 
-#: patterns/footer-columns.php patterns/footer-mega.php patterns/hidden-page-checkout-footer.php patterns/hidden-page-footer.php
+#: patterns/footer-columns.php patterns/footer-mega.php patterns/hidden-page-app-footer.php patterns/hidden-page-checkout-footer.php patterns/hidden-page-footer.php
 msgid "Legal"
 msgstr ""
 
@@ -2422,15 +2792,15 @@ msgstr ""
 msgid "Imprint"
 msgstr ""
 
-#: patterns/footer-columns.php patterns/footer-grid.php patterns/footer-mega.php patterns/footer-minimal.php patterns/footer-newsletter.php patterns/hidden-page-checkout-footer.php patterns/hidden-page-footer.php
+#: patterns/footer-columns.php patterns/footer-grid.php patterns/footer-mega.php patterns/footer-minimal.php patterns/footer-newsletter.php patterns/hidden-page-app-footer.php patterns/hidden-page-checkout-footer.php patterns/hidden-page-footer.php
 msgid "Privacy policy"
 msgstr ""
 
-#: patterns/footer-columns.php patterns/hidden-page-footer.php
+#: patterns/footer-columns.php patterns/hero-split-panel-tiles.php patterns/hidden-page-footer.php
 msgid "Accessibility"
 msgstr ""
 
-#: patterns/footer-columns.php patterns/footer-grid.php patterns/footer-mega.php patterns/footer-minimal.php patterns/footer-newsletter.php patterns/hidden-page-checkout-footer.php patterns/hidden-page-footer.php
+#: patterns/footer-columns.php patterns/footer-grid.php patterns/footer-mega.php patterns/footer-minimal.php patterns/footer-newsletter.php patterns/hidden-page-app-footer.php patterns/hidden-page-checkout-footer.php patterns/hidden-page-footer.php
 msgid "Cookie settings"
 msgstr ""
 
@@ -2456,18 +2826,6 @@ msgstr ""
 
 #: patterns/footer-mega.php
 msgid "We build and run websites for product teams that need them fast, accessible and easy to change. Independent since 2014 and still owned by the people who do the work."
-msgstr ""
-
-#: patterns/footer-mega.php
-msgid "Hosted on servers in the EU"
-msgstr ""
-
-#: patterns/footer-mega.php
-msgid "99.95% uptime over the last twelve months"
-msgstr ""
-
-#: patterns/footer-mega.php
-msgid "Support from the engineers who build it"
 msgstr ""
 
 #: patterns/footer-mega.php
@@ -2534,7 +2892,7 @@ msgstr ""
 msgid "Resources"
 msgstr ""
 
-#: patterns/footer-mega.php patterns/hidden-page-docs-sidebar.php
+#: patterns/footer-mega.php patterns/hidden-page-app-header.php patterns/hidden-page-docs-sidebar.php
 msgid "Documentation"
 msgstr ""
 
@@ -2571,6 +2929,26 @@ msgid "Partners"
 msgstr ""
 
 #: patterns/footer-mega.php
+msgid "Apps"
+msgstr ""
+
+#: patterns/footer-mega.php patterns/proof-logos-tiers.php patterns/proof-logos.php patterns/teaser-logo-cards.php
+msgid "Brinnel and Co"
+msgstr ""
+
+#: patterns/footer-mega.php
+msgid "Hosted on servers in the EU"
+msgstr ""
+
+#: patterns/footer-mega.php
+msgid "99.95% uptime over the last twelve months"
+msgstr ""
+
+#: patterns/footer-mega.php
+msgid "Support from the engineers who build it"
+msgstr ""
+
+#: patterns/footer-mega.php
 msgid "Terms of service"
 msgstr ""
 
@@ -2593,7 +2971,7 @@ msgstr ""
 
 #: patterns/footer-mega.php
 msgctxt "Pattern description"
-msgid "Dark footer with a brand column of pitch, trust facts and contact details, four link columns, legal links, social links, a slot for a language switcher and a back to top link."
+msgid "Dark footer with a brand column of site logo, pitch and contact details, five columns of plain links (the last a list of product logos), a row of trust facts with check marks beside the copyright line, legal links, social links, a slot for a language switcher and a back to top link."
 msgstr ""
 
 #: patterns/footer-minimal.php patterns/footer-newsletter.php patterns/hidden-page-sidebar.php
@@ -2636,7 +3014,7 @@ msgctxt "Pattern description"
 msgid "Accent footer with a newsletter row of heading, short promise and subscribe button above the site title, the copyright line and a short navigation."
 msgstr ""
 
-#: patterns/header-centered.php patterns/header-cta.php patterns/header-default.php patterns/header-grid.php patterns/header-masthead.php patterns/header-minimal.php patterns/header-search-cta.php patterns/header-search.php patterns/header-shop.php patterns/header-split.php patterns/header-two-rows.php patterns/header-utility.php
+#: patterns/header-centered.php patterns/header-cta-link.php patterns/header-cta.php patterns/header-default.php patterns/header-grid.php patterns/header-masthead.php patterns/header-minimal.php patterns/header-search-cta.php patterns/header-search.php patterns/header-shop.php patterns/header-split.php patterns/header-two-rows.php patterns/header-utility.php
 msgid "Main navigation"
 msgstr ""
 
@@ -2648,6 +3026,20 @@ msgstr ""
 #: patterns/header-centered.php
 msgctxt "Pattern description"
 msgid "The site title large and centered like a magazine masthead, a fine line and the main navigation centered below."
+msgstr ""
+
+#: patterns/header-cta-link.php
+msgid "Log in"
+msgstr ""
+
+#: patterns/header-cta-link.php
+msgctxt "Pattern title"
+msgid "Header with text link and button"
+msgstr ""
+
+#: patterns/header-cta-link.php
+msgctxt "Pattern description"
+msgid "Site logo and title on the left, the main navigation, a plain text link such as Log in and one button for the main action on the right, above a fine line."
 msgstr ""
 
 #: patterns/header-cta.php patterns/header-search-cta.php
@@ -2672,10 +3064,6 @@ msgstr ""
 #: patterns/header-default.php
 msgctxt "Pattern description"
 msgid "Site logo and title on the left and the main navigation on the right above a fine line, collapsing into a menu button on small screens."
-msgstr ""
-
-#: patterns/header-grid.php
-msgid "Message"
 msgstr ""
 
 #: patterns/header-grid.php patterns/proof-team-bio.php
@@ -2788,10 +3176,6 @@ msgstr ""
 
 #: patterns/header-utility.php
 msgid "Call +44 20 7946 0000"
-msgstr ""
-
-#: patterns/header-utility.php
-msgid "Directions"
 msgstr ""
 
 #: patterns/header-utility.php
@@ -3072,6 +3456,256 @@ msgctxt "Pattern description"
 msgid "Two-column page intro with heading, lead text and buttons next to a tall image. Use when a picture should carry the first impression."
 msgstr ""
 
+#: patterns/hero-split-panel-table.php patterns/hero-split-panel-tiles.php
+msgid "Keep every site you run safe and up to date."
+msgstr ""
+
+#: patterns/hero-split-panel-table.php patterns/hero-split-panel-tiles.php
+msgid "Updates, backups and checks run on their own and report in one place. You step in only when something needs a person."
+msgstr ""
+
+#: patterns/hero-split-panel-table.php patterns/hero-split-panel-tiles.php
+msgid "Start for free"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php patterns/hero-split-panel-tiles.php
+msgid "View pricing"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php patterns/hero-split-panel-tiles.php
+msgid "Free plan for one site"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php patterns/hero-split-panel-tiles.php
+msgid "No card needed"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php patterns/hero-split-panel-tiles.php
+msgid "Hosted in the EU"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "How one event travels"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Example, documentation addresses"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Time"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Source"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Address"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Event"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Status"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Web"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Backup finished"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "2.1 GB, kept for 30 days"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Done"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Plugin updated"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Tried on a copy first"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Server"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Login blocked"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Unknown network"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Blocked"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Certificate renewed"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Valid for 90 days"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgid "Each event reaches the report within a minute."
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgctxt "Pattern title"
+msgid "Hero split with a status table"
+msgstr ""
+
+#: patterns/hero-split-panel-table.php
+msgctxt "Pattern description"
+msgid "Two-column page intro with large heading, lead text, two buttons and a row of check marks next to a dark panel with a title line, a short table of events with time, source, address, event and status, and a footnote. Use when a product shows what it does as a few logged events instead of a photo."
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgid "Sixteen checks, each with its own switch"
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgid "3 ran in the last hour"
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgid "Backups"
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgid "Updates"
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgid "Uptime"
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgid "Certificates"
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgid "Broken links"
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgid "Page speed"
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgid "Forms"
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgid "Comments"
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgid "Logins"
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgid "Database"
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgid "Search index"
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgid "Cookies"
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgid "Redirects"
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgid "Disk space"
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgid "All checks run on the free plan."
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgctxt "Pattern title"
+msgid "Hero split with a panel of tiles"
+msgstr ""
+
+#: patterns/hero-split-panel-tiles.php
+msgctxt "Pattern description"
+msgid "Two-column page intro with large heading, lead text, two buttons and a row of check marks next to a dark panel with a title line, sixteen small tiles four across, a few of them in the accent color, and a footnote. Use when a product has many parts or checks and the panel shows them all at a glance."
+msgstr ""
+
+#: patterns/hero-split-panel.php
+msgid "Website care"
+msgstr ""
+
+#: patterns/hero-split-panel.php
+msgid "See what happens on your site while you sleep."
+msgstr ""
+
+#: patterns/hero-split-panel.php
+msgid "Every update, backup and blocked attack lands in one log. You read it in the morning, we act on it at night."
+msgstr ""
+
+#: patterns/hero-split-panel.php
+msgid "Start the free trial"
+msgstr ""
+
+#: patterns/hero-split-panel.php
+msgid "See how it works"
+msgstr ""
+
+#: patterns/hero-split-panel.php
+msgid "Live log"
+msgstr ""
+
+#: patterns/hero-split-panel.php
+msgid "09:41 Backup finished, 2.1 GB"
+msgstr ""
+
+#: patterns/hero-split-panel.php
+msgid "09:38 Plugin update installed"
+msgstr ""
+
+#: patterns/hero-split-panel.php
+msgid "09:30 Login blocked from an unknown network"
+msgstr ""
+
+#: patterns/hero-split-panel.php
+msgid "09:12 Certificate renewed"
+msgstr ""
+
+#: patterns/hero-split-panel.php
+msgid "08:57 Uptime check passed"
+msgstr ""
+
+#: patterns/hero-split-panel.php
+msgctxt "Pattern title"
+msgid "Hero split with a dark panel"
+msgstr ""
+
+#: patterns/hero-split-panel.php
+msgctxt "Pattern description"
+msgid "Two-column page intro with eyebrow, large heading, lead text and two buttons next to a panel on the dark band that holds a short list, such as recent activity or a live log. Use when a product shows what it does in a few lines instead of a photo."
+msgstr ""
+
 #: patterns/hero-teaser-trio.php
 msgid "Three ways we can help."
 msgstr ""
@@ -3134,6 +3768,64 @@ msgctxt "Pattern description"
 msgid "Page intro as three large picture teasers: heading and lead text in one row above three tall images, each with a short label such as the duration, a title, one sentence and a link below. Use on home pages that lead straight into three services, stories or offers instead of one big message."
 msgstr ""
 
+#: patterns/hero-text-facts.php
+msgid "Managed hosting"
+msgstr ""
+
+#: patterns/hero-text-facts.php
+msgid "Websites that stay fast, safe and up to date"
+msgstr ""
+
+#: patterns/hero-text-facts.php
+msgid "We look after updates, backups and security, so your team can work on the content instead of the server."
+msgstr ""
+
+#: patterns/hero-text-facts.php
+msgid "Talk to an expert"
+msgstr ""
+
+#: patterns/hero-text-facts.php
+msgid "2,400"
+msgstr ""
+
+#: patterns/hero-text-facts.php
+msgid "Sites in our care"
+msgstr ""
+
+#: patterns/hero-text-facts.php
+msgid "99.98%"
+msgstr ""
+
+#: patterns/hero-text-facts.php
+msgid "Uptime last year"
+msgstr ""
+
+#: patterns/hero-text-facts.php
+msgid "15 min"
+msgstr ""
+
+#: patterns/hero-text-facts.php
+msgid "Average first reply"
+msgstr ""
+
+#: patterns/hero-text-facts.php
+msgid "Since 2012"
+msgstr ""
+
+#: patterns/hero-text-facts.php
+msgid "Run from our own servers"
+msgstr ""
+
+#: patterns/hero-text-facts.php
+msgctxt "Pattern title"
+msgid "Hero text with key figures"
+msgstr ""
+
+#: patterns/hero-text-facts.php
+msgctxt "Pattern description"
+msgid "Page intro without an image at the wide left edge: eyebrow, large heading, lead text, two buttons and a row of four key figures below a fine line. Use at the top of a product or service page whose promise rests on numbers."
+msgstr ""
+
 #: patterns/hero-text.php
 msgid "Furniture repairs that last another twenty years"
 msgstr ""
@@ -3184,6 +3876,38 @@ msgstr ""
 #: patterns/hidden-page-404.php
 msgctxt "Pattern description"
 msgid "Content of the 404 template with heading, explanation, search form and a link to the homepage."
+msgstr ""
+
+#: patterns/hidden-page-app-footer.php
+msgctxt "Pattern title"
+msgid "App footer"
+msgstr ""
+
+#: patterns/hidden-page-app-footer.php
+msgctxt "Pattern description"
+msgid "Quiet footer of logged-in app pages over the full width: the copyright line on the left, the privacy policy and the cookie settings on the right, nothing else."
+msgstr ""
+
+#: patterns/hidden-page-app-header.php
+msgid "Dashboard"
+msgstr ""
+
+#: patterns/hidden-page-app-header.php
+msgid "Help"
+msgstr ""
+
+#: patterns/hidden-page-app-header.php
+msgid "Website"
+msgstr ""
+
+#: patterns/hidden-page-app-header.php
+msgctxt "Pattern title"
+msgid "App header"
+msgstr ""
+
+#: patterns/hidden-page-app-header.php
+msgctxt "Pattern description"
+msgid "Slim header of logged-in app pages over the full width: site logo with an optional context label on the left, small text links, a slot for a language switcher and the login or logout link on the right, no main navigation."
 msgstr ""
 
 #: patterns/hidden-page-author-no-results.php
@@ -3737,10 +4461,6 @@ msgstr ""
 
 #: patterns/proof-logos-tiers.php
 msgid "Main partners"
-msgstr ""
-
-#: patterns/proof-logos-tiers.php patterns/proof-logos.php
-msgid "Brinnel and Co"
 msgstr ""
 
 #: patterns/proof-logos-tiers.php
@@ -4363,6 +5083,72 @@ msgctxt "Pattern description"
 msgid "Heading and a short intro above four tiles, each with an icon, a title that links to its page and a Learn more hint at its foot; the whole tile is one link. Two across on phones, up to four across on wide screens. Use for a short menu of topics or services, such as the ways to plan a visit."
 msgstr ""
 
+#: patterns/teaser-logo-cards.php
+msgid "One account, six tools"
+msgstr ""
+
+#: patterns/teaser-logo-cards.php
+msgid "Compare all tools"
+msgstr ""
+
+#: patterns/teaser-logo-cards.php
+msgid "Plans the week of a small team on one shared board."
+msgstr ""
+
+#: patterns/teaser-logo-cards.php
+msgid "Learn more about Tervane"
+msgstr ""
+
+#: patterns/teaser-logo-cards.php
+msgid "Sends invoices and reminds clients when a payment is late."
+msgstr ""
+
+#: patterns/teaser-logo-cards.php
+msgid "Learn more about Kolmar Works"
+msgstr ""
+
+#: patterns/teaser-logo-cards.php
+msgid "Keeps contracts, renewals and their deadlines in one list."
+msgstr ""
+
+#: patterns/teaser-logo-cards.php
+msgid "Learn more about Brinnel and Co"
+msgstr ""
+
+#: patterns/teaser-logo-cards.php
+msgid "Books rooms and desks for the people in your office."
+msgstr ""
+
+#: patterns/teaser-logo-cards.php
+msgid "Learn more about Halvera"
+msgstr ""
+
+#: patterns/teaser-logo-cards.php
+msgid "Collects feedback from clients after every finished job."
+msgstr ""
+
+#: patterns/teaser-logo-cards.php
+msgid "Learn more about Marlow Fenn"
+msgstr ""
+
+#: patterns/teaser-logo-cards.php
+msgid "Shows the hours of each project beside its budget."
+msgstr ""
+
+#: patterns/teaser-logo-cards.php
+msgid "Learn more about time tracking"
+msgstr ""
+
+#: patterns/teaser-logo-cards.php
+msgctxt "Pattern title"
+msgid "Logo cards"
+msgstr ""
+
+#: patterns/teaser-logo-cards.php
+msgctxt "Pattern description"
+msgid "Heading with a text link at the end of its row above six framed cards, three across over the wide width, each with a product or brand logo, one sentence and a link. Use for a family of products or brands that each have a logo and a page."
+msgstr ""
+
 #: patterns/teaser-pictogram-list.php patterns/teaser-pictogram-tiles.php
 msgid "What we do for you"
 msgstr ""
@@ -4600,7 +5386,7 @@ msgid "https://leitvia.com"
 msgstr ""
 
 #: style.css
-msgid "Leitvia is an accessible block theme for full site editing, built on semantic design tokens. 103 patterns, 21 templates and 6 style variations cover blogs, magazines, company sites and WooCommerce shops. Built to meet WCAG 2.2 AA, and it loads nothing from other servers: fonts and images ship with the theme. Patterns use roles instead of fixed values, so editors and AI agents can change the whole design without breaking layout or contrast."
+msgid "Leitvia is an accessible block theme for full site editing, built on semantic design tokens. 118 patterns, 23 templates and 6 style variations cover blogs, magazines, company sites and WooCommerce shops. Built to meet WCAG 2.2 AA, and it loads nothing from other servers: fonts and images ship with the theme. Patterns use roles instead of fixed values, so editors and AI agents can change the whole design without breaking layout or contrast."
 msgstr ""
 
 #: style.css
@@ -4942,6 +5728,11 @@ msgid "Legal text (contents beside the text)"
 msgstr ""
 
 #: theme.json
+msgctxt "Custom template name"
+msgid "App page (dashboard, account, portal)"
+msgstr ""
+
+#: theme.json
 msgctxt "Template part name"
 msgid "Header"
 msgstr ""
@@ -4989,6 +5780,16 @@ msgstr ""
 #: theme.json
 msgctxt "Template part name"
 msgid "Checkout footer"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "App header"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "App footer"
 msgstr ""
 
 #: theme.json

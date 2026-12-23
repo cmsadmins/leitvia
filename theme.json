@@ -246,7 +246,7 @@
 						"text": "var:preset|color|ink"
 					}
 				},
-				":focus": {
+				":focus-visible": {
 					"outline": {
 						"color": "var:preset|color|focus",
 						"offset": "2px",
@@ -291,7 +291,7 @@
 						"text": "var(--wp--preset--color--on-button-hover, var(--wp--preset--color--on-accent))"
 					}
 				},
-				":focus": {
+				":focus-visible": {
 					"outline": {
 						"color": "var:preset|color|focus",
 						"offset": "2px",
@@ -577,6 +577,8 @@
 		{ "name": "header-shop", "title": "Shop header", "area": "header" },
 		{ "name": "checkout-header", "title": "Checkout header", "area": "header" },
 		{ "name": "checkout-footer", "title": "Checkout footer", "area": "footer" },
+		{ "name": "header-app", "title": "App header", "area": "header" },
+		{ "name": "footer-app", "title": "App footer", "area": "footer" },
 		{ "name": "navigation-overlay", "title": "Navigation overlay", "area": "navigation-overlay" }
 	],
 	"customTemplates": [
@@ -586,6 +588,7 @@
 		{ "name": "page-article", "title": "Article page (author and date)", "postTypes": [ "page" ] },
 		{ "name": "page-dark", "title": "Page, dark", "postTypes": [ "page" ] },
 		{ "name": "page-landing-dark", "title": "Landing page, dark (no title)", "postTypes": [ "page" ] },
-		{ "name": "page-legal", "title": "Legal text (contents beside the text)", "postTypes": [ "page" ] }
+		{ "name": "page-legal", "title": "Legal text (contents beside the text)", "postTypes": [ "page" ] },
+		{ "name": "page-app", "title": "App page (dashboard, account, portal)", "postTypes": [ "page" ] }
 	]
 }

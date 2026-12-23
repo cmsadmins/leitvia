@@ -1,6 +1,6 @@
 {
 	"$comment": "Machine-readable design contract of the Leitvia theme. Agents read this instead of guessing. Semver: major = removed or renamed role/pattern, minor = added, patch = descriptions. Explained for humans in design.md. A reference checker for compositionRules lives in the Leitvia monorepo and is not shipped with the theme. pageFrames: slots are unordered and may repeat; a page fills them with any number of patterns whose role the slot allows. Patterns with role frame (header, footer, hidden page parts) carry placeholder composition metadata that checks ignore. sectionKinds: what a section does for a page (answer, facts, packages, tiles, steps, faq, related); a pattern names the kinds it fills in provides, a page frame names the kinds it needs in requires (a finding missingSection) and those it advises in recommends (a finding recommendedSection without points). A kind that is a composition role (hook, context, proof, detail, offer, close) is filled by any section of that role. The frame is checked only when the page names it (compose-page, check-composition with frame), so pages without a frame keep their score. A pattern may list in continues the patterns it continues as one section, such as price cards after a row of their parts: next to one of them it repeats no layout and tone.",
-	"contractVersion": "1.13.23",
+	"contractVersion": "1.13.26",
 	"theme": "leitvia",
 	"rules": [
 		"Use only role presets. Never hex, px, custom CSS or !important.",
@@ -339,7 +339,7 @@
 		}
 	],
 	"optionalRoles": {
-		"$comment": "Roles a token set may add; none is a preset of theme.json or of a style variation. A set without one keeps the look of its fallback role (color) or the weight of the theme and its style variation (fontWeight), so sets saved before stay valid and unchanged. The color roles split what ink and accent carry together: the fill and label of primary buttons and their hover, the ground of the Inverse band in light sets, and the button on dark bands. Never write them as a block color (backgroundColor, textColor); the theme applies them. The fontWeight roles are numbers from 100 to 900 (DTCG fontWeight); Leitvia Studio writes them as settings.custom.fontWeight.",
+		"$comment": "Roles a token set may add; none is a preset of theme.json or of a style variation. A set without one keeps the look of its fallback role (color) or the weight of the theme and its style variation (fontWeight), so sets saved before stay valid and unchanged. The color roles split what ink and accent carry together: the fill and label of primary buttons and their hover, the ground of the Inverse band in light sets, and the button on dark bands. Never write them as a block color (backgroundColor, textColor); the theme applies them. The one exception is accent-soft: a group, column or cover may take it as backgroundColor (has-accent-soft-background-color), and the theme gives that class its fallback surface-alt and the text color on-accent-soft (else ink) when the set leaves the role out. The fontWeight roles are numbers from 100 to 900 (DTCG fontWeight); Leitvia Studio writes them as settings.custom.fontWeight.",
 		"color": [
 			{
 				"slug": "button",
@@ -385,6 +385,16 @@
 				"slug": "highlight",
 				"fallback": "accent",
 				"purpose": "Decorative brand color without a text contrast duty, such as a bright yellow that reads at 1.3:1 on paper and cannot be accent: the second color of two-tone icons (an icon ability of an add-on with colors roles), the border of the block style card-accent and the underline of the paragraph style highlight. It never carries text or a meaning of its own; the lines of an icon, the ground of a card and the bold text of a highlight stay readable without it. Without it these take accent. Never as textColor, backgroundColor or link color."
+			},
+			{
+				"slug": "accent-soft",
+				"fallback": "surface-alt",
+				"purpose": "A soft surface in the hue of the brand, such as a pale tint of accent: the ground of a hero, an icon tile or a highlighted card, written as backgroundColor accent-soft on a group or column. Text on it is on-accent-soft, links and icons stay accent, so both need their contrast on it. Without it the ground is surface-alt with ink."
+			},
+			{
+				"slug": "on-accent-soft",
+				"fallback": "ink",
+				"purpose": "Text on accent-soft, set by the theme on every block with backgroundColor accent-soft; usually ink or a dark shade of the brand hue."
 			}
 		],
 		"fontWeight": [
@@ -405,6 +415,12 @@
 			{
 				"slug": "iconStroke",
 				"purpose": "Line width of the stroke icons of Leitvia Studio (icon and icon list) on the 24 grid of Lucide, a top-level number token from 1 to 3, such as 1.5 for a lighter line. Leitvia Studio writes it as settings.custom.iconStroke; without it the width stays 2."
+			}
+		],
+		"eyebrowCase": [
+			{
+				"slug": "eyebrowCase",
+				"purpose": "Case of eyebrows and badges, a top-level token with the value none (as typed, without letter spacing) or uppercase (the capitals of the theme). Leitvia Studio writes none as settings.custom.eyebrowCase none and eyebrowTracking 0; a child theme may set both in its theme.json. Without it the theme sets capitals."
 			}
 		]
 	},
@@ -449,6 +465,22 @@
 			"fg": "band-accent",
 			"bg": "ink",
 			"min": 4.5
+		},
+		{
+			"fg": "on-accent-soft",
+			"bg": "accent-soft",
+			"min": 4.5
+		},
+		{
+			"fg": "accent",
+			"bg": "accent-soft",
+			"min": 4.5
+		},
+		{
+			"fg": "focus",
+			"bg": "accent-soft",
+			"min": 3,
+			"ring": "surface"
 		}
 	],
 	"templateParts": [
@@ -512,6 +544,16 @@
 			]
 		},
 		{
+			"name": "header-app",
+			"area": "header",
+			"purpose": "Slim header of the template page-app over the full width: site logo, an optional context label, small text links out of the app, a slot for a language switcher and the login or logout link; no main navigation."
+		},
+		{
+			"name": "footer-app",
+			"area": "footer",
+			"purpose": "Quiet footer of the template page-app: the copyright line, the privacy policy and the cookie settings."
+		},
+		{
 			"name": "navigation-overlay",
 			"area": "navigation-overlay",
 			"purpose": "Menu of every header pattern: close button and the navigation as a vertical list on the page background. Opens from the menu button on small screens, and on header-minimal and header-grid at every width. Patterns for it: navigation-overlay-panel (a panel from the right) and navigation-overlay-dark (the whole screen on ink), with update-template-part. An edit of backgroundColor with the matching textColor on the outer group recolors either, such as accent with on-accent. Both set the items in capitals; className is-style-normal-case on their navigation keeps the items as typed, the choice for new sites."
@@ -561,6 +603,10 @@
 		{
 			"slug": "page-legal",
 			"purpose": "Custom template for a legal text (imprint, privacy policy, terms): breadcrumbs, the title large in display across the wide width, then on the left a column with the table of contents of the h2 as links between thin lines (filled by Leitvia Studio, empty without it) and on the right the content in a reading width of 46rem. Stacked on phones, contents first. Switch an imported or written legal page to it with template page-legal; the text stays as it is."
+		},
+		{
+			"slug": "page-app",
+			"purpose": "Custom template for logged-in app pages (dashboards, customer portals, account pages): the slim part header-app (site logo, an optional context label, small text links, a slot for a language switcher and the login or logout link), then the content over the full width without page title, breadcrumbs or text width, as a plugin that renders its own shell with a sidebar needs, and the quiet part footer-app (copyright, privacy policy, cookie settings)."
 		},
 		{
 			"slug": "category",
@@ -742,6 +788,12 @@
 		},
 		{
 			"block": "core/image",
+			"name": "light",
+			"purpose": "Light version of a logo, made for dark grounds: keeps its colors in a logo row (group style logos) on an inverse or ink band, where other logos are drawn in white.",
+			"context": "Product and brand logos in the footer or on dark bands when the brand has a light file; never for photos."
+		},
+		{
+			"block": "core/image",
 			"name": "screen",
 			"purpose": "Screenshot in the frame of a browser window: a bar with three dots above the image, hairline, media radius, raised shadow.",
 			"context": "Screenshots of a website, an admin screen or an app next to the text that explains them (see content-feature-tabs); never for photos or illustrations."
@@ -777,6 +829,12 @@
 			"context": "Lists where each item is one link to a file, named with format and size, followed by one sentence about the file; the pattern content-downloads uses it."
 		},
 		{
+			"block": "core/post-template",
+			"name": "level",
+			"purpose": "The cards of a row share their rows, so image, label, title, facts and read-more link of neighbours start at the same height, set by the longest of each. Needs the layout grid.",
+			"context": "Query loops in a grid whose card is one group around two to seven blocks, above all with titles of different length; the card needs no other setting. Not for a list or for cards with image and text side by side."
+		},
+		{
 			"block": "core/quote",
 			"name": "compact",
 			"purpose": "The same quote one size step smaller: body instead of lead, heading-m instead of heading-l, heading-s instead of heading-m.",
@@ -795,6 +853,12 @@
 			"context": "The site logo of a header whose logo carries a line of small text, such as a name with a subline, that is hard to read at the width that fits a phone. Set the width for large screens, about 1.4 times the phone width; with on-dark both classes go on the block."
 		},
 		{
+			"block": "core/site-title",
+			"name": "without-logo",
+			"purpose": "Renders the site title only while the site has no logo.",
+			"context": "The site title beside the site logo of a header when the logo is a wordmark that holds the name; the link of the logo keeps the name as its alt text. Beside a mark without the name the title stays."
+		},
+		{
 			"block": "core/navigation",
 			"name": "uppercase",
 			"purpose": "The items of the main menu in capitals by CSS, 13 px in the ui font, weight 600, letter spacing 0.08 em; submenus and the open mobile menu keep normal case.",
@@ -809,13 +873,13 @@
 		{
 			"block": "core/paragraph",
 			"name": "badge",
-			"purpose": "Small square label in caps on a tint, such as a plan highlight or a status.",
+			"purpose": "Small square label in caps on a tint, such as a plan highlight or a status; as typed when the token set has eyebrowCase none.",
 			"context": "Once per group of cards at most, one to three words; never together with an eyebrow in the same card."
 		},
 		{
 			"block": "core/paragraph",
 			"name": "eyebrow",
-			"purpose": "Short label in capitals by CSS (text-transform, so type it in normal case), 12 px in the ui font, in accent; its weight follows fontWeight.eyebrow of the token set.",
+			"purpose": "Short label in capitals by CSS (text-transform, so type it in normal case), 12 px in the ui font, in accent; its weight follows fontWeight.eyebrow of the token set, its case the token eyebrowCase (none sets eyebrows and badges as typed, without letter spacing).",
 			"context": "Directly above a section heading, two to four words; also the hint of a price card (Save 19 %) and the heads of footer link columns. Never type capitals: the style sets them, and screen readers read typed capitals letter by letter."
 		},
 		{
@@ -853,6 +917,12 @@
 			"name": "comparison",
 			"purpose": "Comparison or price tables with a strong header row; scrolls sideways as a named region.",
 			"context": "Tables that compare plans or options; keep the caption and a header row."
+		},
+		{
+			"block": "core/table",
+			"name": "log",
+			"purpose": "Short event or status table without a frame: hairlines in a tint of the text color, meta size, the first column (a time) in the mono face, the last one (a status) at the end, inline code (an address) as plain mono text.",
+			"context": "The dark panel of hero-split-panel-table or a short log beside text, four to eight rows with a header row; not for comparisons (comparison)."
 		},
 		{
 			"block": "core/columns",
@@ -994,7 +1064,8 @@
 			"regular": "xl",
 			"dense": "l",
 			"overrides": {
-				"leitvia/proof-trust-strip": "m"
+				"leitvia/proof-trust-strip": "m",
+				"leitvia/cta-action-bar": "xs"
 			}
 		}
 	},
@@ -1279,6 +1350,39 @@
 					]
 				}
 			]
+		},
+		{
+			"type": "tool",
+			"purpose": "A page around one tool or plugin output, such as a calculator, a form, a statistic or a map: a short lead, the tool at wide width, how to use it, questions and links to related pages.",
+			"template": "page",
+			"slots": [
+				{
+					"name": "intro",
+					"roles": [],
+					"note": "Provided by the page template title; keep a short lead paragraph."
+				},
+				{
+					"name": "content",
+					"roles": [
+						"detail",
+						"context"
+					],
+					"note": "leitvia/content-tool holds a placeholder for the shortcode or the block of the plugin in a wide group."
+				},
+				{
+					"name": "actions",
+					"roles": [
+						"close"
+					]
+				}
+			],
+			"requires": [
+				"tool"
+			],
+			"recommends": [
+				"faq",
+				"related"
+			]
 		}
 	],
 	"sectionKinds": [
@@ -1309,6 +1413,10 @@
 		{
 			"kind": "related",
 			"purpose": "Links to related pages, such as other services or the services that fit a group of people."
+		},
+		{
+			"kind": "tool",
+			"purpose": "The tool of the page: the output of a plugin (calculator, form, statistic, map) by shortcode or block, at wide width, with a heading above and how to use it below."
 		}
 	],
 	"examples": [
@@ -1601,7 +1709,7 @@
 			"title": "Compare two options",
 			"description": "Two cards side by side, each with a label, heading, check list and footnote, the right one on an ink background and marked as recommended. Use to explain two modes or editions of a product.",
 			"area": "content",
-			"useWhen": "Exactly two modes or editions side by side with one recommended; three or four options go into content-comparison.",
+			"useWhen": "Exactly two modes or editions as two lists of points side by side, one of them recommended; two providers compared criterion by criterion, and three or four options, go into content-comparison.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -1612,7 +1720,7 @@
 			},
 			"images": [],
 			"docs": {
-				"avoidWhen": "More than two options (use offer-pricing-3) or options that are not comparable item by item.",
+				"avoidWhen": "More than two options (use content-comparison or offer-pricing-3), or the same criteria for both options, such as two providers on the same points (use content-comparison with two option columns).",
 				"a11y": "The recommendation is a text badge, not color alone; keep check list items short so they read well as a list.",
 				"contentLength": {
 					"heading": [
@@ -1630,9 +1738,9 @@
 		{
 			"slug": "leitvia/content-comparison",
 			"title": "Comparison table",
-			"description": "Eyebrow, heading and short intro above a wide comparison table with a header row of options, one row per feature, a last row linking to each option and a caption with source and date. Use on product and comparison pages when three or four options differ feature by feature.",
+			"description": "Eyebrow, heading and short intro above a wide comparison table with a header row of options, one row per feature, a last row linking to each option and a caption with source and date. Use on product and comparison pages when two to four options or providers differ feature by feature.",
 			"area": "content",
-			"useWhen": "Three or four plans or options that differ in the same features, as a table with a link per option; two options go into content-compare-two.",
+			"useWhen": "Two to four plans, options or providers that differ in the same criteria, as a table with a header row of options and a link per option; criteria of exactly two providers also go here, with two option columns. Two lists of points with one recommended go into content-compare-two.",
 			"composition": {
 				"tone": "surface-alt",
 				"density": "regular",
@@ -1643,7 +1751,7 @@
 			},
 			"images": [],
 			"docs": {
-				"avoidWhen": "Two options (use content-compare-two), prices that depend on volume (use content-price-list) or plans that need a price switch and order buttons (use offer-pricing-3).",
+				"avoidWhen": "Two options described as lists of points rather than the same criteria (use content-compare-two), prices that depend on volume (use content-price-list) or plans that need a price switch and order buttons (use offer-pricing-3).",
 				"a11y": "A real header row whose first cell names the column of features, and a caption with source and date; the table scrolls sideways as a focusable named region on small screens, so keep the caption. Each link in the last row names its option, so link texts stay unique.",
 				"contentLength": {
 					"heading": [
@@ -1657,6 +1765,40 @@
 				},
 				"replacedBy": null
 			}
+		},
+		{
+			"slug": "leitvia/content-tool",
+			"title": "Tool or plugin output",
+			"description": "Heading and short intro above the output of a plugin at wide width, such as a calculator, a form, a statistic or a map, and a short explanation of how to use it below. The placeholder in the middle gives way to the shortcode block or the block of the plugin.",
+			"area": "content",
+			"useWhen": "The output of a plugin by shortcode or block (calculator, form, statistic, map, booking) that needs more than the reading width, with a heading above and how to use it below; the section the page frame tool requires. Replace the placeholder paragraph [Shortcode or block of the plugin] with a shortcode block that holds the shortcode of the plugin, or with the block of the plugin; the group around it is wide, full when the tool needs the whole screen.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "list",
+				"weight": "medium",
+				"role": "detail",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "A plugin whose block brings its own heading and section, a contact form (use cta-contact or the contact form section of Leitvia Studio), or a map or video of another host without a consent placeholder.",
+				"a11y": "One h2 names the tool before its fields, the explanation is an h3. The plugin brings its own markup: check its labels, focus and contrast with the page check before going live.",
+				"contentLength": {
+					"heading": [
+						20,
+						60
+					],
+					"text": [
+						60,
+						160
+					]
+				},
+				"replacedBy": null
+			},
+			"provides": [
+				"tool"
+			]
 		},
 		{
 			"slug": "leitvia/content-divider",
@@ -2206,6 +2348,71 @@
 			}
 		},
 		{
+			"slug": "leitvia/content-row-list",
+			"title": "Row list with icons",
+			"description": "Heading above four rows over the full width, each with an icon, a title, one sentence and a link at its end, fine lines between the rows. Use for the ways into an offer, such as where different visitors start, when each way has a page of its own.",
+			"area": "content",
+			"useWhen": "Two to six ways into an offer, each with a page of its own, read as rows over the full width: where different visitors start (I run a shop, I work in a team), with an icon, a title, one sentence and a link at the end of each row. Remove the icon block of every row for rows without icons. With a plan or status instead of a link take content-row-list-badges; as cards take teaser-pictogram-list or teaser-icon-tiles.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "list",
+				"weight": "medium",
+				"role": "context",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "The rows have no page to link to and no mark (use content-feature-grid), or the targets need pictures (teaser-cards-3).",
+				"a11y": "Titles are h3, one link per row at its end that names its target (See the team plans). The icons only decorate. Rows are groups in reading order: title, sentence, link.",
+				"contentLength": {
+					"heading": [
+						15,
+						40
+					],
+					"text": [
+						50,
+						130
+					]
+				},
+				"replacedBy": null
+			},
+			"provides": [
+				"related"
+			]
+		},
+		{
+			"slug": "leitvia/content-row-list-badges",
+			"title": "Row list with badges",
+			"description": "Heading above four rows over the full width, each with a title, one sentence and a small badge at its end that names the plan or status, fine lines between the rows. Use for the problems a product solves or the features of a plan, when each row needs a mark instead of a link.",
+			"area": "content",
+			"useWhen": "Two to six problems a product solves or features of a plan, each with a title, one sentence and a badge at the end of its row that names the plan or status (Included in Free, From Pro). With a link per row take content-row-list; for a full comparison of plans take content-comparison.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "list",
+				"weight": "medium",
+				"role": "detail",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "Every row carries the same badge (drop the badge), or the plans need more than one word of comparison (content-comparison).",
+				"a11y": "Titles are h3; the badge is text in the row, so the plan never depends on color. Badges follow the token eyebrowCase like eyebrows.",
+				"contentLength": {
+					"heading": [
+						15,
+						40
+					],
+					"text": [
+						50,
+						130
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
 			"slug": "leitvia/content-statement",
 			"title": "Statement",
 			"description": "One sentence in display size across the full content width on the accent color, with a short explanation and a link below it. Use once per page to state a principle or a promise; it counts as a break in the composition rules.",
@@ -2241,7 +2448,7 @@
 			"title": "Key figures",
 			"description": "Heading and a short intro above four large static figures with labels on fine lines, four across on wide screens and two by two on narrower ones. Use for figures in words such as 2 days or since 1998, on calm pages and on sites without Leitvia Studio; plain numbers that should count up take content-stats-counter.",
 			"area": "content",
-			"useWhen": "Four sourced figures as proof on an about, company or service page, when the page is calm or a figure is in words.",
+			"useWhen": "Four sourced figures as proof on an about, company or service page, when the page is calm or a figure is in words. Heading beside the figures in one row: content-stats-beside.",
 			"composition": {
 				"tone": "surface",
 				"density": "airy",
@@ -2271,11 +2478,76 @@
 			]
 		},
 		{
+			"slug": "leitvia/content-stats-beside",
+			"title": "Key figures beside heading",
+			"description": "Heading and a short lead on the left third, or the lead alone, four large static figures in one row on the right, each with a label below a fine line. Two by two on narrower screens. Use for a few figures that back up a claim, right after the hero.",
+			"area": "content",
+			"useWhen": "Right after the hero or between sections: a short heading and lead on the left third (or the lead alone: remove the heading where the section needs none) and four sourced figures in one row on the right, each above its label under a fine line. With the heading above the figures take content-stats; figures that count up take leitvia-studio/content-stats-counter.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "split",
+				"weight": "medium",
+				"role": "proof",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "The figures cannot be sourced, or a label needs more than a few words.",
+				"a11y": "The heading is an h2; it is optional, remove it with remove when the figures need no heading of their own, and the lead stands alone. Each figure and its label are two paragraphs in reading order, so a figure is never read without its label.",
+				"contentLength": {
+					"heading": [
+						15,
+						45
+					],
+					"text": [
+						10,
+						40
+					]
+				},
+				"replacedBy": null
+			},
+			"provides": [
+				"facts"
+			]
+		},
+		{
+			"slug": "leitvia/content-points-beside",
+			"title": "Points beside heading",
+			"description": "Heading and a short lead on the left third, four points two by two on the right, each with a title and one sentence below a fine line. One below the other on phones. Use for what one feature or plan covers, when each point needs a sentence but no figure, icon or link.",
+			"area": "content",
+			"useWhen": "What one feature, plan or service covers, in four points of a title and one sentence each, with the heading and its lead beside them on the left third. With figures instead of sentences take content-stats-beside; with the heading above short label and value facts content-answer-facts; with a link per point content-row-list.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "split",
+				"weight": "light",
+				"role": "detail",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "A point needs a paragraph, a link or an image (use content-row-list or teaser-cards-3), or there are more than six points.",
+				"a11y": "The heading is an h2, each point title an h3 above its sentence in reading order; the lines only decorate.",
+				"contentLength": {
+					"heading": [
+						15,
+						50
+					],
+					"text": [
+						40,
+						110
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
 			"slug": "leitvia/content-steps",
 			"title": "Process steps",
 			"description": "Heading above four numbered steps, each with a title and a short description, four across on wide screens and two by two on narrower ones, never three and one. Use to explain a process, an onboarding path or how a service works.",
 			"area": "content",
-			"useWhen": "Four steps of a process without icons or images, or any site without Leitvia Studio; with Studio and an icon per step take leitvia-studio/content-process-icons, with a photo per step leitvia/content-steps-images.",
+			"useWhen": "Four steps of a process without icons or images, or any site without Leitvia Studio; with Studio and an icon per step take leitvia-studio/content-process-icons, with a photo per step leitvia/content-steps-images. Quiet steps with a small Step label instead of big numbers: content-steps-labels.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -2300,6 +2572,40 @@
 				},
 				"replacedBy": null,
 				"successor": "leitvia-studio/content-process-icons"
+			},
+			"provides": [
+				"steps"
+			]
+		},
+		{
+			"slug": "leitvia/content-steps-labels",
+			"title": "Steps with labels",
+			"description": "Heading above four steps in one row, each with a small Step label in the accent color, a title and a short description under a fine line; the line of the first step is in the accent color. Two by two on narrower screens, never three and one. Use for a short setup or how a service works, when big numbers would be too loud.",
+			"area": "content",
+			"useWhen": "Three or four steps of a setup or a process in one row, each with a small Step label in the accent color, a title and a short text under a fine line, the first line in the accent color. For loud steps with big numbers take content-steps; with an icon per step leitvia-studio/content-process-icons.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "grid",
+				"weight": "light",
+				"role": "detail",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "The steps are not sequential, or there are more than four (an ordered list in the content).",
+				"a11y": "Titles are h3, each after its Step label, so the order is read in words; the accent line only decorates.",
+				"contentLength": {
+					"heading": [
+						10,
+						40
+					],
+					"text": [
+						50,
+						110
+					]
+				},
+				"replacedBy": null
 			},
 			"provides": [
 				"steps"
@@ -2663,7 +2969,7 @@
 			"title": "Call to action banner",
 			"description": "Full-width accent band with a large heading, a short note and one button in the button colors of bands. Use once near the end of a page to ask for the main action.",
 			"area": "cta",
-			"useWhen": "Once near the end of a page to ask for the main action, with no other accent band within two sections; a call or email with one tap takes cta-contact-buttons.",
+			"useWhen": "Once near the end of a page to ask for the main action, with no other accent band within two sections; on a dark band instead of the accent take cta-banner-inverse, a call or email with one tap takes cta-contact-buttons. Two buttons in one row: cta-banner-row.",
 			"composition": {
 				"tone": "accent",
 				"density": "airy",
@@ -2683,6 +2989,68 @@
 					],
 					"text": [
 						80,
+						140
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia/cta-banner-inverse",
+			"title": "Call to action banner, dark",
+			"description": "Full-width dark band (block style Inverse) with a large heading, a short note and one button in the button colors of bands. Use once near the end of a page to ask for the main action when the accent color should not fill a whole band.",
+			"area": "cta",
+			"useWhen": "Once near the end of a page to ask for the main action when a full accent band is too loud for the brand or an accent section is already on the page; the band takes the band role (ink without it). A call or email with one tap takes cta-contact-buttons.",
+			"composition": {
+				"tone": "ink",
+				"density": "airy",
+				"layout": "asymmetric",
+				"weight": "heavy",
+				"role": "close",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "A dark band sits right above or below it, or the page already ends with another call to action.",
+				"a11y": "Text in surface on the band, the eyebrow in band-accent and the button in band-button with on-band-button, each checked by the contract pairs; the button label must say where it leads.",
+				"contentLength": {
+					"heading": [
+						30,
+						60
+					],
+					"text": [
+						80,
+						140
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia/cta-banner-row",
+			"title": "Call to action in one row",
+			"description": "Full-width accent band in one row: heading and one sentence on the left, two buttons side by side on the right, with moderate space above and below. Use once near the end of a page when there are two ways to start, such as a free account and the plans.",
+			"area": "cta",
+			"useWhen": "Once near the end of a page when there are two ways to start: heading and one sentence on the left, two buttons side by side on the right, in one row on the accent band with moderate space, no eyebrow. For one button with a longer note take cta-banner, on a dark band cta-banner-inverse (or set the block style Inverse on this section in place of its accent).",
+			"composition": {
+				"tone": "accent",
+				"density": "regular",
+				"layout": "split",
+				"weight": "heavy",
+				"role": "close",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "An accent section sits within two sections, or there is only one action (cta-banner).",
+				"a11y": "The heading is an h2; both buttons name their action, the main one first.",
+				"contentLength": {
+					"heading": [
+						20,
+						50
+					],
+					"text": [
+						50,
 						140
 					]
 				},
@@ -2746,6 +3114,34 @@
 					"text": [
 						40,
 						120
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia/cta-action-bar",
+			"title": "Mobile action bar",
+			"description": "A bar fixed to the bottom of phone screens with three links, each an icon above a word: call, directions and message. Wide screens and print do not show it.",
+			"area": "cta",
+			"useWhen": "Local businesses whose visitors call, come by or write from their phone, such as practices, trades, shops and restaurants. Insert it once per page, as the last section, or once at the end of the footer part so every page has it. Set the tel: link to the phone number, the directions link to a route planner with the address as destination (for example https://www.openstreetmap.org/directions?to=<lat>%2C<lng>) and the message link to mailto:, the contact page or a messenger; remove a cell for a way that is not offered.",
+			"composition": {
+				"tone": "surface",
+				"density": "dense",
+				"layout": "grid",
+				"weight": "light",
+				"role": "close",
+				"width": "reading"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "Sites without a phone, address or local visitors; pages that already have a bar at the bottom (a sticky buy bar on products); inside a section with motion, whose transform would carry the bar along with it. Never twice on a page.",
+				"a11y": "A labelled complementary landmark (Quick contact) with three links whose text names the action; the icons are decorative. Each link fills its cell of 3.25rem (52 px), the focus ring stays on the link. The page and the scroll position keep the height of the bar and the safe area free at the end, so it covers neither the last line nor a focused element (WCAG 2.4.11). No script; from 48rem and in print it is hidden.",
+				"contentLength": {
+					"heading": null,
+					"text": [
+						4,
+						12
 					]
 				},
 				"replacedBy": null
@@ -2874,9 +3270,9 @@
 		{
 			"slug": "leitvia/footer-mega",
 			"title": "Footer mega",
-			"description": "Dark footer with a brand column of pitch, trust facts and contact details, four link columns, legal links, social links, a slot for a language switcher and a back to top link.",
+			"description": "Dark footer with a brand column of site logo, pitch and contact details, five columns of plain links (the last a list of product logos), a row of trust facts with check marks beside the copyright line, legal links, social links, a slot for a language switcher and a back to top link.",
 			"area": "footer",
-			"useWhen": "Product and company sites with many pages; small sites use footer-columns or footer-minimal.",
+			"useWhen": "Product and company sites with many pages: the site logo on top of the brand column (drawn in white; a two-colored logo with a light file of its own as an Image block in its place), up to five plain link columns in one grid beside it that fit one row from 1280 px, the last one a vertical list of product logos (block style Logo row, a light logo file takes the image style Light) and a row of trust facts with check marks beside the copyright line; small sites use footer-columns or footer-minimal.",
 			"composition": {
 				"tone": "ink",
 				"density": "dense",
@@ -2885,10 +3281,18 @@
 				"role": "frame",
 				"width": "wide"
 			},
-			"images": [],
+			"images": [
+				{
+					"aspectRatio": "intrinsic",
+					"displayWidth": "6rem",
+					"recommendedSize": "400x120",
+					"count": 4,
+					"source": "inline"
+				}
+			],
 			"docs": {
 				"avoidWhen": "Small sites; the footer would be larger than the content.",
-				"a11y": "Social links show visible labels; the back to top link targets the main landmark.",
+				"a11y": "Social links show visible labels; the back to top link targets the main landmark. Each product logo is an image linked to its product with the product name as alt, which names the link; without product logos remove that column.",
 				"contentLength": {
 					"heading": null,
 					"text": null
@@ -3104,7 +3508,7 @@
 			"title": "Header with button",
 			"description": "Site logo and title on the left, the main navigation and one button for the main action on the right, above a fine line.",
 			"area": "header",
-			"useWhen": "Sites with one action that matters on every page, such as booking or getting in touch; without such an action use header-default.",
+			"useWhen": "Sites with one action that matters on every page, such as booking or getting in touch; without such an action use header-default. A text link such as Log in beside the button: header-cta-link.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -3117,6 +3521,31 @@
 			"docs": {
 				"avoidWhen": "More than six top level menu items, or no single main action; use header-default.",
 				"a11y": "Labelled navigation with a menu button on small screens; the button link names its target and stays reachable at every width, in the header or at the end of the menu.",
+				"contentLength": {
+					"heading": null,
+					"text": null
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia/header-cta-link",
+			"title": "Header with text link and button",
+			"description": "Site logo and title on the left, the main navigation, a plain text link such as Log in and one button for the main action on the right, above a fine line.",
+			"area": "header",
+			"useWhen": "Sites with an account area: a plain text link (Log in) beside the main button (Create a free account), both after the navigation. Without a second, quieter action take header-cta. On phones the link stays beside the menu button, the button moves into the menu.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "split",
+				"weight": "light",
+				"role": "frame",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "There is no account or second action (header-cta), or more than six top level menu items (header-default).",
+				"a11y": "The text link names its target in words; button and link keep the order link, button. Below 600 px the button is copied into the open menu.",
 				"contentLength": {
 					"heading": null,
 					"text": null
@@ -3414,6 +3843,37 @@
 			}
 		},
 		{
+			"slug": "leitvia/hero-text-facts",
+			"title": "Hero text with key figures",
+			"description": "Page intro without an image at the wide left edge: eyebrow, large heading, lead text, two buttons and a row of four key figures below a fine line. Use at the top of a product or service page whose promise rests on numbers.",
+			"area": "hero",
+			"useWhen": "Top of a product or service page without a photo whose promise rests on three or four true figures (customers, uptime, response time, years); without figures take hero-text, with a photo hero-split-image-facts.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "asymmetric",
+				"weight": "heavy",
+				"role": "hook",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "Figures nobody can back up, or a page whose next section is another row of numbers (content-stats-counter).",
+				"a11y": "Holds the only h1 of the page; each figure is a value followed by its label in reading order, so a screen reader hears 2,400, Sites in our care. Lines of the text stop at 48rem.",
+				"contentLength": {
+					"heading": [
+						25,
+						70
+					],
+					"text": [
+						60,
+						200
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
 			"slug": "leitvia/hero-cover-image",
 			"title": "Hero cover image",
 			"description": "Full-width background image with a dark overlay, heading, lead text and a button. Use for strong visual openings on campaign or travel pages.",
@@ -3674,6 +4134,99 @@
 					"text": [
 						80,
 						160
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia/hero-split-panel",
+			"title": "Hero split with a dark panel",
+			"description": "Two-column page intro with eyebrow, large heading, lead text and two buttons next to a panel on the dark band that holds a short list, such as recent activity or a live log. Use when a product shows what it does in a few lines instead of a photo.",
+			"area": "hero",
+			"useWhen": "Product or service pages without a photo where a short list shows the product at work: recent activity, a live log, the steps of a check or a small table of results. The panel sits on the dark band (block style Inverse); its entries are static text. For a light panel (a code example, a note, a search) set className is-style-card on the panel group (p:0.0.1.0): surface-alt with a hairline instead of the dark band. Many parts as tiles take hero-split-panel-tiles, events in columns hero-split-panel-table.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "split",
+				"weight": "heavy",
+				"role": "hook",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "The page has a photo of its own (use hero-split-image), the list would need to change live (a block of its own), or a dark band follows right below.",
+				"a11y": "Holds the only h1; the panel is a plain list (or a table with a header row) in reading order after the buttons, with no live region, so it never interrupts a screen reader. Text on the band uses its contrast pair; keep each entry to one line.",
+				"contentLength": {
+					"heading": [
+						25,
+						70
+					],
+					"text": [
+						60,
+						200
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia/hero-split-panel-tiles",
+			"title": "Hero split with a panel of tiles",
+			"description": "Two-column page intro with large heading, lead text, two buttons and a row of check marks next to a dark panel with a title line, sixteen small tiles four across, a few of them in the accent color, and a footnote. Use when a product has many parts or checks and the panel shows them all at a glance.",
+			"area": "hero",
+			"useWhen": "Product pages without a photo where many parts or checks show at a glance: no eyebrow, h1, lead, two buttons and a row of check marks, beside a dark panel with a title line, up to sixteen small tiles four across (a few in the accent color) and a footnote. With a list or log take hero-split-panel, with events in columns hero-split-panel-table.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "split",
+				"weight": "heavy",
+				"role": "hook",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "The page has a photo of its own (hero-split-image), the labels need more than three words, or a dark band follows right below.",
+				"a11y": "Holds the only h1; the tiles are paragraphs in reading order after the buttons, a marked tile says why in its text or in the footnote, never by color alone. The check marks only decorate the list items.",
+				"contentLength": {
+					"heading": [
+						25,
+						70
+					],
+					"text": [
+						60,
+						200
+					]
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia/hero-split-panel-table",
+			"title": "Hero split with a status table",
+			"description": "Two-column page intro with large heading, lead text, two buttons and a row of check marks next to a dark panel with a title line, a short table of events with time, source, address, event and status, and a footnote. Use when a product shows what it does as a few logged events instead of a photo.",
+			"area": "hero",
+			"useWhen": "Product pages without a photo that show what the product does as a few logged events: no eyebrow, h1, lead, two buttons and a row of check marks, beside a dark panel with a title line, a table of four or five events (time, source, address, event with a muted second line, status at the end) and a footnote. With a plain list take hero-split-panel, with many parts hero-split-panel-tiles.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "split",
+				"weight": "heavy",
+				"role": "hook",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "The events would need to change live (a block of its own), the table needs more than five rows, or a dark band follows right below.",
+				"a11y": "Holds the only h1; the table has a header row and no live region. A status in the accent color also says its state in words (Blocked, Done). Addresses are documentation addresses, never real ones.",
+				"contentLength": {
+					"heading": [
+						25,
+						70
+					],
+					"text": [
+						60,
+						200
 					]
 				},
 				"replacedBy": null
@@ -3944,6 +4497,56 @@
 				"weight": "light",
 				"role": "frame",
 				"width": "reading"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "Never insert manually; it is hidden from the inserter and owned by a template.",
+				"a11y": "Keeps the heading level of the template it sits in.",
+				"contentLength": {
+					"heading": null,
+					"text": null
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia/hidden-page-app-header",
+			"title": "App header",
+			"description": "Slim header of logged-in app pages over the full width: site logo with an optional context label on the left, small text links, a slot for a language switcher and the login or logout link on the right, no main navigation.",
+			"area": "page",
+			"useWhen": "Inserted by the template part header-app of the template page-app.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "split",
+				"weight": "light",
+				"role": "frame",
+				"width": "full"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "Never insert manually; it is hidden from the inserter and owned by a template.",
+				"a11y": "Keeps the heading level of the template it sits in.",
+				"contentLength": {
+					"heading": null,
+					"text": null
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia/hidden-page-app-footer",
+			"title": "App footer",
+			"description": "Quiet footer of logged-in app pages over the full width: the copyright line on the left, the privacy policy and the cookie settings on the right, nothing else.",
+			"area": "page",
+			"useWhen": "Inserted by the template part footer-app of the template page-app.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "split",
+				"weight": "light",
+				"role": "frame",
+				"width": "full"
 			},
 			"images": [],
 			"docs": {
@@ -5013,6 +5616,41 @@
 						40
 					],
 					"text": null
+				},
+				"replacedBy": null
+			},
+			"provides": [
+				"tiles",
+				"related"
+			]
+		},
+		{
+			"slug": "leitvia/teaser-logo-cards",
+			"title": "Logo cards",
+			"description": "Heading with a text link at the end of its row above six framed cards, three across over the wide width, each with a product or brand logo, one sentence and a link. Use for a family of products or brands that each have a logo and a page.",
+			"area": "teaser",
+			"useWhen": "A family of products or brands with a logo and a page each: heading with a text link to the overview at the end of its row, six framed cards three across over the wide width, each with a logo, one sentence and a link. Put each logo as an Image block in the small group with the block style Logo row; the font size of that group sets the height (meta about 28 px). A lockup of 12:1 to 16:1 keeps that height and gets narrower only where the card is; for the full height set columns 2 on the grid. For client logos without pages take proof-logos.",
+			"composition": {
+				"tone": "surface-alt",
+				"density": "regular",
+				"layout": "grid",
+				"weight": "medium",
+				"role": "context",
+				"width": "wide"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "The logos belong to clients or partners (proof-logos), or the products have no logo of their own (teaser-pictogram-list).",
+				"a11y": "Each logo is an Image block with the product name as alt (or an Icon block with it as label); the link below the sentence names its target. Leave the height of the image empty: the Logo row sets it.",
+				"contentLength": {
+					"heading": [
+						15,
+						40
+					],
+					"text": [
+						40,
+						90
+					]
 				},
 				"replacedBy": null
 			},

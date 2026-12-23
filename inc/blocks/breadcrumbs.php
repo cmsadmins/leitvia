@@ -67,3 +67,38 @@ function distinct_breadcrumbs( array $items ): array {
 	return array_values( $items );
 }
 add_filter( 'block_core_breadcrumbs_items', __NAMESPACE__ . '\distinct_breadcrumbs', 20 );
+
+/**
+ * Core marks every crumb without a link as the current page. A step without a page of its own (the group of a page in
+ * Leitvia Studio) is plain text between the links: only the last crumb keeps aria-current.
+ *
+ * @param string $html Rendered block.
+ */
+function one_current_crumb( string $html ): string {
+	$count = substr_count( $html, 'aria-current=' );
+	$tags  = new \WP_HTML_Tag_Processor( $html );
+	while ( $count > 1 && $tags->next_tag( 'span' ) ) {
+		if ( null !== $tags->get_attribute( 'aria-current' ) ) {
+			$tags->remove_attribute( 'aria-current' );
+			--$count;
+		}
+	}
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/breadcrumbs', __NAMESPACE__ . '\one_current_crumb' );
+
+/**
+ * A page that holds a Breadcrumbs block in its content (inside the first section, on the ground of its hero) shows that
+ * trail alone: the block of the template, outside the content, renders nothing there.
+ *
+ * @param string|null $pre   Markup an earlier filter returned, null to render the block.
+ * @param array       $block Parsed block.
+ * @return string|null
+ */
+function content_breadcrumbs_first( $pre, array $block ) {
+	if ( null !== $pre || 'core/breadcrumbs' !== ( $block['blockName'] ?? '' ) || ! is_singular() || doing_filter( 'the_content' ) ) {
+		return $pre;
+	}
+	return has_block( 'core/breadcrumbs', get_queried_object() ) ? '' : null;
+}
+add_filter( 'pre_render_block', __NAMESPACE__ . '\content_breadcrumbs_first', 10, 2 );

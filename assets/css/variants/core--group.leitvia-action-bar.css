@@ -1,0 +1,62 @@
+/* From core--group.css: loads only when a block carries the class leitvia-action-bar (variant_styles() in inc/styles.php). */
+/*
+ * Action bar (class leitvia-action-bar, pattern cta-action-bar): below 48rem fixed to the bottom of the screen, its
+ * cells of one width side by side; from 48rem and in print it is gone, in the editor it stands in the flow. Each link
+ * reaches over its cell (3.25rem high, WCAG 2.5.8), the focus ring stays on the link (assets/css/focus.css). The body
+ * and the scrollport keep the height of the bar free at their end, so it never covers the last line or a focused
+ * element (WCAG 2.4.11); one line per label keeps that height fixed without a script. A transparent bottom border as
+ * high as the safe area carries the ground of the bar under the home indicator.
+ */
+.leitvia-action-bar > * {
+	flex: 1 1 0;
+	min-inline-size: 0;
+	position: relative;
+	block-size: 3.25rem;
+	justify-content: center;
+}
+.leitvia-action-bar p {
+	max-inline-size: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.leitvia-action-bar a {
+	color: inherit;
+	font-weight: 600;
+	text-decoration: none;
+}
+.leitvia-action-bar a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+.leitvia-action-bar a:is(:hover, :focus-visible) {
+	text-decoration: underline;
+}
+@media screen and (width < 48rem) {
+	:root:has(.leitvia-action-bar) {
+		--leitvia-action-bar: calc(3.25rem + 2 * var(--wp--preset--spacing--xs, 0.5rem) + 1px + env(safe-area-inset-bottom, 0px));
+		scroll-padding-block-end: var(--leitvia-action-bar);
+	}
+	body:not(.editor-styles-wrapper):has(.leitvia-action-bar) {
+		padding-block-end: var(--leitvia-action-bar);
+	}
+	body:not(.editor-styles-wrapper) .leitvia-action-bar {
+		position: fixed;
+		inset-inline: 0;
+		inset-block-end: 0;
+		z-index: 40;
+		box-sizing: border-box;
+		max-inline-size: none;
+		margin: 0;
+		padding-inline: max(var(--wp--preset--spacing--xs, 0.5rem), env(safe-area-inset-left, 0px)) max(var(--wp--preset--spacing--xs, 0.5rem), env(safe-area-inset-right, 0px));
+		border-block-start: 1px solid var(--wp--preset--color--stroke, currentcolor);
+		border-block-end: env(safe-area-inset-bottom, 0px) solid transparent;
+		box-shadow: var(--wp--preset--shadow--raised, none);
+	}
+}
+@media print, (width >= 48rem) {
+	body:not(.editor-styles-wrapper) .leitvia-action-bar {
+		display: none;
+	}
+}

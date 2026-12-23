@@ -3,7 +3,7 @@
  * Title: Comparison table
  * Slug: leitvia/content-comparison
  * Categories: text, services
- * Description: Eyebrow, heading and short intro above a wide comparison table with a header row of options, one row per feature, a last row linking to each option and a caption with source and date. Use on product and comparison pages when three or four options differ feature by feature.
+ * Description: Eyebrow, heading and short intro above a wide comparison table with a header row of options, one row per feature, a last row linking to each option and a caption with source and date. Use on product and comparison pages when two to four options or providers differ feature by feature.
  * Keywords: comparison, table, options, features, plans, product
  * Viewport Width: 1400
  *

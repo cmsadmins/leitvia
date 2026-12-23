@@ -55,14 +55,14 @@ main:has(> .wp-block-post-content:last-child > .alignfull:last-child) {
 }
 
 /*
- * Documentation pages (template page-docs): the content sits in a column next to the navigation, where full-width
+ * Documentation pages and legal texts (templates page-docs, page-legal): the content sits in a column, where full-width
  * sections cannot reach the viewport edge. Their root padding would push their content in from the title edge, so
  * they drop it; sections with a colour band keep a small inset so text does not touch the band.
  */
-.page-template-page-docs .wp-block-post-content > .alignfull {
+:is(.page-template-page-docs, .page-template-page-legal) .wp-block-post-content > .alignfull {
 	padding-inline: 0;
 }
-.page-template-page-docs .wp-block-post-content > .alignfull:is(.has-background, .is-style-inverse) {
+:is(.page-template-page-docs, .page-template-page-legal) .wp-block-post-content > .alignfull:is(.has-background:not(.has-surface-background-color), .is-style-inverse) {
 	padding-inline: var(--wp--preset--spacing--m);
 }
 

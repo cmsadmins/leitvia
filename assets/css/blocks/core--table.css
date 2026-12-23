@@ -8,6 +8,21 @@
 }
 
 /*
+ * Three or more columns on a phone: the fixed layout squeezes every column to a few letters. The columns size to their
+ * content with a readable minimum, and the table scrolls inside its figure (a focusable region, inc/blocks/table.php).
+ */
+@media (width < 37.5rem) {
+	.wp-block-table:not(.is-style-comparison) table:has(tr > :nth-child(3)) {
+		table-layout: auto;
+	}
+	.wp-block-table:not(.is-style-comparison) tr:has(> :nth-child(3)) > :is(th, td) {
+		min-inline-size: 7em;
+		word-break: normal;
+		overflow-wrap: break-word;
+	}
+}
+
+/*
  * Row headers (first cell of a body row, th scope row, as Studio writes key and value tables) are labels: start aligned
  * and on the first line of the value next to them. On a phone a fixed layout gave the label half the width and both columns broke into
  * hyphenated fragments; there the table sizes to its content and the label only hyphenates at syllables (core breaks

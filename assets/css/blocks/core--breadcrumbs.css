@@ -12,10 +12,12 @@
 	min-inline-size: 0;
 	overflow-wrap: anywhere;
 }
-/* A crumb link stands alone, not in a sentence: at least 24 px high as a target (WCAG 2.5.8), also where meta text is less. */
+/* A crumb link stands alone, not in a sentence: at least 24 × 24 px as a target (WCAG 2.5.8), also where meta text is less or the name is short ("API"). */
 .wp-block-breadcrumbs a {
 	display: inline-block;
 	min-block-size: 1.5rem;
+	min-inline-size: 1.5rem;
+	text-align: center;
 	align-content: center;
 }
 .wp-block-breadcrumbs li:not(:last-child)::after {

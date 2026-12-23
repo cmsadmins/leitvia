@@ -7,10 +7,17 @@
  * win without :root. A sidebar with nothing but such blocks (no table of
  * contents) leaves the small screens too, so no empty gap stays above the text. Both columns may shrink below their
  * content (min-width 0), so a wide table scrolls in its figure instead of pushing the text past the screen.
+ * A sidebar taller than the window scrolls in itself, or its end would only show at the end of the post; it is a tab
+ * stop for the arrow keys (post_aside_scroll_region() in inc/blocks/group.php, ring in focus.css). The padding, taken
+ * back by the margin, keeps the focus rings of its content inside the scroll box.
  */
 .leitvia-post-columns > * {
 	flex-basis: 100%;
 	min-width: 0;
+}
+/* A heading beside its accordion (content-faq) has no room in the text column of a post: they stack. */
+.leitvia-post-columns .wp-block-columns:has(> .wp-block-column > .wp-block-details) {
+	flex-direction: column;
 }
 @media (width >= 64rem) {
 	.wp-block-group.leitvia-post-columns {
@@ -22,6 +29,11 @@
 	.leitvia-post-columns > .leitvia-post-aside {
 		flex: 0 0 20rem;
 		position: sticky;
-		top: calc(var(--leitvia-sticky-offset, 0px) + var(--wp--preset--spacing--m));
+		top: calc(var(--leitvia-sticky-offset, 0px) + var(--wp--preset--spacing--m) - 0.375rem);
+		box-sizing: content-box;
+		max-height: calc(100dvh - var(--leitvia-sticky-offset, 0px) - 2 * var(--wp--preset--spacing--m));
+		margin: -0.375rem;
+		padding: 0.375rem;
+		overflow-y: auto;
 	}
 }

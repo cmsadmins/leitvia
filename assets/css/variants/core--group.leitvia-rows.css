@@ -1,0 +1,70 @@
+/* From core--group.css: loads only when a block carries the class leitvia-rows (variant_styles() in inc/styles.php). */
+/*
+ * Row list (content-row-list, content-row-list-badges): every child group is one row over the whole width with a
+ * hairline above it and below the last. Title, text and the link or badge at the end share three columns, an icon as
+ * the first child adds one in front. The list holds the columns and every row takes them over (subgrid), so a longer
+ * link or badge moves the text of all rows alike instead of each row on its own. Below 48rem icon and title share the
+ * first line, text and end follow below.
+ */
+.leitvia-rows {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto;
+	column-gap: var(--wp--preset--spacing--l);
+
+	&:has(> * > .wp-block-icon:first-child) {
+		grid-template-columns: auto minmax(0, 2fr) minmax(0, 3fr) auto;
+	}
+}
+.leitvia-rows > .wp-block-group {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
+	align-items: center;
+	gap: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--l);
+	margin: 0;
+	padding-block: var(--wp--preset--spacing--m);
+	border-top: 1px solid var(--wp--preset--color--stroke);
+
+	&:last-child {
+		border-bottom: 1px solid var(--wp--preset--color--stroke);
+	}
+	& > * {
+		margin: 0;
+	}
+	& > :last-child {
+		justify-self: end;
+	}
+	/* The icon on a small tile: accent-soft of a token set, else surface-alt. */
+	& > .wp-block-icon:first-child {
+		box-sizing: content-box;
+		padding: 0.625rem;
+		background-color: var(--wp--preset--color--accent-soft, var(--wp--preset--color--surface-alt));
+	}
+}
+/*
+ * A row with more than one paragraph: they stand below each other in the text column, title and end stay in the first
+ * line. Without this the second paragraph took the auto column of the end and squeezed the title and the text of every
+ * row to a few pixels.
+ */
+@media (width >= 48rem) {
+	.leitvia-rows > .wp-block-group:has(> p + p + *) {
+		align-items: start;
+
+		& > p:not(:first-child, :last-child, .wp-block-icon:first-child + *) {
+			grid-column: -3 / -2;
+		}
+		& > :is(p, div, figure):last-child {
+			grid-column: -2 / -1;
+			grid-row: 1;
+		}
+	}
+}
+@media (width < 48rem) {
+	.leitvia-rows > .wp-block-group {
+		grid-template-columns: auto minmax(0, 1fr);
+	}
+	.leitvia-rows > .wp-block-group > :not(.wp-block-icon:first-child, .wp-block-icon:first-child + *) {
+		grid-column: 1 / -1;
+		justify-self: start;
+	}
+}

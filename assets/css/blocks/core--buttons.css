@@ -39,10 +39,17 @@
 	--leitvia-display-xl: var(--wp--preset--font-size--display);
 }
 
-/* The buttons of a split header sit at the end of their grid cell; in a vertical card they go to its foot. */
+/*
+ * The buttons of a split header sit at the end of their grid cell; in a vertical card they go to its foot. The block
+ * before them pushes as well: buttons with a top margin of their own carry it as an inline style, which wins over the
+ * rule on the buttons and stays the smallest distance to the content.
+ */
 .is-style-header-split > .wp-block-buttons {
 	justify-self: end;
 }
 .wp-block-group.is-vertical:is(.is-style-card, .is-style-card-accent) > .wp-block-buttons:last-child {
 	margin-block-start: auto;
+}
+.wp-block-group.is-vertical:is(.is-style-card, .is-style-card-accent) > :has(+ .wp-block-buttons:last-child) {
+	margin-block-end: auto;
 }

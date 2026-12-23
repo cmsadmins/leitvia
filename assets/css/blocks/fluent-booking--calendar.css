@@ -92,6 +92,26 @@
 	color: var(--wp--preset--color--ink);
 }
 
+/* The confirmation the plugin puts into the card after a booking. Its details in ink-muted: the fixed gray of the
+   plugin fails on dark palettes. The row of the calendar links wraps, or a narrow card squeezes them below 24px. Their
+   icons are images in black (currentColor inside an img), invisible on a dark card: over the surface of their link
+   they take its opposite, whatever the palette and whatever lies behind the link. */
+.fcal_cal_wrap .fcal_confirmation .fcal_confirm_section_content {
+	color: var(--wp--preset--color--ink-muted);
+}
+.fcal_cal_wrap .fcal_to_calendars {
+	flex-wrap: wrap;
+	row-gap: var(--wp--preset--spacing--xs);
+}
+.fcal_cal_wrap .fcal_to_calendars .fcal_cal_items a {
+	border-color: var(--wp--preset--color--ink-muted);
+	background: var(--wp--preset--color--surface);
+}
+.fcal_cal_wrap .fcal_to_calendars a img {
+	filter: invert(1);
+	mix-blend-mode: difference;
+}
+
 /* Focus: the double ring of the theme (focus.css) on the controls of the card, which the plugin leaves to the browser,
    and on the field of the time zone while its input has focus. The card is the surface, so the focus color holds 3:1. */
 .fcal_cal_wrap :is(button, input, select, textarea, [tabindex]):focus-visible,

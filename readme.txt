@@ -3,21 +3,21 @@ Contributors: contexlabs
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.2.76
+Stable tag: 1.2.78
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, news, e-commerce, one-column, block-patterns, block-styles, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-site-editing, full-width-template, sticky-post, style-variations, template-editing, translation-ready, threaded-comments, wide-blocks
 
-Accessible block theme for full site editing: 103 patterns, WooCommerce templates, WCAG 2.2 AA, no external requests.
+Accessible block theme for full site editing: 118 patterns, WooCommerce templates, WCAG 2.2 AA, no external requests.
 
 == Description ==
 
-Leitvia is an accessible block theme for full site editing, built on semantic design tokens. 103 patterns, 21 templates and 6 style variations cover blogs, magazines, company sites and WooCommerce shops. Built to meet WCAG 2.2 AA, and it loads nothing from other servers: fonts and images ship with the theme. Patterns use roles instead of fixed values, so editors and AI agents can change the whole design without breaking layout or contrast.
+Leitvia is an accessible block theme for full site editing, built on semantic design tokens. 118 patterns, 23 templates and 6 style variations cover blogs, magazines, company sites and WooCommerce shops. Built to meet WCAG 2.2 AA, and it loads nothing from other servers: fonts and images ship with the theme. Patterns use roles instead of fixed values, so editors and AI agents can change the whole design without breaking layout or contrast.
 
 What you get with the theme alone, without any plugin:
 
-* 95 block patterns in nine areas: hero, content, teaser, proof, call to action, offer, header, footer and page sections. Every pattern passes the same contrast and keyboard tests in every style variation.
-* 21 templates, among them a landing page without title, a docs page, an article page, a page in easy language (Leichte Sprache) and the templates WooCommerce needs for shop, product, cart, checkout and order confirmation.
+* 110 block patterns in nine areas: hero, content, teaser, proof, call to action, offer, header, footer and page sections. Every pattern passes the same contrast and keyboard tests in every style variation.
+* 23 templates, among them a landing page without title, a docs page, an article page, a page in easy language (Leichte Sprache) and the templates WooCommerce needs for shop, product, cart, checkout and order confirmation.
 * 6 style variations (Warm editorial, Swiss editorial and Corporate, each light and dark), 3 color palettes and 2 font pairings. Fonts ship with the theme as WOFF2 files.
 * Accessibility built in: skip link, landmarks, one h1 per page, submenus on click and keyboard, a focus ring that stays visible on every background, and a pattern for the accessibility statement.
 * Privacy by default: no Google Fonts, no CDN, no Gravatar, no cookies set by the theme.
@@ -151,6 +151,23 @@ In the Site Editor under Styles. Pick one of the 6 style variations, one of the 
 Yes. The theme ships its design contract for agents, and Leitvia Studio gives agents abilities over its own MCP server, the REST API of the Abilities API and the default server of the MCP Adapter. The section AI agents below lists the rules.
 
 == Changelog ==
+
+= 1.2.78 =
+* Change: A card without a heading of its own, such as a logo card, names the alt text of its logo in its short call for screen readers, so the cards of a row no longer share one link name.
+* Change: The hero with a dark panel names its light variant: the block style Card on the panel gives a light field for a code example, a note or a search.
+* Change: The focus ring shows for the keyboard only, and the sidebar of a post is a region that scrolls.
+* Change: Logos stand at one height in a vertical stack too and no longer grow on hover; row lists take more than one paragraph per row.
+* Fix: Breadcrumb links are at least 24 × 24 px as a target, also with a short name such as "API".
+* Change: On phones the buttons of a call to action start in line with its text, and the header of the shop is more compact.
+* Change: Phone numbers stay in one piece at the end of a line, and a legal page keeps its colored sections inside the text column.
+* Fix: A page without a table of contents leaves no empty column, and an empty field leaves no gap in a row.
+
+= 1.2.77 =
+* New: Patterns for product and plugin sites: row lists with shared columns, key figures beside the heading, logo cards, a hero with key figures or with a dark panel, a dark CTA banner, an app page, a page frame for the output of a plugin and an action bar that stays on phones.
+* New: The footer mega takes five link columns and a column of logos, and the color role accent-soft sets quiet highlights.
+* New: Default styles for the forms of Ultimate Member and for the login page of WordPress.
+* Change: Logos of a grid stand at one height, an image with only a height loads lazily, and status colors on dark bands follow their role.
+* Fix: The menu overlay on phones lists its links above the footer again, and link lists in the footer keep their targets at least 24 px apart.
 
 = 1.2.76 =
 * Fix: On the dark page templates a hero image in the style Inverse keeps light text on a dark ground.

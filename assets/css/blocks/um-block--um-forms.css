@@ -1,0 +1,161 @@
+/*
+ * Ultimate Member in the tokens of the theme: login, register, password reset, account and profile. Loads only with a
+ * form of the plugin on the page: with its block um-block/um-forms (register_block_styles()) or when one of its form
+ * shortcodes renders (ultimate_member_styles()), which its blocks for account and password reset render as well.
+ * The plugin writes borders, sizes, focus and link colors with !important and light greys that fail AA (field borders,
+ * secondary links and tabs), so the rules here use .um.um and !important where the plugin does, to outweigh it.
+ * Fields stay on surface with ink text on every band; labels, notices and links follow the text color around them.
+ */
+.um.um {
+	font-family: var(--wp--preset--font-family--body);
+}
+.um.um .um-field-label {
+	color: inherit;
+}
+.um.um .um-field-label label {
+	font-family: var(--wp--preset--font-family--ui);
+	font-size: 0.9375rem !important;
+	font-weight: 600;
+}
+
+/* Fields: 3rem high, the border in ink-muted (3:1 on surface), the radius of the theme; the password field keeps room
+   for the eye of the plugin. */
+.um.um .um-form :is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="hidden"], [type="file"]), select, textarea) {
+	min-height: 3rem;
+	height: auto !important;
+	padding: 0.5rem 0.75rem !important;
+	border: 0.0625rem solid var(--wp--preset--color--ink-muted) !important;
+	border-radius: var(--wp--preset--border-radius--s);
+	background-color: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--ink);
+	font-family: var(--wp--preset--font-family--ui);
+	font-size: 1rem !important;
+}
+.um.um .um-form .um-field-area-password input {
+	padding-inline-end: 2.75rem !important;
+}
+.um.um .um-form .um-field :is(.um-error, [aria-invalid="true"]) {
+	border-color: var(--wp--preset--color--danger) !important;
+}
+.um.um .um-form :is(input[type="checkbox"], input[type="radio"]) {
+	accent-color: var(--wp--preset--color--accent);
+}
+.um.um :is(.um-field-checkbox, .um-field-radio).active:not(.um-field-radio-state-disabled) i {
+	color: var(--wp--preset--color--accent);
+}
+
+/* The double focus ring of focus.css: the plugin takes outline and shadow away with !important. */
+.um.um .um-form :is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="hidden"], [type="file"]), select, textarea):focus,
+.um.um :is(.um-button, a, input[type="checkbox"], input[type="radio"]):focus-visible {
+	border-color: var(--wp--preset--color--ink) !important;
+	outline: 0.125rem solid var(--wp--preset--color--focus) !important;
+	outline-offset: 0.125rem;
+	box-shadow: 0 0 0 0.125rem var(--wp--preset--color--surface) !important;
+}
+
+/* Buttons as the element button of theme.json, the second one (um-alt, such as Register beside Login) as an outline
+   in the text color. */
+.um.um :is(.um-button, input[type="submit"].um-button) {
+	min-height: 3rem;
+	padding: 0.875rem 1.5rem !important;
+	border: 0.0625rem solid var(--wp--preset--color--button, var(--wp--preset--color--ink)) !important;
+	border-radius: var(--wp--preset--border-radius--s) !important;
+	background: var(--wp--preset--color--button, var(--wp--preset--color--ink));
+	box-shadow: none;
+	color: var(--wp--preset--color--on-button, var(--wp--preset--color--surface));
+	font-family: var(--wp--preset--font-family--ui);
+	font-size: 0.9375rem;
+	font-weight: 500 !important;
+	line-height: 1.2 !important;
+}
+.um.um :is(.um-button, input[type="submit"].um-button):hover {
+	border-color: var(--wp--preset--color--button-hover, var(--wp--preset--color--accent)) !important;
+	background: var(--wp--preset--color--button-hover, var(--wp--preset--color--accent));
+	color: var(--wp--preset--color--on-button-hover, var(--wp--preset--color--on-accent));
+}
+.um.um :is(.um-button, input[type="submit"].um-button).um-alt {
+	border-color: currentcolor !important;
+	background: transparent;
+	color: inherit;
+}
+.um.um :is(.um-button, input[type="submit"].um-button).um-alt:hover {
+	text-decoration: underline !important;
+}
+.um.um a.um-link {
+	color: var(--wp--preset--color--accent);
+}
+.um.um a.um-link-alt {
+	color: inherit !important;
+	text-decoration: underline !important;
+}
+
+/* Errors and notices: text on surface in a frame of their status color instead of white on a red or blue box. */
+.um.um :is(.um-field-error, .um-error-block, .um-field-notice, .um-notice-block, p.um-notice) {
+	padding: 0.75rem 1rem !important;
+	border: 0.0625rem solid var(--wp--preset--color--ink-muted);
+	border-radius: var(--wp--preset--border-radius--s);
+	background: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--ink);
+	font-size: 0.9375rem;
+}
+.um.um :is(.um-field-error, .um-error-block, p.um-notice.err) {
+	border-color: var(--wp--preset--color--danger);
+	color: var(--wp--preset--color--danger);
+}
+.um.um p.um-notice.success {
+	border-color: var(--wp--preset--color--success);
+}
+.um.um p.um-notice.warning {
+	border-color: var(--wp--preset--color--warning);
+}
+.um.um :is(.um-field-error, .um-field-notice, p.um-notice) a {
+	color: inherit !important;
+}
+.um.um .um-field-arrow {
+	display: none;
+}
+
+/* Tabs of the account (beside and, on phones, above the form) and of the profile: the current one in ink on
+   surface-alt and in bold, the others in ink-muted; at least 2.75rem high. */
+.um.um .um-account-side li {
+	background: transparent;
+	border-bottom: 0.0625rem solid var(--wp--preset--color--stroke);
+}
+.um.um .um-account-side li a {
+	display: flex;
+	align-items: center;
+	height: auto;
+	min-height: 2.75rem;
+	color: var(--wp--preset--color--ink-muted);
+}
+.um.um .um-account-side li a span:is(.um-account-icon, .um-account-title) {
+	border-color: var(--wp--preset--color--stroke);
+	color: inherit;
+}
+.um.um .um-account-side li a:is(:hover, .current),
+.um.um .um-account-nav a.current {
+	background: var(--wp--preset--color--surface-alt);
+	color: var(--wp--preset--color--ink) !important;
+}
+.um.um .um-account-nav a {
+	border-bottom-color: var(--wp--preset--color--stroke) !important;
+	color: var(--wp--preset--color--ink-muted) !important;
+}
+.um.um .um-profile-nav {
+	background: var(--wp--preset--color--surface-alt);
+}
+.um.um .um-profile-nav-item a {
+	border-radius: var(--wp--preset--border-radius--s);
+	color: var(--wp--preset--color--ink) !important;
+}
+.um.um .um-profile-nav-item a:hover {
+	background: transparent;
+	text-decoration: underline;
+}
+.um.um .um-profile-nav-item.active a {
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--surface) !important;
+}
+.um.um .um-profile-nav-item a span.count {
+	color: inherit;
+}

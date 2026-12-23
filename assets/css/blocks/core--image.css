@@ -7,6 +7,24 @@
 	touch-action: pinch-zoom;
 }
 
+/* An image with a height alone (a logo, inc/blocks/image.php) gets no lightbox of its own; one an editor switched on
+   keeps it in its width at the start: the container of core is a flex column and stretched it to the column, contain
+   set it inset. */
+.wp-lightbox-container > img[style*="width:auto"] {
+	align-self: flex-start;
+}
+
+/* Lockups of a grid at one height: Leitvia Studio names the widest ratio of the lockups of a grid on it
+   (--leitvia-logo-grid; a logo alone in its Logo row, an image with a height alone). Each cell is a container, so
+   every lockup stands at most as high as the widest fits the cell, as large as the cell allows, and its box is the
+   logo itself, not a wider frame it shrinks in. */
+.is-layout-grid[style*="--leitvia-logo-grid"] > * {
+	container-type: inline-size;
+}
+.is-layout-grid[style*="--leitvia-logo-grid"] :is(.is-style-logos > .wp-block-image:only-child img, img[style*="width:auto"]) {
+	max-height: calc(100cqi / var(--leitvia-logo-grid));
+}
+
 /* The core style Rounded stays a circle: the media radius of theme.json (styles.blocks.core/image) comes later with the
    same specificity as the rule of core and would square round portraits again. */
 .wp-block-image.is-style-rounded img {
@@ -26,22 +44,23 @@
  * pointers that can hover and without reduced motion, never with Motion off (html or body.leitvia-motion-off). The
  * frame of a linked image is the link itself (core shows it as inline-block): its focus ring lies outside and stays
  * whole, while a frame on the figure would cut it off. The frame takes the media radius (radius.media) of the image, so
- * the scaled image keeps its round corners.
+ * the scaled image keeps its round corners. Logos (group style Logos, or an image with only a height) stay as they
+ * are: their frame is as tight as the wordmark, the scaled one would lose its last letter.
  */
 @media (prefers-reduced-motion: no-preference) {
 	:root:not(.leitvia-motion-off) body:not(.leitvia-motion-off) :is(.wp-block-image > a, :is(.is-layout-grid, .wp-block-column) > .wp-block-group:is(.has-background, .has-border-color):has(a[href]) .wp-block-image:not(:has(> a))) {
 		overflow: hidden;
 		border-radius: var(--wp--preset--border-radius--media);
 	}
-	:root:not(.leitvia-motion-off) body:not(.leitvia-motion-off) :is(.wp-block-image > a, :is(.is-layout-grid, .wp-block-column) > .wp-block-group:is(.has-background, .has-border-color):has(a[href]) .wp-block-image) img {
+	:root:not(.leitvia-motion-off) body:not(.leitvia-motion-off) :is(.wp-block-image > a, :is(.is-layout-grid, .wp-block-column) > .wp-block-group:is(.has-background, .has-border-color):has(a[href]) .wp-block-image) img:not(.is-style-logos img, [style*="width:auto"]) {
 		transition: scale 200ms ease-out;
 	}
-	:root:not(.leitvia-motion-off) body:not(.leitvia-motion-off) :is(.wp-block-image > a:focus-visible, :is(.is-layout-grid, .wp-block-column) > .wp-block-group:is(.has-background, .has-border-color):has(a:focus-visible) .wp-block-image) img {
+	:root:not(.leitvia-motion-off) body:not(.leitvia-motion-off) :is(.wp-block-image > a:focus-visible, :is(.is-layout-grid, .wp-block-column) > .wp-block-group:is(.has-background, .has-border-color):has(a:focus-visible) .wp-block-image) img:not(.is-style-logos img, [style*="width:auto"]) {
 		scale: var(--wp--custom--motion--hover-scale);
 	}
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-	:root:not(.leitvia-motion-off) body:not(.leitvia-motion-off) :is(.wp-block-image > a:hover, :is(.is-layout-grid, .wp-block-column) > .wp-block-group:is(.has-background, .has-border-color):has(a[href]):hover .wp-block-image) img {
+	:root:not(.leitvia-motion-off) body:not(.leitvia-motion-off) :is(.wp-block-image > a:hover, :is(.is-layout-grid, .wp-block-column) > .wp-block-group:is(.has-background, .has-border-color):has(a[href]):hover .wp-block-image) img:not(.is-style-logos img, [style*="width:auto"]) {
 		scale: var(--wp--custom--motion--hover-scale);
 	}
 }

@@ -32,6 +32,26 @@ add_filter( 'render_block_core/post-content', __NAMESPACE__ . '\one_h1', 10, 2 )
 add_filter( 'render_block_core/comment-content', __NAMESPACE__ . '\one_h1', 10, 2 );
 
 /**
+ * The template page-app prints no page title, as a plugin that renders its own shell brings its own h1. Content without
+ * one (an account form of a members plugin) left the page without any h1 (BITV 9.1.3.1). Then the title goes before the
+ * content as a visually hidden h1: the template stays the shell of the plugin, and assistive technology gets the name
+ * of the page. Read from the rendered content, so an h1 of a shortcode or a block of the plugin counts.
+ *
+ * @param string         $content  Rendered post content.
+ * @param array          $block    Parsed block.
+ * @param \WP_Block|null $instance Block instance with the context postId.
+ */
+function app_title( string $content, array $block, $instance = null ): string {
+	$post = $instance instanceof \WP_Block ? (int) ( $instance->context['postId'] ?? 0 ) : 0;
+	if ( ! $post || get_queried_object_id() !== $post || 'page-app' !== get_page_template_slug( $post ) || preg_match( '/<h1[\s>]/i', $content ) ) {
+		return $content;
+	}
+	$title = get_the_title( $post );
+	return '' === trim( wp_strip_all_tags( $title ) ) ? $content : '<h1 class="wp-block-post-title screen-reader-text">' . wp_kses_post( $title ) . '</h1>' . $content;
+}
+add_filter( 'render_block_core/post-content', __NAMESPACE__ . '\app_title', 10, 3 );
+
+/**
  * The description of a category, tag or other term stands below the title of its archive, which is the h1: an h1 in
  * the description (an intro pasted from another site) becomes an h2 that keeps the h1 size.
  *

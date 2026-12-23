@@ -13,9 +13,9 @@
 	container-type: normal;
 }
 .wp-block-post-template .wp-block-post-title {
-	--wp--preset--font-size--heading-s: clamp(1.125rem, 8cqi, var(--leitvia-post-s));
-	--wp--preset--font-size--heading-m: clamp(1.125rem, 8cqi, var(--leitvia-post-m));
-	--wp--preset--font-size--heading-l: clamp(1.125rem, 8cqi, var(--leitvia-post-l));
+	--wp--preset--font-size--heading-s: clamp(1.125rem, var(--leitvia-post-fit, 8cqi), var(--leitvia-post-s));
+	--wp--preset--font-size--heading-m: clamp(1.125rem, var(--leitvia-post-fit, 8cqi), var(--leitvia-post-m));
+	--wp--preset--font-size--heading-l: clamp(1.125rem, var(--leitvia-post-fit, 8cqi), var(--leitvia-post-l));
 }
 /* Cards answer hover with a fine underline on the title; the featured image scales a little in its frame (below). */
 .wp-block-post-template .wp-block-post-title a {

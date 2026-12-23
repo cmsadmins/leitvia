@@ -134,3 +134,46 @@ function page_list_parent_links( string $html ): string {
 	) ?? $html;
 }
 add_filter( 'render_block_core/page-list', __NAMESPACE__ . '\page_list_parent_links' );
+
+/**
+ * Top-level pages a navigation without a menu shows, see navigation_fallback().
+ */
+const FALLBACK_PAGES = 5;
+
+/**
+ * A navigation without a menu falls back to the navigation core creates from a page list of every page, so a site with
+ * fifty pages had a header of eight rows. That fallback, a single page list and nothing else, becomes links to the first
+ * FALLBACK_PAGES top-level pages in menu order. A navigation menu a person built (with links, or a page list beside
+ * other blocks or below a parent page) stays as it is.
+ *
+ * @param array $blocks Parsed blocks of the fallback.
+ */
+function navigation_fallback( array $blocks ): array {
+	if ( 1 !== count( $blocks ) || 'core/page-list' !== ( $blocks[0]['blockName'] ?? '' ) || ! empty( $blocks[0]['attrs']['parentPageID'] ) ) {
+		return $blocks;
+	}
+	$pages = get_pages(
+		array(
+			'parent'      => 0,
+			'sort_column' => 'menu_order,post_title',
+			'number'      => FALLBACK_PAGES,
+		)
+	);
+	return array_map(
+		static fn( \WP_Post $page ): array => array(
+			'blockName'    => 'core/navigation-link',
+			'attrs'        => array(
+				'label' => $page->post_title,
+				'type'  => 'page',
+				'id'    => $page->ID,
+				'url'   => get_permalink( $page ),
+				'kind'  => 'post-type',
+			),
+			'innerBlocks'  => array(),
+			'innerHTML'    => '',
+			'innerContent' => array(),
+		),
+		$pages
+	);
+}
+add_filter( 'block_core_navigation_render_fallback', __NAMESPACE__ . '\navigation_fallback' );

@@ -1,6 +1,7 @@
 <?php
 /**
- * Groups and layouts: start alignment in RTL, inverse style, grid columns. Loaded by functions.php.
+ * Groups and layouts: start alignment in RTL, inverse style, scroll region of the post sidebar, grid columns. Loaded by
+ * functions.php.
  *
  * @package Leitvia
  */
@@ -51,6 +52,19 @@ function inverse_over_surface( string $html, array $block ): string {
 	return $tags->get_updated_html();
 }
 add_filter( 'render_block_core/group', __NAMESPACE__ . '\inverse_over_surface', 10, 2 );
+
+/**
+ * The post sidebar (class leitvia-post-aside) scrolls in itself beside the text when it is taller than the window,
+ * see core--group.leitvia-post-columns.css. As a tab stop it scrolls with the arrow keys in every browser, also where
+ * nothing in it takes the focus (WCAG 2.1.1); its aria-label names it.
+ *
+ * @param string $html  Block HTML.
+ * @param array  $block Parsed block.
+ */
+function post_aside_scroll_region( string $html, array $block ): string {
+	return str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'leitvia-post-aside' ) ? add_scroll_region( $html, 'aside', 'leitvia-post-aside' ) : $html;
+}
+add_filter( 'render_block_core/group', __NAMESPACE__ . '\post_aside_scroll_region', 10, 2 );
 
 /**
  * Grids of four columns wrap 4, 2, 1, never three and one. Core fills a grid with columnCount and minimumColumnWidth

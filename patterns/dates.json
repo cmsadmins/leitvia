@@ -33,7 +33,7 @@
 	},
 	"leitvia/content-comparison": {
 		"added": "2026-11-01",
-		"updated": "2026-12-01"
+		"updated": "2026-12-19"
 	},
 	"leitvia/content-divider": {
 		"added": "2026-11-22",
@@ -95,6 +95,10 @@
 		"added": "2026-11-09",
 		"updated": "2026-12-09"
 	},
+	"leitvia/content-points-beside": {
+		"added": "2026-12-19",
+		"updated": "2026-12-19"
+	},
 	"leitvia/content-price-list": {
 		"added": "2026-10-15",
 		"updated": "2026-10-27"
@@ -107,6 +111,14 @@
 		"added": "2026-10-15",
 		"updated": "2026-12-01"
 	},
+	"leitvia/content-row-list": {
+		"added": "2026-12-19",
+		"updated": "2026-12-19"
+	},
+	"leitvia/content-row-list-badges": {
+		"added": "2026-12-19",
+		"updated": "2026-12-19"
+	},
 	"leitvia/content-statement": {
 		"added": "2026-10-18",
 		"updated": "2026-11-24"
@@ -115,6 +127,10 @@
 		"added": "2026-10-15",
 		"updated": "2026-12-01"
 	},
+	"leitvia/content-stats-beside": {
+		"added": "2026-12-19",
+		"updated": "2026-12-19"
+	},
 	"leitvia/content-steps": {
 		"added": "2026-10-15",
 		"updated": "2026-11-05"
@@ -122,6 +138,10 @@
 	"leitvia/content-steps-images": {
 		"added": "2026-11-17",
 		"updated": "2026-11-17"
+	},
+	"leitvia/content-steps-labels": {
+		"added": "2026-12-19",
+		"updated": "2026-12-19"
 	},
 	"leitvia/content-term-chips": {
 		"added": "2026-12-05",
@@ -143,6 +163,10 @@
 		"added": "2026-10-15",
 		"updated": "2026-12-08"
 	},
+	"leitvia/content-tool": {
+		"added": "2026-12-19",
+		"updated": "2026-12-20"
+	},
 	"leitvia/content-two-columns": {
 		"added": "2026-10-15",
 		"updated": "2026-11-05"
@@ -155,9 +179,21 @@
 		"added": "2026-11-22",
 		"updated": "2026-12-01"
 	},
+	"leitvia/cta-action-bar": {
+		"added": "2026-12-18",
+		"updated": "2026-12-18"
+	},
 	"leitvia/cta-banner": {
 		"added": "2026-10-15",
 		"updated": "2026-12-08"
+	},
+	"leitvia/cta-banner-inverse": {
+		"added": "2026-10-15",
+		"updated": "2026-12-19"
+	},
+	"leitvia/cta-banner-row": {
+		"added": "2026-12-19",
+		"updated": "2026-12-19"
 	},
 	"leitvia/cta-contact": {
 		"added": "2026-10-15",
@@ -185,7 +221,7 @@
 	},
 	"leitvia/footer-mega": {
 		"added": "2026-10-15",
-		"updated": "2026-12-01"
+		"updated": "2026-12-20"
 	},
 	"leitvia/footer-minimal": {
 		"added": "2026-10-15",
@@ -202,6 +238,10 @@
 	"leitvia/header-cta": {
 		"added": "2026-10-15",
 		"updated": "2026-12-01"
+	},
+	"leitvia/header-cta-link": {
+		"added": "2026-10-15",
+		"updated": "2026-12-19"
 	},
 	"leitvia/header-default": {
 		"added": "2026-10-15",
@@ -229,7 +269,7 @@
 	},
 	"leitvia/header-shop": {
 		"added": "2026-10-15",
-		"updated": "2026-12-01"
+		"updated": "2026-12-22"
 	},
 	"leitvia/header-split": {
 		"added": "2026-10-26",
@@ -283,6 +323,18 @@
 		"added": "2026-12-05",
 		"updated": "2026-12-05"
 	},
+	"leitvia/hero-split-panel": {
+		"added": "2026-12-19",
+		"updated": "2026-12-22"
+	},
+	"leitvia/hero-split-panel-table": {
+		"added": "2026-12-19",
+		"updated": "2026-12-19"
+	},
+	"leitvia/hero-split-panel-tiles": {
+		"added": "2026-12-19",
+		"updated": "2026-12-19"
+	},
 	"leitvia/hero-teaser-trio": {
 		"added": "2026-10-26",
 		"updated": "2026-12-06"
@@ -291,9 +343,21 @@
 		"added": "2026-11-25",
 		"updated": "2026-11-27"
 	},
+	"leitvia/hero-text-facts": {
+		"added": "2026-12-19",
+		"updated": "2026-12-19"
+	},
 	"leitvia/hidden-page-404": {
 		"added": "2026-10-15",
 		"updated": "2026-12-01"
+	},
+	"leitvia/hidden-page-app-footer": {
+		"added": "2026-12-19",
+		"updated": "2026-12-19"
+	},
+	"leitvia/hidden-page-app-header": {
+		"added": "2026-12-19",
+		"updated": "2026-12-20"
 	},
 	"leitvia/hidden-page-author-no-results": {
 		"added": "2026-10-15",
@@ -470,6 +534,10 @@
 	"leitvia/teaser-icon-tiles": {
 		"added": "2026-11-08",
 		"updated": "2026-12-01"
+	},
+	"leitvia/teaser-logo-cards": {
+		"added": "2026-12-19",
+		"updated": "2026-12-20"
 	},
 	"leitvia/teaser-pictogram-list": {
 		"added": "2026-11-22",

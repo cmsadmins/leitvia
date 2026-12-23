@@ -33,14 +33,16 @@
 	overflow-wrap: anywhere;
 }
 
-/* Badge, eyebrow and footer column heads: ui font in caps, hierarchy by color and space; 12 px only here. */
+/* Badge, eyebrow and footer column heads: ui font in caps, hierarchy by color and space; 12 px only here. A site whose
+   design sets them as typed sets settings.custom.eyebrowCase to none and eyebrowTracking to 0 (Studio writes both
+   from the token eyebrowCase of a token set; a child theme sets them in its theme.json). */
 :is(.is-style-badge, .is-style-eyebrow) {
 	font-family: var(--wp--preset--font-family--ui);
 	font-size: 0.75rem;
 	font-weight: 500;
-	letter-spacing: 0.1em;
+	letter-spacing: var(--wp--custom--eyebrow-tracking, 0.1em);
 	line-height: 1.4;
-	text-transform: uppercase;
+	text-transform: var(--wp--custom--eyebrow-case, uppercase);
 }
 
 /* Label: the eyebrow voice in normal case, such as the label of a fact or the line above a page title; the pattern
@@ -64,10 +66,28 @@
    and -muted (dark style variations, dark token sets of Studio), so prices, marks and eyebrows keep their colors.
    A light token set with the optional role band-accent (contract optionalPairs: 4.5:1 on band and on ink) shows it
    for accent text and eyebrows on inverse and ink bands, such as numbers in a bright brand color on black; the accent
-   band (on-accent text) keeps the band text color. */
+   band (on-accent text) keeps the band text color. Muted text on inverse in a light palette is the band text at 62 %
+   over the band, visibly dimmer than the text beside it and above 4.5:1 on any dark band (contrast.test.mjs). */
 .is-style-inverse :is(.is-style-eyebrow, .has-ink-muted-color, .has-accent-color:not(.has-background)) {
-	--wp--preset--color--ink-muted: var(--wp--custom--inverse-muted, currentcolor);
+	--wp--preset--color--ink-muted: var(--wp--custom--inverse-muted, color-mix(in srgb, currentcolor 62%, transparent));
 	--wp--preset--color--accent: var(--wp--preset--color--band-accent, var(--wp--custom--inverse-accent, currentcolor));
+}
+/* Status roles (success, warning, danger, such as a mark Blocked in a log table) pass on surface; on a light palette's
+   inverse or ink band they fall below 3:1. There they mix with the band text in oklab, which takes them to a lightness
+   that passes (contrast.test.mjs), and the mix gets the chroma of the role back (oklch from the mix): a clear green,
+   amber and red on a dark band instead of a gray tint. A browser without relative colors shows the band text, which
+   passes too; the word of the mark says the status. The band names the mix, as the preset class reads the variable of
+   its own name. */
+:is(.is-style-inverse, .has-ink-background-color) {
+	--leitvia-band-success: oklch(from color-mix(in oklab, var(--wp--preset--color--success) 45%, currentcolor) l calc(c * 3.1) h);
+	--leitvia-band-warning: oklch(from color-mix(in oklab, var(--wp--preset--color--warning) 45%, currentcolor) l calc(c * 3.1) h);
+	--leitvia-band-danger: oklch(from color-mix(in oklab, var(--wp--preset--color--danger) 45%, currentcolor) l calc(c * 3.1) h);
+
+	& :is(.has-success-color, .has-warning-color, .has-danger-color) {
+		--wp--preset--color--success: var(--leitvia-band-success);
+		--wp--preset--color--warning: var(--leitvia-band-warning);
+		--wp--preset--color--danger: var(--leitvia-band-danger);
+	}
 }
 .has-background:is(.has-ink-background-color, .has-accent-background-color) :is(.is-style-eyebrow, .has-ink-muted-color, .has-accent-color:not(.has-background)) {
 	--wp--preset--color--ink-muted: currentcolor;
@@ -131,4 +151,18 @@ p.is-style-badge.has-text-align-center {
 }
 p.is-style-badge.has-text-align-right {
 	justify-content: end;
+}
+
+/*
+ * A paragraph added to a section whose heading is set wide (content-row-list, content-steps-labels: a line below the
+ * heading or below the rows) takes the wide width of its neighbors instead of the text width in the middle. No pattern
+ * of the theme places a paragraph there.
+ */
+.is-layout-constrained:has(> .wp-block-heading.alignwide) > p {
+	max-width: var(--wp--style--global--wide-size);
+}
+
+/* A phone number stays in one piece at the end of a line. */
+p a[href^="tel:"] {
+	white-space: nowrap;
 }

@@ -1,0 +1,38 @@
+/* From core--post-template.css: loads only when a block carries the class is-style-level (variant_styles() in inc/styles.php). */
+/*
+ * Cards in line (post template style level): the cards of a row share their rows (subgrid), so image, label, title,
+ * facts and the read-more link of neighbours start at the same height, set by the longest of each. For cards whose
+ * two to seven parts sit in one group. The list is the size container of the titles here: a container per card would
+ * end the subgrid.
+ */
+@supports (grid-template-rows: subgrid) {
+	.is-style-level.is-layout-grid {
+		container-type: inline-size;
+		--leitvia-post-fit: 1.125rem + 0.75cqi;
+		--rows: 2;
+
+		&:has(> li > * > :nth-child(3)) {
+			--rows: 3;
+		}
+		&:has(> li > * > :nth-child(4)) {
+			--rows: 4;
+		}
+		&:has(> li > * > :nth-child(5)) {
+			--rows: 5;
+		}
+		&:has(> li > * > :nth-child(6)) {
+			--rows: 6;
+		}
+		&:has(> li > * > :nth-child(7)) {
+			--rows: 7;
+		}
+		& > li.wp-block-post.wp-block-post,
+		& > li > .wp-block-group.wp-block-group.wp-block-group.wp-block-group.wp-block-group {
+			container-type: normal;
+			display: grid;
+			grid: subgrid / minmax(0, 1fr);
+			grid-row: span var(--rows);
+			row-gap: 0;
+		}
+	}
+}

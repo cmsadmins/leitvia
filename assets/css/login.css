@@ -1,0 +1,87 @@
+/*
+ * The login page of WordPress (wp-login.php) in the tokens of the theme: ground, card, fields, the primary button,
+ * links, messages and the double focus ring of focus.css. Loads on that page only (login_styles() in inc/login.php),
+ * which prints the custom properties of the global styles and the font faces before it, since wp-login.php loads no
+ * theme styles. The logo is the logo or the icon of the site, else its name as text (inline rule of login_styles()).
+ */
+body.login {
+	background: var(--wp--preset--color--surface-alt);
+	color: var(--wp--preset--color--ink);
+	font-family: var(--wp--preset--font-family--body);
+}
+.login #login h1 a {
+	width: auto;
+	height: 5rem;
+	background-position: center;
+	background-size: contain;
+}
+.login.leitvia-login-name #login h1 a {
+	height: auto;
+	background: none;
+	color: var(--wp--preset--color--ink);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1.5rem;
+	line-height: 1.3;
+	text-indent: 0;
+}
+.login form,
+.login :is(.message, .notice) {
+	border: 0.0625rem solid var(--wp--preset--color--stroke);
+	border-radius: var(--wp--preset--border-radius--s);
+	background: var(--wp--preset--color--surface);
+	box-shadow: none;
+	color: var(--wp--preset--color--ink);
+}
+.login .notice-error {
+	border-color: var(--wp--preset--color--danger);
+}
+.login :is(.message, .notice-info, .success) {
+	border-color: var(--wp--preset--color--accent);
+}
+.login label {
+	font-family: var(--wp--preset--font-family--ui);
+}
+.login form :is(.input, input[type="text"], input[type="password"], input[type="email"]) {
+	min-height: 3rem;
+	border: 0.0625rem solid var(--wp--preset--color--ink-muted);
+	border-radius: var(--wp--preset--border-radius--s);
+	background: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--ink);
+}
+.login input[type="checkbox"] {
+	accent-color: var(--wp--preset--color--accent);
+}
+.wp-core-ui.login .button-primary {
+	min-height: 2.75rem;
+	padding: 0 1.5rem;
+	border-color: var(--wp--preset--color--button, var(--wp--preset--color--ink));
+	border-radius: var(--wp--preset--border-radius--s);
+	background: var(--wp--preset--color--button, var(--wp--preset--color--ink));
+	color: var(--wp--preset--color--on-button, var(--wp--preset--color--surface));
+	font-family: var(--wp--preset--font-family--ui);
+}
+.wp-core-ui.login .button-primary:hover {
+	border-color: var(--wp--preset--color--button-hover, var(--wp--preset--color--accent));
+	background: var(--wp--preset--color--button-hover, var(--wp--preset--color--accent));
+	color: var(--wp--preset--color--on-button-hover, var(--wp--preset--color--on-accent));
+}
+.wp-core-ui.login .button:not(.button-primary) {
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+	color: var(--wp--preset--color--ink);
+}
+.login :is(#nav, #backtoblog, .privacy-policy-page-link) a,
+.login form a {
+	color: var(--wp--preset--color--ink);
+	text-decoration: underline;
+}
+.login :is(#nav, #backtoblog) a:hover {
+	color: var(--wp--preset--color--accent);
+}
+.wp-core-ui.login :is(a, input, select, .button):focus-visible,
+.login form :is(.input, input):focus {
+	border-color: var(--wp--preset--color--ink);
+	outline: 0.125rem solid var(--wp--preset--color--focus);
+	outline-offset: 0.125rem;
+	box-shadow: 0 0 0 0.125rem var(--wp--preset--color--surface);
+}

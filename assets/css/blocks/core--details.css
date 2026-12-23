@@ -20,6 +20,25 @@
 }
 
 /*
+ * A details block that carries the type of its question (content-faq: heading font and lead size on the block) hands
+ * it to everything it unfolds. What is not the summary reads as running text there: body font and size, muted, also a
+ * paragraph added later without attributes. Without weight, so a font, size or color set on a block wins and headings
+ * keep theirs. On dark bands the muted color is the one has-ink-muted-color shows there (core--paragraph.css).
+ */
+:where(.wp-block-details[class*="-font-"]) > :where(:not(summary)) {
+	color: var(--wp--preset--color--ink-muted);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--body);
+
+	:where(.is-style-inverse) & {
+		color: var(--wp--custom--inverse-muted, inherit);
+	}
+	:where(.has-ink-background-color, .has-accent-background-color) & {
+		color: inherit;
+	}
+}
+
+/*
  * Documentation template: the menu is a closed disclosure on small screens and stays open beside the content from
  * tablet width on, where the columns sit side by side. Browsers without ::details-content keep the disclosure.
  */

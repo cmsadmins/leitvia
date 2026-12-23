@@ -77,16 +77,17 @@
 }
 
 /*
- * Link columns in a footer navigation read as a register: no markers, dense rows, underline only on hover and focus.
- * A list of links under a heading in a nav is not running text, so 1.4.1 asks no underline there.
+ * Link columns in a nav (footer patterns, in the footer or as a section) read as a register: no markers, dense rows,
+ * underline only on hover and focus. A list of links under a heading in a nav is not running text, so 1.4.1 asks no
+ * underline there.
  */
-footer nav .wp-block-list:not(.is-style-divided, .is-style-checklist) {
+nav .wp-block-list:not(.is-style-divided, .is-style-checklist) {
 	display: grid;
 	gap: var(--wp--preset--spacing--xs);
 	list-style: none;
 	padding-inline-start: 0;
 	font-size: 0.9375rem;
 }
-footer nav .wp-block-list a:not(:hover, :focus-visible) {
+nav .wp-block-list a:not(:hover, :focus-visible) {
 	text-decoration: none;
 }

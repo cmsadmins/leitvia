@@ -38,7 +38,7 @@ body {
 
 /*
  * Ink, accent and inverse bands: accent links reach only 1.7 to 3.4:1 there, so links take the band text color
- * (passes in light and dark palettes), underlined in running text; navigation, divided lists, social links and
+ * (passes in light and dark palettes), underlined in running text; navigation, link lists in a nav, divided lists, social links and
  * headings that are one link (leitvia-link-title, functions.php link_title(); no link inside running text, WCAG 1.4.1)
  * only on hover and focus, where such a heading takes the band accent too. Their focus ring is in assets/css/focus.css.
  */
@@ -47,7 +47,7 @@ body {
 		color: inherit;
 		text-decoration: underline;
 	}
-	& :is(.wp-block-navigation, .is-style-divided, .wp-block-social-links, .leitvia-link-title) a:where(:not(.wp-element-button)):not(:hover, :focus-visible) {
+	& :is(.wp-block-navigation, .is-style-divided, .wp-block-social-links, .leitvia-link-title, nav .wp-block-list) a:where(:not(.wp-element-button)):not(:hover, :focus-visible) {
 		text-decoration: none;
 	}
 	& .leitvia-link-title a:is(:hover, :focus-visible) {
@@ -100,6 +100,15 @@ body {
 }
 .has-accent-background-color:not(.has-text-color) {
 	color: var(--wp--preset--color--on-accent);
+}
+
+/* Optional role accent-soft (contract optionalRoles): a token set without it has no preset, so the class falls back to
+   surface-alt; text takes on-accent-soft, else ink. Core's preset rule (important) wins when the set has the role. */
+.has-accent-soft-background-color {
+	background-color: var(--wp--preset--color--accent-soft, var(--wp--preset--color--surface-alt));
+}
+.has-accent-soft-background-color:not(.has-text-color) {
+	color: var(--wp--preset--color--on-accent-soft, var(--wp--preset--color--ink));
 }
 
 /*
@@ -382,4 +391,9 @@ html {
  */
 .wp-block-group.is-layout-constrained > .alignwide {
 	max-width: var(--wp--style--global--wide-size);
+}
+
+/* A bound field without a value (the sale price of a home to rent) leaves an empty paragraph, which kept its gap in a row. */
+.wp-block-group.is-layout-flex > p:empty {
+	display: none;
 }

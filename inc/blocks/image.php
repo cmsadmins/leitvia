@@ -56,22 +56,36 @@ add_filter( 'render_block_core/cover', __NAMESPACE__ . '\theme_image_size' );
  * An image block with a fixed height but no aspect ratio (common after a migration: width and height in pixels from the
  * old page) stretched its image: core sets the height inline, max-width shrinks the width on smaller screens, and
  * without object-fit the picture is squeezed. The height then comes from the image itself (height: auto), so it keeps
- * its proportions at every width. With an aspect ratio the block crops (object-fit: cover) and stays as core renders
- * it. Done on render, because a stylesheet cannot beat the inline height without !important; the saved markup stays
- * as it is, and Leitvia Studio warns about such blocks when they are written (leitvia_image_fixed_height).
+ * its proportions at every width. A height without a width is a choice (a logo at 1.5rem): the height stays, the
+ * width follows from the aspect ratio of the file (width: auto, which also overrides the width attribute), and in a
+ * column narrower than that the image shrinks inside its box instead of being squeezed (object-fit: contain). The
+ * aspect ratio auto (Original in the editor, which Leitvia Studio also writes for a height alone) counts as none: core
+ * would keep the width attribute of the file and stretch the image to it; with a height alone its inline aspect-ratio
+ * goes, so the ratio of the width and height attributes holds for a lazy image too. With an aspect ratio of its own the block
+ * crops (object-fit: cover) and stays as core renders it. Done on render, because a
+ * stylesheet cannot beat the inline height without !important; the saved markup stays as it is, and Leitvia Studio
+ * warns about such blocks when they are written (leitvia_image_fixed_height).
  *
  * @param string $html  Block HTML.
  * @param array  $block Parsed block.
  */
 function image_height_from_file( string $html, array $block ): string {
-	if ( empty( $block['attrs']['height'] ) || ! empty( $block['attrs']['aspectRatio'] ) ) {
+	if ( empty( $block['attrs']['height'] ) || ! in_array( $block['attrs']['aspectRatio'] ?? '', array( '', 'auto' ), true ) ) {
 		return $html;
 	}
 	$tags = new \WP_HTML_Tag_Processor( $html );
 	if ( $tags->next_tag( 'img' ) ) {
-		$style = (string) preg_replace( '/(^|;)\s*height\s*:[^;]*/i', '$1height:auto', (string) $tags->get_attribute( 'style' ), -1, $count );
-		if ( $count ) {
-			$tags->set_attribute( 'style', $style );
+		$style = (string) $tags->get_attribute( 'style' );
+		if ( empty( $block['attrs']['width'] ) ) {
+			// Inline aspect-ratio auto hid the ratio of the width and height attributes. A lazy image with sizes="auto" is
+			// size-contained until it loads (HTML rendering rules), so it had no ratio and took the width of its column.
+			$style = (string) preg_replace( '/(^|;)\s*aspect-ratio\s*:\s*auto\s*(?=;|$)/i', '', $style );
+			$tags->set_attribute( 'style', ltrim( rtrim( $style, '; ' ) . ';width:auto' . ( str_contains( $style, 'object-fit' ) ? '' : ';object-fit:contain' ), ';' ) );
+		} else {
+			$style = (string) preg_replace( '/(^|;)\s*height\s*:[^;]*/i', '$1height:auto', $style, -1, $count );
+			if ( $count ) {
+				$tags->set_attribute( 'style', $style );
+			}
 		}
 	}
 	return $tags->get_updated_html();
@@ -128,8 +142,9 @@ add_filter( 'render_block_core/image', __NAMESPACE__ . '\arch_ratio', 10, 2 );
  * inside a gallery. The theme adjusts these things here, the button text below:
  *
  * - Decorative images (empty alt, such as logos and ornaments) stay plain: there is nothing to look at more closely,
- *   and a button "Enlarge" for an image without a description would only be one more tab stop. A gallery decides
- *   for all its images, so they are left alone there, as is an image whose editor set the lightbox explicitly.
+ *   and a button "Enlarge" for an image without a description would only be one more tab stop. So do images with a
+ *   height and no width, the way a logo or lockup is set (image_height_from_file()), with an alt text too. A gallery
+ *   decides for all its images, so they are left alone there, as is an image whose editor set the lightbox explicitly.
  * - Images inside a block of a plugin (a slider, a before and after comparison, an image with hotspots) stay plain
  *   too: that block has its own controls on the image, and a second button there would cover them.
  * - Outside galleries the lightbox is for articles: single posts and other single entries, not pages. Pages are
@@ -150,7 +165,7 @@ function lightbox_image( array $block, array $source = array(), $parent_block = 
 	$parent = $parent_block instanceof \WP_Block ? (string) $parent_block->name : '';
 	if ( 'core/gallery' === $parent ) {
 		$block['attrs']['scale'] = 'contain';
-	} elseif ( ! is_singular() || is_page() || ( '' !== $parent && ! str_starts_with( $parent, 'core/' ) ) || preg_match( '/<img\b[^>]*\balt=""/', (string) ( $block['innerHTML'] ?? '' ) ) ) {
+	} elseif ( ! is_singular() || is_page() || ( '' !== $parent && ! str_starts_with( $parent, 'core/' ) ) || preg_match( '/<img\b[^>]*\balt=""/', (string) ( $block['innerHTML'] ?? '' ) ) || ( ! empty( $block['attrs']['height'] ) && empty( $block['attrs']['width'] ) ) ) {
 		$block['attrs']['lightbox'] = array( 'enabled' => false );
 	}
 	return $block;

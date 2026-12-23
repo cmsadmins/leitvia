@@ -1,0 +1,64 @@
+/* From core--table.css: loads only when a block carries the class is-style-log (variant_styles() in inc/styles.php). */
+/*
+ * Block style Log: a short event or status table, such as the dark panel of hero-split-panel-table. No frame, hairlines
+ * in a tint of the text color (so it reads on every band), meta size; the first column (a time) in the mono face, the
+ * last one (a status) at the end. Inline code in a cell (an address) shows as mono text without a tint. Words never
+ * break inside (no hyphens, no cell below its longest word), the status stays on one line, and where the table is
+ * narrower than 26rem (a phone, or the panel beside a hero on a tablet) only the first column and the last two show,
+ * such as time, event and status, so the log fits without scrolling sideways. The figure is the container of that
+ * query; aligned left, right or center it would have no width of its own, so there all columns stay.
+ */
+.wp-block-table.is-style-log {
+	font-size: var(--wp--preset--font-size--meta);
+
+	&:not(.alignleft, .alignright, .aligncenter) {
+		container-type: inline-size;
+	}
+
+	& table {
+		table-layout: auto;
+		border-collapse: collapse;
+	}
+	& :is(thead, tbody, tfoot, th, td) {
+		border: 0;
+	}
+	& :is(th, td) {
+		padding: 0.7em 0.5em;
+		border-top: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+		text-align: start;
+		vertical-align: middle;
+		hyphens: manual;
+		word-break: normal;
+		overflow-wrap: break-word;
+	}
+	& thead th {
+		border-top: 0;
+		font-family: var(--wp--preset--font-family--ui);
+		font-size: 0.75rem;
+		font-weight: 500;
+	}
+	& tr > :first-child {
+		padding-inline-start: 0;
+		font-family: var(--wp--preset--font-family--mono);
+		white-space: nowrap;
+	}
+	& tr > :last-child {
+		padding-inline-end: 0;
+		text-align: end;
+		white-space: nowrap;
+	}
+	& code {
+		padding: 0;
+		background: none;
+		font-size: 1em;
+		white-space: nowrap;
+	}
+}
+.wp-block-table.is-style-log tr:has(> :nth-child(3)) > :is(th, td) {
+	min-inline-size: 0;
+}
+@container (width < 26rem) {
+	.is-style-log tr > :not(:first-child):not(:nth-last-child(-n + 2)) {
+		display: none;
+	}
+}

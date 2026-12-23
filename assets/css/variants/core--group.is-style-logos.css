@@ -5,7 +5,8 @@
  * large ones). Leitvia Studio sets --leitvia-logo-scale from the aspect ratio of each logo, so a wide word mark gets
  * lower and a square sign higher and all come close to one area; no logo grows wider than 12em. On an inverse or ink
  * band and on dark pages a logo is drawn in white from its alpha channel, like the site logo On dark band, so it needs
- * a transparent background.
+ * a transparent background; an image with the block style Light (a version made for dark grounds, two colors kept)
+ * stays as it is.
  */
 .is-style-logos .wp-block-image img {
 	width: auto;
@@ -13,6 +14,48 @@
 	max-inline-size: min(100%, 12em);
 	object-fit: contain;
 }
-:is(.is-style-inverse, .has-ink-background-color, .leitvia-dark-page) .is-style-logos img {
+/*
+ * A logo alone in its group (the logo of a card, teaser-logo-cards) may take the width of the card instead of 12em and
+ * has no neighbour to balance: a long lockup (12:1 to 16:1) keeps the shared height instead of the lower one of its
+ * ratio; where the card is narrower, every such logo of the grid stands as high as the widest fits (core--image.css,
+ * --leitvia-logo-grid), about 18 px at 16:1 in three columns, the full height in two; a square sign still grows by its scale. A vertical stack (the product logos of footer-mega)
+ * shows every logo at one height, as high as the widest one fits the column and at most 2em: Studio names the widest
+ * ratio on the stack (--leitvia-logo-widest), each image block is a container and the height comes from its width, so a
+ * link around the image changes nothing. The stack is at least as wide as the widest logo at 1.375em (19 px in the meta
+ * size), never wider than a phone screen. A grid with such a stack in a cell (the link
+ * columns of footer-mega) wraps as a flex row instead of even tracks: link columns from 6rem, the cell of the stack
+ * from its least width and growing four times as fast, so the logos stand beside the links (16:1 at 22 px at 1440 px)
+ * where they fit and in a row of their own below them where not, never smaller.
+ */
+.is-style-logos > .wp-block-image:only-child img {
+	height: calc(clamp(1.5em, 1em + 2.5vw, 2em) * max(1, var(--leitvia-logo-scale, 1)));
+	max-inline-size: 100%;
+}
+.is-style-logos.is-vertical[style*="--leitvia-logo-widest"] > .wp-block-image {
+	align-self: stretch;
+	container-type: inline-size;
+
+	& img {
+		height: min(2em, 100cqi / var(--leitvia-logo-widest));
+		max-inline-size: 100%;
+		object-position: left;
+	}
+}
+.is-style-logos.is-vertical {
+	min-inline-size: min(1.375em * var(--leitvia-logo-widest, 0), 100vw - 3rem);
+}
+.is-layout-grid:has(> * > .is-style-logos.is-vertical) {
+	display: flex;
+	flex-wrap: wrap;
+
+	/* Children named by tag, not *: a :has() above a bare subject restyles the whole grid on every change below it. */
+	& > :is(div, nav, ul, ol, p, figure) {
+		flex: 1 1 6rem;
+	}
+	& > div:has(> .is-style-logos) {
+		flex: 4 1 min-content;
+	}
+}
+:is(.is-style-inverse, .has-ink-background-color, .leitvia-dark-page) .is-style-logos img:not(.is-style-light img) {
 	filter: brightness(0) invert(1);
 }

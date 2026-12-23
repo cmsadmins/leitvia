@@ -379,3 +379,14 @@ html.has-modal-open {
 		translate: var(--leitvia-panel-from, 100%);
 	}
 }
+
+/*
+ * Phones: the menu button stays at the outer edge of the header. A language switcher or a link placed after the
+ * navigation in its row moves before the button; buttons, search and shop blocks keep their order, the split header
+ * its three cells. Only nav: the list of an overlay menu has the block class too and fell below its foot.
+ */
+@media (width < 600px) {
+	header .is-layout-flex:not(.is-style-header-split) > nav.wp-block-navigation:has(~ :not(.wp-block-buttons, .wp-block-search, [class*=woocommerce])) {
+		order: 1;
+	}
+}
