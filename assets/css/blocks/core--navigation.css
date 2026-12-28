@@ -389,4 +389,8 @@ html.has-modal-open {
 	header .is-layout-flex:not(.is-style-header-split) > nav.wp-block-navigation:has(~ :not(.wp-block-buttons, .wp-block-search, [class*=woocommerce])) {
 		order: 1;
 	}
+	/* Tab follows the visible order (Chrome and Edge from 137, other browsers keep the source order). */
+	header .is-layout-flex {
+		reading-flow: flex-visual;
+	}
 }

@@ -18,7 +18,7 @@
 		<!-- wp:list {"className":"is-style-checklist-row","style":{"typography":{"fontWeight":"600"}},"fontSize":"meta"} -->
 		<ul style="font-weight:600" class="wp-block-list is-style-checklist-row has-meta-font-size">
 			<!-- wp:list-item -->
-			<li><?php esc_html_e( 'Tested against WCAG 2.2 AA', 'leitvia' ); ?></li>
+			<li><?php esc_html_e( 'Reply within one working day', 'leitvia' ); ?></li>
 			<!-- /wp:list-item -->
 			<!-- wp:list-item -->
 			<li><?php esc_html_e( 'Hosted in the European Union', 'leitvia' ); ?></li>

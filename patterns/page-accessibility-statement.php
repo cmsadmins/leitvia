@@ -3,7 +3,7 @@
  * Title: Accessibility statement
  * Slug: leitvia/page-accessibility-statement
  * Categories: text
- * Description: Template for an accessibility statement with the details BITV 2.0 and the European Accessibility Act ask for: scope, compliance status, content that is not accessible, how the statement was prepared, feedback contact and enforcement procedure. Replace every text in square brackets before publishing.
+ * Description: Template for an accessibility statement with the details BITV 2.0 asks public bodies for: scope, compliance status, content that is not accessible, how the statement was prepared, feedback contact and enforcement procedure. Replace every text in square brackets before publishing.
  * Keywords: accessibility, statement, bitv, wcag, en 301 549, barrierefreiheit, legal
  * Block Types: core/post-content
  * Post Types: page
@@ -19,7 +19,7 @@
 <h2 class="wp-block-heading"><?php esc_html_e( 'Compliance status', 'leitvia' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'This website is [fully / partially / not] compliant with the requirements of [BITV 2.0 / the European Accessibility Act], which refer to the harmonised standard EN 301 549 and to WCAG 2.1 level AA. [Keep the sentence that applies and delete the others.]', 'leitvia' ); ?></p>
+<p><?php esc_html_e( 'This website is [fully / partially / not] compliant with the requirements of [BITV 2.0 / the European Accessibility Act]. It was assessed against [WCAG 2.1 level AA (EN 301 549 V3.2.1) / WCAG 2.2 level AA]. [Keep what applies and delete the rest.]', 'leitvia' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Content that is not accessible', 'leitvia' ); ?></h2>

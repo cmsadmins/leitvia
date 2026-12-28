@@ -1,5 +1,13 @@
+/* At least 24 px high as a target (WCAG 2.5.8), as for the breadcrumbs: the category line lies on the link of its card, tag lists wrap. */
 .wp-block-post-terms a {
+	display: inline-block;
+	min-block-size: 1.5rem;
+	align-content: center;
 	text-decoration: none;
+}
+/* The one category above a title: 24 px wide as well. Start aligned, so a short name keeps the edge of the title. */
+.leitvia-primary-term a {
+	min-inline-size: 1.5rem;
 }
 .wp-block-post-terms a:hover {
 	text-decoration: underline;
@@ -21,13 +29,14 @@
 	letter-spacing: 0.08em;
 	line-height: 1.4;
 	text-transform: uppercase;
-}
-.wp-block-post-terms.is-style-badge a {
-	padding: 0.25em 0.8em;
-	border-radius: var(--wp--preset--border-radius--pill);
-	background-color: var(--wp--preset--color--surface-alt);
-	color: var(--wp--preset--color--ink);
-}
-.wp-block-post-terms.is-style-badge .wp-block-post-terms__separator {
-	display: none;
+
+	& a {
+		padding: 0.25em 0.8em;
+		border-radius: var(--wp--preset--border-radius--pill);
+		background-color: var(--wp--preset--color--surface-alt);
+		color: var(--wp--preset--color--ink);
+	}
+	& .wp-block-post-terms__separator {
+		display: none;
+	}
 }

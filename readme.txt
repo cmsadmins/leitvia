@@ -3,12 +3,12 @@ Contributors: contexlabs
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.2.78
+Stable tag: 1.2.79
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, news, e-commerce, one-column, block-patterns, block-styles, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-site-editing, full-width-template, sticky-post, style-variations, template-editing, translation-ready, threaded-comments, wide-blocks
 
-Accessible block theme for full site editing: 118 patterns, WooCommerce templates, WCAG 2.2 AA, no external requests.
+Accessible block theme for full site editing: 118 patterns, WooCommerce templates, tested against WCAG 2.2 AA, no external requests.
 
 == Description ==
 
@@ -16,7 +16,7 @@ Leitvia is an accessible block theme for full site editing, built on semantic de
 
 What you get with the theme alone, without any plugin:
 
-* 110 block patterns in nine areas: hero, content, teaser, proof, call to action, offer, header, footer and page sections. Every pattern passes the same contrast and keyboard tests in every style variation.
+* 110 block patterns in nine areas: hero, content, teaser, proof, call to action, offer, header, footer and page sections. Every pattern passes the same contrast and keyboard tests, and the color pairs of every style variation are tested as well.
 * 23 templates, among them a landing page without title, a docs page, an article page, a page in easy language (Leichte Sprache) and the templates WooCommerce needs for shop, product, cart, checkout and order confirmation.
 * 6 style variations (Warm editorial, Swiss editorial and Corporate, each light and dark), 3 color palettes and 2 font pairings. Fonts ship with the theme as WOFF2 files.
 * Accessibility built in: skip link, landmarks, one h1 per page, submenus on click and keyboard, a focus ring that stays visible on every background, and a pattern for the accessibility statement.
@@ -66,10 +66,10 @@ Leitvia is built to meet WCAG 2.2 level AA and the web requirements of BITV 2.0 
 * Links in running text are underlined. Accordions use the native details element, so their state is announced by screen readers.
 * Content reflows at 320 CSS pixels, text can be enlarged to 200 % and text spacing can be increased without loss. Animations stop when the operating system asks for reduced motion.
 * Form fields in search and comments have visible labels, required fields are marked and personal data fields declare their purpose (autocomplete).
-* A pattern "Accessibility statement" gives site owners a template with the details BITV 2.0 and the European Accessibility Act require.
+* A pattern "Accessibility statement" gives site owners a template with the details BITV 2.0 asks public bodies for. A service under the European Accessibility Act needs further details, such as a description of the service.
 * The page template "Page in easy language" sets pages in easy language (Leichte Sprache) in a narrower column with larger text, line height 1.6, left aligned and without hyphenation.
 
-These properties are checked by an automated test suite (axe-core and a BITV 2.0 suite with keyboard, layout, contrast and form tests) on every template and pattern in every style variation. Automated tests do not replace a test by people: screen reader checks are done by hand, and the accessibility of a site also depends on its content and plugins. Report accessibility problems at https://leitvia.com.
+These properties are checked by an automated test suite (axe-core and a BITV 2.0 suite with keyboard, layout, contrast and form tests) on every template and pattern in the default style and on the templates in a dark style variation; the color pairs of every style variation are tested as well. Automated tests do not replace a test by people: screen reader tests by people are still open, and the accessibility of a site also depends on its content and plugins. Report accessibility problems at https://leitvia.com.
 
 == WooCommerce ==
 
@@ -136,7 +136,7 @@ No. Fonts, images, icons and styles ship with the theme, and the theme sets no c
 
 = Is Leitvia accessible? =
 
-Leitvia is built to meet WCAG 2.2 level AA and BITV 2.0. Every template and pattern is tested with axe-core and a keyboard, layout, contrast and form suite in every style variation. The accessibility of a site also depends on its content and plugins, so check your own pages as well.
+Leitvia is built to meet WCAG 2.2 level AA and BITV 2.0. Every template and pattern is tested with axe-core and a keyboard, layout, contrast and form suite in the default style, the templates also in a dark style variation, and the color pairs of every style variation are tested as well. The accessibility of a site also depends on its content and plugins, so check your own pages as well.
 
 = Which WordPress and PHP versions does Leitvia need? =
 
@@ -151,6 +151,13 @@ In the Site Editor under Styles. Pick one of the 6 style variations, one of the 
 Yes. The theme ships its design contract for agents, and Leitvia Studio gives agents abilities over its own MCP server, the REST API of the Abilities API and the default server of the MCP Adapter. The section AI agents below lists the rules.
 
 == Changelog ==
+
+= 1.2.79 =
+* Fix: The links in the category and tag line of a post are at least 24 px high as a target.
+* Fix: In a comparison table that scrolls sideways, a link with the focus no longer hides behind the first column, and the action bar on phones leaves room for the button of the table of contents.
+* Change: The accessibility statement pattern offers the standard it was assessed against as a choice in square brackets and no longer says that it holds every detail the European Accessibility Act asks for. Pages made from the old pattern keep their text, so check that sentence.
+* Change: On phones the keyboard follows the visible order of the header, in browsers that know reading-flow.
+* Change: readme.txt and accessibility.txt say what the automated tests cover and that screen reader tests by people are still open.
 
 = 1.2.78 =
 * Change: A card without a heading of its own, such as a logo card, names the alt text of its logo in its short call for screen readers, so the cards of a row no longer share one link name.

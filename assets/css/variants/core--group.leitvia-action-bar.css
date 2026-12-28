@@ -5,7 +5,8 @@
  * reaches over its cell (3.25rem high, WCAG 2.5.8), the focus ring stays on the link (assets/css/focus.css). The body
  * and the scrollport keep the height of the bar free at their end, so it never covers the last line or a focused
  * element (WCAG 2.4.11); one line per label keeps that height fixed without a script. A transparent bottom border as
- * high as the safe area carries the ground of the bar under the home indicator.
+ * high as the safe area carries the ground of the bar under the home indicator. Other bars fixed to the bottom stand
+ * above it (--leitvia-bottom-offset).
  */
 .leitvia-action-bar > * {
 	flex: 1 1 0;
@@ -36,6 +37,7 @@
 @media screen and (width < 48rem) {
 	:root:has(.leitvia-action-bar) {
 		--leitvia-action-bar: calc(3.25rem + 2 * var(--wp--preset--spacing--xs, 0.5rem) + 1px + env(safe-area-inset-bottom, 0px));
+		--leitvia-bottom-offset: var(--leitvia-action-bar);
 		scroll-padding-block-end: var(--leitvia-action-bar);
 	}
 	body:not(.editor-styles-wrapper):has(.leitvia-action-bar) {

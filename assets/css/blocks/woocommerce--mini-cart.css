@@ -23,6 +23,7 @@ body .wc-block-mini-cart__drawer.wc-block-components-drawer {
 	}
 	& .wc-block-mini-cart__footer-actions {
 		flex-direction: column-reverse;
+		reading-flow: flex-visual;
 		gap: var(--wp--preset--spacing--xs);
 	}
 	& .wc-block-mini-cart__footer-actions .wp-element-button {

@@ -1,6 +1,6 @@
 {
 	"$comment": "Machine-readable design contract of the Leitvia theme. Agents read this instead of guessing. Semver: major = removed or renamed role/pattern, minor = added, patch = descriptions. Explained for humans in design.md. A reference checker for compositionRules lives in the Leitvia monorepo and is not shipped with the theme. pageFrames: slots are unordered and may repeat; a page fills them with any number of patterns whose role the slot allows. Patterns with role frame (header, footer, hidden page parts) carry placeholder composition metadata that checks ignore. sectionKinds: what a section does for a page (answer, facts, packages, tiles, steps, faq, related); a pattern names the kinds it fills in provides, a page frame names the kinds it needs in requires (a finding missingSection) and those it advises in recommends (a finding recommendedSection without points). A kind that is a composition role (hook, context, proof, detail, offer, close) is filled by any section of that role. The frame is checked only when the page names it (compose-page, check-composition with frame), so pages without a frame keep their score. A pattern may list in continues the patterns it continues as one section, such as price cards after a row of their parts: next to one of them it repeats no layout and tone.",
-	"contractVersion": "1.13.26",
+	"contractVersion": "1.13.27",
 	"theme": "leitvia",
 	"rules": [
 		"Use only role presets. Never hex, px, custom CSS or !important.",
@@ -4329,9 +4329,9 @@
 		{
 			"slug": "leitvia/page-accessibility-statement",
 			"title": "Accessibility statement",
-			"description": "Template for an accessibility statement with the details BITV 2.0 and the European Accessibility Act ask for: scope, compliance status, content that is not accessible, how the statement was prepared, feedback contact and enforcement procedure. Replace every text in square brackets before publishing.",
+			"description": "Template for an accessibility statement with the details BITV 2.0 asks public bodies for: scope, compliance status, content that is not accessible, how the statement was prepared, feedback contact and enforcement procedure. Replace every text in square brackets before publishing.",
 			"area": "page",
-			"useWhen": "Starting content for the accessibility statement page that BITV 2.0 and the European Accessibility Act require; offered when a new page is created.",
+			"useWhen": "Starting content for the accessibility statement that BITV 2.0 asks of public bodies, offered when a new page is created. A service under the European Accessibility Act needs further details, such as a description of the service.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",

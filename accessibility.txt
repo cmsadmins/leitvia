@@ -11,13 +11,13 @@ Tested to standard and conformance level: WCAG 2.2 AA (self-assessment, external
 
 Every color pair of the design contract reaches 4.5:1 for text and 3:1 for controls, icons and form fields in every style variation and color preset, and the focus ring reaches 3:1 on every background.
 
-Automated tests run on every change, on every template and pattern, in every style variation and at three screen widths:
+Automated tests run on every change to the theme, on every template and pattern in the default style and on the templates in a dark style variation as well. The color pairs of every style variation are tested too. The tests are:
 
-* axe-core with the WCAG 2.2 AA rules.
+* axe-core with the WCAG 2.2 AA rules at three screen widths.
 * A BITV 2.0 suite with keyboard runs (skip link, menus, mobile menu dialog, focus order), focus contrast, reflow at 320 CSS pixels, text spacing, zoom to 200 % and form labels.
-* The shop templates with WooCommerce, including cart and checkout, run through the same tests.
+* On the shop templates with WooCommerce, including cart and checkout: axe-core on a phone and a desktop width, and a purchase by keyboard alone.
 
-Test steps that need a person, such as alternative texts and screen reader output, are reviewed by hand and documented in the BITV 2.0 test report. An external test by an accredited body is planned.
+Alternative texts are reviewed by hand and documented in the BITV 2.0 test report. Screen reader tests with NVDA and VoiceOver are still open. An external test by an accredited body is planned.
 
 == Screen Reader Text Class ==
 
@@ -30,7 +30,7 @@ Leitvia uses the class of WordPress core. The block library stylesheet of WordPr
 * Submenus open on click, Enter or Space, never on hover alone, and close with Escape. The mobile menu is a modal dialog that keeps focus inside until it is closed.
 * A double focus ring (outline plus an inner ring) that stays visible in Windows high contrast mode.
 * Animations stop when the operating system asks for reduced motion.
-* The pattern "Accessibility statement" gives site owners a template with the details BITV 2.0 and the European Accessibility Act require.
+* The pattern "Accessibility statement" gives site owners a template with the details BITV 2.0 asks public bodies for. A service under the European Accessibility Act needs further details, such as a description of the service.
 * The page template "Page in easy language" sets pages in easy language (Leichte Sprache) in a narrower column with larger text and line height 1.6.
 
 == Accessibility Help Contact ==
