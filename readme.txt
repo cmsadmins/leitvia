@@ -3,7 +3,7 @@ Contributors: contexlabs
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.2.79
+Stable tag: 1.2.80
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, news, e-commerce, one-column, block-patterns, block-styles, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-site-editing, full-width-template, sticky-post, style-variations, template-editing, translation-ready, threaded-comments, wide-blocks
@@ -151,6 +151,9 @@ In the Site Editor under Styles. Pick one of the 6 style variations, one of the 
 Yes. The theme ships its design contract for agents, and Leitvia Studio gives agents abilities over its own MCP server, the REST API of the Abilities API and the default server of the MCP Adapter. The section AI agents below lists the rules.
 
 == Changelog ==
+
+= 1.2.80 =
+* Fix: On the login page of WordPress a second button, such as the one for a sign-in with another account, has a border of its own on a transparent ground, so it no longer competes with the main button.
 
 = 1.2.79 =
 * Fix: The links in the category and tag line of a post are at least 24 px high as a target.

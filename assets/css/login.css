@@ -78,6 +78,10 @@ body.login {
 .login :is(#nav, #backtoblog) a:hover {
 	color: var(--wp--preset--color--accent);
 }
+.wp-core-ui.login .button:not(.button-primary, .wp-hide-pw) {
+	border-color: var(--wp--preset--color--ink-muted);
+	background: transparent;
+}
 .wp-core-ui.login :is(a, input, select, .button):focus-visible,
 .login form :is(.input, input):focus {
 	border-color: var(--wp--preset--color--ink);
