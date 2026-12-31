@@ -3,7 +3,7 @@ Contributors: contexlabs
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.2.80
+Stable tag: 1.2.81
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, news, e-commerce, one-column, block-patterns, block-styles, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-site-editing, full-width-template, sticky-post, style-variations, template-editing, translation-ready, threaded-comments, wide-blocks
@@ -151,6 +151,13 @@ In the Site Editor under Styles. Pick one of the 6 style variations, one of the 
 Yes. The theme ships its design contract for agents, and Leitvia Studio gives agents abilities over its own MCP server, the REST API of the Abilities API and the default server of the MCP Adapter. The section AI agents below lists the rules.
 
 == Changelog ==
+
+= 1.2.81 =
+* New: A site chooses what its posts show: the byline beside the text or under the title, a photo of the author from the media library, the number of comments, and whether update date, excerpt, tags and the links to the previous and next post appear. The same goes for excerpt, date and Continue reading on the cards of a list. Without a choice everything looks as before.
+* New: The search lists its results as cards with images, if the site wants that.
+* New: A category page can open with a lead post above the list, and its chips can name only the subcategories of the category.
+* New: Two empty template parts, Before the post text and Category intro, take a note, a disclosure or rows of posts without a changed template. A row hides with its heading while it has no posts.
+* New: The filter leitvia_post_label puts a text such as Advertisement before the title of a post, in every list and once on the post itself.
 
 = 1.2.80 =
 * Fix: On the login page of WordPress a second button, such as the one for a sign-in with another account, has a border of its own on a transparent ground, so it no longer competes with the main button.

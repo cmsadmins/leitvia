@@ -35,6 +35,22 @@ function category_chips_all( string $html, array $block ): string {
 		$url     = '' === $type ? '' : (string) get_post_type_archive_link( $type );
 		$current = '' !== $type && is_post_type_archive( $type );
 	}
+	// By post_details() the chips of a category page name its direct children alone, without "All" and with nothing where
+	// there are none. A child stays while a category below it has posts, even if it has none of its own.
+	if ( 'category' === $taxonomy && is_category() && 'children' === post_details()['category_chips'] ) {
+		$items = wp_list_categories(
+			array(
+				'echo'             => false,
+				'title_li'         => '',
+				'show_option_none' => '',
+				'show_count'       => ! empty( $block['attrs']['showPostCounts'] ),
+				'hide_empty'       => empty( $block['attrs']['showEmpty'] ),
+				'child_of'         => get_queried_object_id(),
+				'depth'            => 1,
+			)
+		);
+		return $items ? (string) preg_replace_callback( '#(<ul\b[^>]*>).*(</ul>)#s', fn( array $ul ): string => $ul[1] . $items . $ul[2], $html, 1 ) : '';
+	}
 	$item = ! $url ? '' : sprintf(
 		'<li class="cat-item"><a href="%1$s"%2$s>%3$s</a></li>',
 		esc_url( $url ),
@@ -66,3 +82,14 @@ function category_chips_all( string $html, array $block ): string {
 	return preg_replace_callback( '/<ul\b[^>]*>/', fn( array $ul ): string => $ul[0] . $item, $html, 1 );
 }
 add_filter( 'render_block_core/categories', __NAMESPACE__ . '\category_chips_all', 10, 2 );
+
+/**
+ * Drops a navigation around nothing, such as the chips of a category without children (category_chips_all()), so no
+ * empty landmark stays.
+ *
+ * @param string $html Block HTML.
+ */
+function drop_empty_navigation( string $html ): string {
+	return preg_match( '#^<nav\b[^>]*>\s*</nav>$#', trim( $html ) ) ? '' : $html;
+}
+add_filter( 'render_block_core/group', __NAMESPACE__ . '\drop_empty_navigation' );

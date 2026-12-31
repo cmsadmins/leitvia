@@ -371,6 +371,10 @@
 		"added": "2026-11-02",
 		"updated": "2026-11-02"
 	},
+	"leitvia/hidden-page-category-lead": {
+		"added": "2026-12-31",
+		"updated": "2026-12-31"
+	},
 	"leitvia/hidden-page-checkout-footer": {
 		"added": "2026-10-19",
 		"updated": "2026-11-24"
@@ -397,19 +401,19 @@
 	},
 	"leitvia/hidden-page-post-aside": {
 		"added": "2026-11-24",
-		"updated": "2026-12-09"
+		"updated": "2026-12-31"
 	},
 	"leitvia/hidden-page-post-author": {
 		"added": "2026-10-24",
-		"updated": "2026-12-09"
+		"updated": "2026-12-31"
 	},
 	"leitvia/hidden-page-post-byline": {
 		"added": "2026-10-15",
-		"updated": "2026-12-09"
+		"updated": "2026-12-31"
 	},
 	"leitvia/hidden-page-post-card": {
 		"added": "2026-11-02",
-		"updated": "2026-11-29"
+		"updated": "2026-12-31"
 	},
 	"leitvia/hidden-page-post-end": {
 		"added": "2026-11-24",
@@ -417,7 +421,7 @@
 	},
 	"leitvia/hidden-page-post-navigation": {
 		"added": "2026-10-24",
-		"updated": "2026-10-24"
+		"updated": "2026-12-31"
 	},
 	"leitvia/hidden-page-product-details": {
 		"added": "2026-10-18",
@@ -425,11 +429,15 @@
 	},
 	"leitvia/hidden-page-read-more": {
 		"added": "2026-10-24",
-		"updated": "2026-11-02"
+		"updated": "2026-12-31"
 	},
 	"leitvia/hidden-page-related-posts": {
 		"added": "2026-10-24",
-		"updated": "2026-12-05"
+		"updated": "2026-12-31"
+	},
+	"leitvia/hidden-page-search-results": {
+		"added": "2026-12-31",
+		"updated": "2026-12-31"
 	},
 	"leitvia/hidden-page-shop-filters": {
 		"added": "2026-10-18",

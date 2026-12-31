@@ -10,6 +10,14 @@
  * @package Leitvia
  */
 
+// post_details(), also where the theme functions are not loaded.
+require_once dirname( __DIR__ ) . '/inc/post-details.php';
+
+// The links show unless post_details() hides them.
+if ( 'hidden' === Leitvia\post_details()['post_navigation'] ) {
+	return;
+}
+
 ?>
 <!-- wp:group {"tagName":"nav","metadata":{"name":"Post navigation"},"style":{"spacing":{"blockGap":"var:preset|spacing|s"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"top"},"ariaLabel":"<?php echo esc_attr__( 'More articles', 'leitvia' ); ?>"} -->
 <nav aria-label="<?php echo esc_attr__( 'More articles', 'leitvia' ); ?>" class="wp-block-group">

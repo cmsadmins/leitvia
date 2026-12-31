@@ -20,7 +20,9 @@ require_once dirname( __DIR__ ) . '/inc/post-details.php';
  * first; on large screens the stylesheet moves it to the right (core--group.css). The details repeat the byline under
  * the title, so they show on large screens only and the byline on small ones (leitvia-wide-only, leitvia-narrow-only).
  * The labels (post_details() of functions.php, filter leitvia_post_details) go into the date formats as in the byline;
- * the author shows unless post_details() hides it.
+ * the author and the update date show unless post_details() hides them, the photo of the author when it shows it. With
+ * byline title the line under the title shows at every width (byline_under_title()) and the details are left out here.
+ * PHP tags of a choice start at the first column, so they leave no space in the markup.
  */
 $leitvia_aside_date_format = static function ( string $label ): string {
 	$parts = array_map(
@@ -42,11 +44,15 @@ $leitvia_aside_date_format = static function ( string $label ): string {
 	 */
 	echo apply_filters( 'leitvia_post_aside', '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block markup of plugins, escaped by them.
 	?>
+<?php if ( 'title' !== Leitvia\post_details()['byline'] ) : ?>
 	<!-- wp:group {"metadata":{"name":"Post details"},"className":"leitvia-wide-only","style":{"spacing":{"blockGap":"var:preset|spacing|xxs"}},"textColor":"ink-muted","fontSize":"meta","layout":{"type":"default"}} -->
 	<div class="wp-block-group leitvia-wide-only has-ink-muted-color has-text-color has-meta-font-size">
 		<?php if ( 'hidden' !== Leitvia\post_details()['author'] ) : ?>
 		<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|xs"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 		<div class="wp-block-group">
+<?php if ( 'shown' === Leitvia\post_details()['author_photo'] ) : // phpcs:ignore Generic.WhiteSpace.ScopeIndent.Incorrect -- An indented tag leaves its tabs in the markup. ?>
+			<!-- wp:avatar {"size":24,"isLink":true,"className":"leitvia-author-photo","style":{"border":{"radius":"var:preset|border-radius|pill"}}} /-->
+<?php endif; ?>
 			<!-- wp:paragraph -->
 			<p><?php echo esc_html_x( 'By', 'post author', 'leitvia' ); ?></p>
 			<!-- /wp:paragraph -->
@@ -55,10 +61,13 @@ $leitvia_aside_date_format = static function ( string $label ): string {
 		<!-- /wp:group -->
 		<?php endif; ?>
 		<!-- wp:post-date {"format":<?php echo $leitvia_aside_date_format( Leitvia\post_details()['published_label'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for the block comment. ?>,"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}}} /-->
+<?php if ( 'hidden' !== Leitvia\post_details()['updated'] ) : // phpcs:ignore Generic.WhiteSpace.ScopeIndent.Incorrect -- An indented tag leaves its tabs in the markup. ?>
 		<!-- wp:post-date {"format":<?php echo $leitvia_aside_date_format( Leitvia\post_details()['updated_label'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for the block comment. ?>,"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"modified"}}}}} /-->
+<?php endif; ?>
 		<!-- wp:post-terms {"term":"category","prefix":"<?php echo esc_attr__( 'Category:', 'leitvia' ); ?> "} /-->
 	</div>
 	<!-- /wp:group -->
+<?php endif; ?>
 	<!-- wp:template-part {"slug":"post-aside"} /-->
 	<?php
 	/**

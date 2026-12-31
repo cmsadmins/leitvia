@@ -1,6 +1,6 @@
 <?php
 /**
- * Block core/post-terms: primary term and sticky label. Loaded by functions.php.
+ * Block core/post-terms: primary term, sticky label and the tags of a post. Loaded by functions.php.
  *
  * @package Leitvia
  */
@@ -61,3 +61,21 @@ function sticky_label( string $html, array $block, $instance = null ): string {
 	return preg_replace( '#^(<[^>]+>)#', '$1<span class="wp-block-post-terms__prefix">' . esc_html__( 'Featured', 'leitvia' ) . ': </span>', $html, 1 ) ?? $html;
 }
 add_filter( 'render_block_core/post-terms', __NAMESPACE__ . '\sticky_label', 11, 3 );
+
+/**
+ * With tags hidden in post_details() the tag list below the text of the template single renders nothing: the block that
+ * stands right in the article of the template. Tag lists of cards, in the content and in template parts stay.
+ *
+ * @param string|null    $pre          Markup an earlier filter returned, null to render the block.
+ * @param array          $block        Parsed block.
+ * @param \WP_Block|null $parent_block Block around it, null at the top level.
+ * @return string|null
+ */
+function hidden_post_tags( $pre, array $block, $parent_block = null ) {
+	if ( null !== $pre || 'core/post-terms' !== ( $block['blockName'] ?? '' ) || 'post_tag' !== ( $block['attrs']['term'] ?? '' ) || 'hidden' !== post_details()['tags'] ) {
+		return $pre;
+	}
+	$article = $parent_block instanceof \WP_Block && 'article' === ( $parent_block->attributes['tagName'] ?? '' );
+	return $article && ! post_template_depth() && ! doing_filter( 'the_content' ) ? '' : $pre;
+}
+add_filter( 'pre_render_block', __NAMESPACE__ . '\hidden_post_tags', 10, 3 );

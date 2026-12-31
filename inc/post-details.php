@@ -54,16 +54,44 @@ function featured_image_place( int $post_id ): string {
 }
 
 /**
+ * Choices of post_details() with a fixed list of values, the default first: whether the date of the last update
+ * (updated), the photo of the author from the media library (author_photo), the number of comments, the own excerpt,
+ * the title in the breadcrumbs, the tags and the links to the next posts show; where the byline stands (sidebar: beside
+ * the text on large screens, title: under the title at every width); whether the table of contents starts closed where
+ * it stands above the text (contents); which parts the shared post card has; whether the search lists cards; and
+ * whether the chips of a category page name all categories or the children of the current one.
+ */
+const POST_DETAIL_CHOICES = array(
+	'updated'          => array( 'shown', 'hidden' ),
+	'byline'           => array( 'sidebar', 'title' ),
+	'author_photo'     => array( 'hidden', 'shown' ),
+	'comments_count'   => array( 'hidden', 'shown' ),
+	'excerpt'          => array( 'shown', 'hidden' ),
+	'breadcrumb_title' => array( 'shown', 'hidden' ),
+	'tags'             => array( 'shown', 'hidden' ),
+	'post_navigation'  => array( 'shown', 'hidden' ),
+	'contents'         => array( 'auto', 'collapsed' ),
+	'card_excerpt'     => array( 'shown', 'hidden' ),
+	'card_date'        => array( 'shown', 'hidden' ),
+	'card_read_more'   => array( 'shown', 'hidden' ),
+	'search_results'   => array( 'list', 'cards' ),
+	'category_chips'   => array( 'all', 'children' ),
+);
+
+/**
  * Texts and choices of the single post: the labels of the publish and update dates in byline and sidebar (%s is the
  * date), the heading of the related posts and where they come from (categories: all categories of the post, primary:
  * its primary category or else its first, tags: its tags), and the aspect ratio of the featured image above the text
  * (auto keeps the ratio of the image), and where the featured image of a post (featured_image) and of a page
  * (page_featured_image) stands: top (where the template has it), after_first (after the first block of the content,
  * such as the lead) or hidden, and whether the author (byline and sidebar), the reading time (byline) and the author box
- * show (shown or hidden), for posts that are no articles, such as the dates of a shop. A plugin changes them through the filter leitvia_post_details, as Leitvia Studio does
- * with its setting; a label without %s gets the date after it.
+ * show (shown or hidden), for posts that are no articles, such as the dates of a shop. POST_DETAIL_CHOICES lists the
+ * other choices, the default first: the parts of a post, of the card in archives, of the search and of category pages.
+ * contents_heading names the table of contents ('' for its own name), category_lead the term (taxonomy:slug) whose
+ * latest post opens a category page ('' for none). A plugin changes them through the filter leitvia_post_details, as
+ * Leitvia Studio does with its setting; a label without %s gets the date after it.
  *
- * @return array{published_label: string, updated_label: string, related_heading: string, related_by: string, image_ratio: string, featured_image: string, page_featured_image: string, author: string, reading_time: string, author_box: string}
+ * @return array<string, string> Values by key.
  */
 function post_details(): array {
 	$defaults = array(
@@ -79,7 +107,9 @@ function post_details(): array {
 		'author'              => 'shown',
 		'reading_time'        => 'shown',
 		'author_box'          => 'shown',
-	);
+		'contents_heading'    => '',
+		'category_lead'       => '',
+	) + array_map( static fn( array $choices ): string => $choices[0], POST_DETAIL_CHOICES );
 	/**
 	 * Filters the texts and choices of the single post, see post_details().
 	 *
@@ -97,5 +127,9 @@ function post_details(): array {
 	foreach ( array( 'author', 'reading_time', 'author_box' ) as $key ) {
 		$details[ $key ] = 'hidden' === $details[ $key ] ? 'hidden' : 'shown';
 	}
+	foreach ( POST_DETAIL_CHOICES as $key => $choices ) {
+		$details[ $key ] = in_array( $details[ $key ], $choices, true ) ? $details[ $key ] : $choices[0];
+	}
+	$details['category_lead'] = preg_match( '/^[a-z0-9_-]+:[^\s:]+$/', $details['category_lead'] ) ? $details['category_lead'] : '';
 	return $details;
 }

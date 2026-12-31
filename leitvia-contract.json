@@ -1,6 +1,6 @@
 {
 	"$comment": "Machine-readable design contract of the Leitvia theme. Agents read this instead of guessing. Semver: major = removed or renamed role/pattern, minor = added, patch = descriptions. Explained for humans in design.md. A reference checker for compositionRules lives in the Leitvia monorepo and is not shipped with the theme. pageFrames: slots are unordered and may repeat; a page fills them with any number of patterns whose role the slot allows. Patterns with role frame (header, footer, hidden page parts) carry placeholder composition metadata that checks ignore. sectionKinds: what a section does for a page (answer, facts, packages, tiles, steps, faq, related); a pattern names the kinds it fills in provides, a page frame names the kinds it needs in requires (a finding missingSection) and those it advises in recommends (a finding recommendedSection without points). A kind that is a composition role (hook, context, proof, detail, offer, close) is filled by any section of that role. The frame is checked only when the page names it (compose-page, check-composition with frame), so pages without a frame keep their score. A pattern may list in continues the patterns it continues as one section, such as price cards after a row of their parts: next to one of them it repeats no layout and tone.",
-	"contractVersion": "1.13.27",
+	"contractVersion": "1.13.28",
 	"theme": "leitvia",
 	"rules": [
 		"Use only role presets. Never hex, px, custom CSS or !important.",
@@ -505,6 +505,11 @@
 			"purpose": "Optional section between main and footer of the template single, empty by default: a closing call to action for every post, written with content from the markup of a pattern."
 		},
 		{
+			"name": "post-before-content",
+			"area": "uncategorized",
+			"purpose": "Optional blocks between the featured image and the text of every single post, empty by default: a disclosure, a note or an ad slot, written with content. Not on pages with the template page-article."
+		},
+		{
 			"name": "post-after-content",
 			"area": "uncategorized",
 			"purpose": "Optional blocks right after the text of every single post, before tags, author box and related posts, empty by default: a share block, a note or an ad slot, written with content."
@@ -513,6 +518,11 @@
 			"name": "post-aside",
 			"area": "uncategorized",
 			"purpose": "Optional blocks at the end of the sidebar of every single post, right of the text from 64rem and sticky, above the text on smaller screens, empty by default: a fact box or an ad slot, written with content."
+		},
+		{
+			"name": "category-intro",
+			"area": "uncategorized",
+			"purpose": "Optional blocks above the list of the template category, on its first page only and below the lead post, empty by default: rows of posts on the topic or a text, written with content. A row is a group with the class leitvia-hide-empty around a heading and a query with the namespace leitvia/topic, so one part serves every category and a row without posts is left out with its heading."
 		},
 		{
 			"name": "category-offer",
@@ -570,7 +580,7 @@
 		},
 		{
 			"slug": "single",
-			"purpose": "Single post as an article with breadcrumbs above the one h1, a byline on one line where it fits (author, publish and update dates, reading time) and a 16:9 featured image; Google News ready. Below the post, at the wide width of the bands and starting at the same left edge: a rule, the author box as a calm tinted panel without avatar (with a link to how the site works when a plugin names one), previous and next post, up to three related posts from the same categories as cards with image (three columns from tablet width) and comments while they are open or exist."
+			"purpose": "Single post as an article with breadcrumbs above the one h1, a byline on one line where it fits (author, publish and update dates, reading time) and a 16:9 featured image; Google News ready. The empty parts post-before-content (between image and text), post-after-content and post-aside take blocks for every post. Below the post, at the wide width of the bands and starting at the same left edge: a rule, the author box as a calm tinted panel (with the photo of the author from the media library where the site shows it, and a link to how the site works when a plugin names one), previous and next post, up to three related posts from the same categories as cards with image (three columns from tablet width) and comments while they are open or exist. leitvia/set-post-details (filter leitvia_post_details) moves the byline under the title at every width and switches the parts of the post on and off, so none of this needs a changed template."
 		},
 		{
 			"slug": "page",
@@ -610,7 +620,7 @@
 		},
 		{
 			"slug": "category",
-			"purpose": "Category archive as a topic hub: breadcrumbs, title, category chips, the description of the category as intro in the size lead (leitvia/update-term), the posts as a grid of post cards, paginated, and the optional part category-offer before the footer. category-<slug> (leitvia/update-template) gives one topic a layout or an offer of its own."
+			"purpose": "Category archive as a topic hub: breadcrumbs, title, category chips (all categories, or by category_chips of leitvia/set-post-details only the subcategories of the current one), the description of the category as intro in the size lead (leitvia/update-term), on the first page the lead post as one large card where the site names a term for it (category_lead of leitvia/set-post-details) and the optional part category-intro, then the posts as a grid of post cards, paginated, and the optional part category-offer before the footer. category-<slug> (leitvia/update-template) gives one topic a layout or an offer of its own."
 		},
 		{
 			"slug": "archive",
@@ -622,7 +632,7 @@
 		},
 		{
 			"slug": "search",
-			"purpose": "Search results with the search form and a no-results message."
+			"purpose": "Search results with the search form and a no-results message: a list with date, title and excerpt, or the post cards of the archives by search_results of leitvia/set-post-details."
 		},
 		{
 			"slug": "404",
@@ -4485,6 +4495,39 @@
 			}
 		},
 		{
+			"slug": "leitvia/hidden-page-category-lead",
+			"title": "Category lead",
+			"description": "The lead post of a category page as one large card above the list: featured image beside category, title, excerpt, date and a Continue reading hint, stacked on phones. The title is the one link and covers the whole card. Shows the latest post of the category with the term the site sets for it, on the first page only; renders nothing without one.",
+			"area": "page",
+			"useWhen": "Inserted by the category template above the list, on the first page of a category that has a lead post.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "split",
+				"weight": "light",
+				"role": "frame",
+				"width": "wide"
+			},
+			"images": [
+				{
+					"aspectRatio": "16/9",
+					"displayWidth": "44rem",
+					"recommendedSize": "1408x792",
+					"count": 1,
+					"source": "featured-image"
+				}
+			],
+			"docs": {
+				"avoidWhen": "Never insert manually; it is hidden from the inserter and owned by a template.",
+				"a11y": "A section without a heading of its own: the title is an h2 like those of the list below and the one link to the post, it covers the card; the category links stay separate. The image has no link, and an alt text that only repeats the title is emptied. The post is left out of the list below, so a screen reader hears it once.",
+				"contentLength": {
+					"heading": null,
+					"text": null
+				},
+				"replacedBy": null
+			}
+		},
+		{
 			"slug": "leitvia/hidden-page-checkout-footer",
 			"title": "Checkout footer",
 			"description": "Footer of the checkout without navigation: a quiet note on secure payment and the legal links, nothing that leads away from the order.",
@@ -4693,7 +4736,7 @@
 		{
 			"slug": "leitvia/hidden-page-post-author",
 			"title": "About the author",
-			"description": "Author box below a single post, a calm tinted panel with the medium radius: a heading, the linked name of the author, the biographical info of the profile and, when a plugin names one, a link to how the site works. No avatar, so no request goes to Gravatar.",
+			"description": "Author box below a single post, a calm tinted panel with the medium radius: a heading, the linked name of the author, the biographical info of the profile and, when a plugin names one, a link to how the site works. The photo of the author from the media library stands beside the name where the site shows it, never one from Gravatar.",
 			"area": "page",
 			"useWhen": "Inserted by the single template below the post.",
 			"composition": {
@@ -4795,7 +4838,7 @@
 			"title": "Post card",
 			"description": "One post in a post grid: 16:9 featured image, category, title, excerpt, date and a Continue reading hint at the foot. The title is the one link and covers the whole card; the category links stay their own targets.",
 			"area": "page",
-			"useWhen": "Inserted by the home, archive, author and index templates as the content of each post in the post grid.",
+			"useWhen": "Inserted by the home, archive, author and index templates as the content of each post in the post grid, and by the search where the site lists cards.",
 			"composition": {
 				"tone": "surface",
 				"density": "regular",
@@ -4927,6 +4970,31 @@
 			"docs": {
 				"avoidWhen": "Never insert manually; it is hidden from the inserter and owned by a template.",
 				"a11y": "An h2 above up to three cards with an h3 title and a read-more link each, named with the post title by core and the only link of the card besides its categories; dates as time elements; an alt text that only repeats the title is emptied. The whole section is left out when no other post matches.",
+				"contentLength": {
+					"heading": null,
+					"text": null
+				},
+				"replacedBy": null
+			}
+		},
+		{
+			"slug": "leitvia/hidden-page-search-results",
+			"title": "Search results",
+			"description": "Results of the search: a list with date, title, excerpt and a link to the post, or by the setting of the site the post cards of the archives in their grid.",
+			"area": "page",
+			"useWhen": "Inserted by the search template below the search form.",
+			"composition": {
+				"tone": "surface",
+				"density": "regular",
+				"layout": "list",
+				"weight": "light",
+				"role": "frame",
+				"width": "reading"
+			},
+			"images": [],
+			"docs": {
+				"avoidWhen": "Never insert manually; it is hidden from the inserter and owned by a template.",
+				"a11y": "As a list, the title and the link Continue reading lead to the post, the link named with the post title by core; as cards, the title is the one link of each card. The titles are h2 below the h1 of the search.",
 				"contentLength": {
 					"heading": null,
 					"text": null

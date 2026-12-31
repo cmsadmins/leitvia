@@ -11,4 +11,4 @@
  */
 
 ?>
-<!-- wp:read-more {"content":"<?php esc_attr_e( 'Continue reading', 'leitvia' ); ?>","style":{"typography":{"fontWeight":"600","textDecoration":"underline"}}} /-->
+<!-- wp:read-more {"content":"<?php esc_attr_e( 'Continue reading', 'leitvia' ); ?>","metadata":{"name":"Continue reading link"},"style":{"typography":{"fontWeight":"600","textDecoration":"underline"}}} /-->

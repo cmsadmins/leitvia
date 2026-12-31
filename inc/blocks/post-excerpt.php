@@ -15,7 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * The lead under the title of a post (post-excerpt with the class leitvia-own-excerpt) only shows an excerpt the author
  * wrote. WordPress otherwise cuts one from the text, and the same words would stand right below in the content. A lead
  * is short: an excerpt of more than two sentences, or one whose text the post repeats near its start (a summary
- * copied from the first paragraph), stays out of it and keeps serving search results and cards.
+ * copied from the first paragraph), stays out of it and keeps serving search results and cards. With excerpt hidden in
+ * post_details() no lead shows.
  *
  * @param string         $html     Block HTML.
  * @param array          $block    Parsed block.
@@ -26,7 +27,7 @@ function own_excerpt_only( string $html, array $block, $instance = null ): strin
 		return $html;
 	}
 	$post_id = $instance instanceof \WP_Block ? (int) ( $instance->context['postId'] ?? 0 ) : 0;
-	if ( ! $post_id || ! has_excerpt( $post_id ) ) {
+	if ( ! $post_id || ! has_excerpt( $post_id ) || 'hidden' === post_details()['excerpt'] ) {
 		return '';
 	}
 	$plain   = static fn( string $text ): string => trim( (string) preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );

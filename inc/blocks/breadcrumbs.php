@@ -69,6 +69,21 @@ function distinct_breadcrumbs( array $items ): array {
 add_filter( 'block_core_breadcrumbs_items', __NAMESPACE__ . '\distinct_breadcrumbs', 20 );
 
 /**
+ * With breadcrumb_title hidden in post_details() the trail of a post ends at the step above it, a link like the others:
+ * the title goes, linked or not, and with it the number of a later page of the post or its comments.
+ *
+ * @param array $items Breadcrumb items, each with label and url.
+ */
+function breadcrumbs_without_title( array $items ): array {
+	if ( ! is_singular( 'post' ) || 'hidden' !== post_details()['breadcrumb_title'] ) {
+		return $items;
+	}
+	$here = get_permalink( get_queried_object_id() );
+	return array_values( array_filter( $items, static fn( $item ): bool => ! empty( $item['url'] ) && $here !== $item['url'] ) );
+}
+add_filter( 'block_core_breadcrumbs_items', __NAMESPACE__ . '\breadcrumbs_without_title', 30 );
+
+/**
  * Core marks every crumb without a link as the current page. A step without a page of its own (the group of a page in
  * Leitvia Studio) is plain text between the links: only the last crumb keeps aria-current.
  *
